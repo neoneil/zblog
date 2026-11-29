@@ -3,22 +3,23 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
 
-test("cover introduction precedes the directory and single-column acts", () => {
+test("novel places the unchanged character profiles between the synopsis and celestial order", () => {
   const source = read("../features/tarot-novel/components/novel-experience.tsx");
   const start = source.indexOf("{introduction}");
-  const landing = source.slice(start, source.indexOf("export function NovelArchive"));
-  const acts = landing.indexOf('id="acts"');
+  const landing = source.slice(start, source.indexOf("export function NovelAct"));
   const chapters = landing.indexOf("<ChapterDirectory chapters={chapters}");
-  const introduction = landing.indexOf("{introduction}");
-  assert.ok(introduction === 0 && acts > introduction && chapters > acts);
-  assert.ok(landing.indexOf('id="synopsis"') > chapters);
-  assert.equal((landing.match(/id="acts"/g) ?? []).length, 1);
-  assert.doesNotMatch(landing, /protagonists\.map/);
-  assert.match(landing, /href=\{`\/tarot-novel\/world\/\$\{slug\}`\}/);
-  const css=read("../features/tarot-novel/components/novel-world.module.css");
-  assert.doesNotMatch(css,/\.actGrid\s*,\s*\.archiveGrid\s*\{\s*grid-template-columns: repeat\(2/);
-  assert.match(css,/height: 25%/);
-  assert.match(css,/novelOverlayRise/);
+  const synopsis = landing.indexOf('id="synopsis"');
+  const characters = landing.indexOf('id="characters"');
+  const astrology = landing.indexOf('id="astrology"');
+  assert.ok(chapters > 0 && synopsis > chapters && characters > synopsis && astrology > characters);
+  const profiles = landing.slice(characters, astrology);
+  assert.match(profiles, /protagonists\.map/);
+  assert.match(profiles, /styles\.profileCopy/);
+  assert.match(profiles, /person\.arc\.map/);
+  assert.doesNotMatch(landing, /人物关系网|\/novel\/image[12]\.png/);
+  const css = read("../features/tarot-novel/components/novel-world.module.css");
+  assert.match(css, /height: 25%/);
+  assert.match(css, /novelOverlayRise/);
 });
 
 test("directory return control is bilingual, keyboard accessible and fixed to viewport", () => {
@@ -29,16 +30,18 @@ test("directory return control is bilingual, keyboard accessible and fixed to vi
   const css = read("../features/tarot-novel/components/novel-world.module.css");
   assert.match(css, /\.world \.backToDirectory\s*\{\s*position: fixed/);
   assert.match(css, /:is\(:hover, :focus-visible\) \.directoryTooltip/);
-  assert.match(css, /\.jumpNav a\s*\{\s*font-size: 18px/);
+  assert.match(css, /\.jumpNav \.jumpLink\s*\{[^}]*min-height: 52px/);
 });
 
-test("archives validate their routes and trial narratives use native disclosures", () => {
+test("archives validate their routes and trial narratives are always visible", () => {
   const route = read("../app/tarot-novel/world/[section]/page.tsx");
-  assert.match(route, /section !== "relationships" && section !== "characters"/);
+  assert.match(route, /section !== "characters"/);
+  assert.match(route, /permanentRedirect\("\/tarot-novel#characters"\)/);
   assert.match(route, /notFound\(\)/);
   const component = read("../features/tarot-novel/components/novel-experience.tsx");
-  assert.match(component, /styles\.trialDisclosure/);
-  assert.match(component, /展开试炼故事/);
+  assert.match(component, /styles\.trialStory/);
+  assert.match(component, /<h4>\{text\("试炼故事", "Trial story"\)\}<\/h4>/);
+  assert.doesNotMatch(component, /展开试炼故事/);
   assert.match(component, /<p>\{t\(trial.content\)\}<\/p>/);
 });
 

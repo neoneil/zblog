@@ -16,6 +16,8 @@ import {
   ArrowUp,
   BookOpen,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import Container from "@/components/site/container";
 import { usePreferences } from "@/components/site/preferences-provider";
@@ -304,21 +306,63 @@ export function NovelLanding({
     ["XX", "永劫", "Aeon", "新纪元之子", "The Child of the New Aeon"],
     ["XXI", "宇宙", "Universe", "土星守护者", "Saturn Guardian"],
   ];
+  const slides = [
+    {
+      src: "/stardust-stories-hero.png",
+      alt: text("白雪公主、禁果与死亡的星辰世界", "Snow White, the forbidden apple, and a celestial world of death"),
+    },
+    {
+      src: "/novel/image3.png",
+      alt: text("星辰神权体系的十一位核心人物", "The eleven central figures of the celestial order"),
+    },
+    {
+      src: "/novel/image4.png",
+      alt: text("白雪公主的七位星辰守护者", "Snow White’s seven celestial guardians"),
+    },
+  ];
+  const [slide, setSlide] = useState({ current: 0, previous: -1 });
+  const [carouselFocused, setCarouselFocused] = useState(false);
+
+  function changeSlide(direction: number) {
+    setSlide(({ current }) => ({
+      current: (current + direction + slides.length) % slides.length,
+      previous: current,
+    }));
+  }
+
+  useEffect(() => {
+    if (carouselFocused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => {
+      setSlide({ current: (slide.current + 1) % slides.length, previous: slide.current });
+    }, 4000);
+    return () => window.clearTimeout(timer);
+  }, [slide, carouselFocused, slides.length]);
+
   const introduction = (
-    <section className={styles.hero}>
-      <div className={styles.heroMedia}>
-        <Image
-          src="/stardust-stories-hero.png"
-          data-brand-art
-          alt={text(
-            "白雪公主、禁果与死亡的星辰世界",
-            "Snow White, the forbidden apple, and a celestial world of death",
-          )}
-          width={1672}
-          height={941}
-          sizes="(max-width: 1200px) 100vw, 1152px"
-          priority
-        />
+    <section className={styles.hero} aria-label={text("小说封面轮播", "Novel cover carousel")}>
+      <div className={styles.heroMedia} onFocus={(event) => setCarouselFocused(event.target.matches(":focus-visible"))}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setCarouselFocused(false);
+        }}>
+        <div className={styles.heroSlides} data-transition={slide.previous >= 0 ? "fade" : undefined}>
+          {slides.map(({ src, alt }, index) => (
+            <div key={src} className={styles.heroSlide} data-cover={index === 0}
+              data-slide={index === slide.current ? "current" : index === slide.previous ? "previous" : "hidden"}
+              aria-hidden={index !== slide.current}>
+              <Image src={src} data-brand-art={index === 0 ? true : undefined} alt={alt} fill
+                sizes="(max-width: 1200px) 100vw, 1152px" priority={index === 0}
+                loading={index === 0 ? undefined : "eager"} />
+            </div>
+          ))}
+        </div>
+        <button type="button" className={`${styles.heroArrow} ${styles.heroPrev}`} onClick={() => changeSlide(-1)}
+          aria-label={text("上一张图片", "Previous slide")}>
+          <ChevronLeft size={22} aria-hidden="true" />
+        </button>
+        <button type="button" className={`${styles.heroArrow} ${styles.heroNext}`} onClick={() => changeSlide(1)}
+          aria-label={text("下一张图片", "Next slide")}>
+          <ChevronRight size={22} aria-hidden="true" />
+        </button>
         <div className={styles.scan} aria-hidden="true" />
         <div className={styles.heroOverlay} aria-hidden="true" />
         <header className={styles.heroCopy}>
@@ -351,7 +395,6 @@ export function NovelLanding({
         {[
           ["chapters", "章节目录", "Chapters"],
           ["synopsis", "故事概要", "Synopsis"],
-          ["relationships", "人物关系网", "Relationships"],
           ["characters", "核心人物", "Characters"],
           ["astrology", "七星守护者", "Guardians"],
           ["trials", "命运试炼", "Trials"],
@@ -398,53 +441,54 @@ export function NovelLanding({
           <Paragraphs value={synopsis} />
         </div>
       </section>
-      <section className={styles.section} data-reveal>
+      <section id="characters" className={styles.section}>
         <Heading
-          title={{ zh: "人物与命运档案", en: "Characters & Destiny Archives" }}
+          title={{ zh: "四大星辰命运核心人物档案", en: "Four Celestial Destinies · Character Archives" }}
         />
-        <div className={styles.archiveGrid}>
-          {(
-            [
-              [
-                "relationships",
-                "人物关系网",
-                "The Character Relationship Network",
-                "/novel/image1.png",
-                "探索四位主角、七星守护者与十一位试炼人物之间的连接。",
-                "Explore the connections between four protagonists, seven guardians, and eleven trial characters.",
-              ],
-              [
-                "characters",
-                "四大星辰命运 · 核心人物档案",
-                "Four Celestial Destinies · Character Archives",
-                "/novel/image2.png",
-                "走近白雪公主、死神、恶魔与天界叛逆者，阅读他们的故事与成长弧线。",
-                "Meet Snow White, Death, the Devil, and the Celestial Rebel through their stories and growth arcs.",
-              ],
-            ] as const
-          ).map(([slug, zh, en, image, descriptionZh, descriptionEn]) => (
-            <Link
-              id={slug}
-              key={slug}
-              href={`/tarot-novel/world/${slug}`}
-              className={styles.actCard}
+        <div className={styles.protagonists}>
+          {protagonists.map((person, index) => (
+            <article
+              key={person.name.en}
+              className={styles.profile}
+              data-reveal
             >
-              <Image
-                src={image}
-                alt={text(zh, en)}
-                width={1200}
-                height={680}
-                sizes="(max-width: 767px) 100vw, 600px"
-              />
-              <div>
-                <h3>{text(zh, en)}</h3>
-                <p>{text(descriptionZh, descriptionEn)}</p>
-                <span className={styles.linkText}>
-                  {text("打开档案", "Open archive")}
-                  <ArrowRight size={16} />
-                </span>
+              <div className={styles.portrait}>
+                <Image
+                  src={person.image}
+                  alt={t(person.name)}
+                  width={600}
+                  height={900}
+                  sizes="(max-width: 767px) 90vw, 340px"
+                />
               </div>
-            </Link>
+              <div className={styles.profileCopy}>
+                <span className={styles.eyebrow}>
+                  {String(index + 1).padStart(2, "0")} ·{" "}
+                  {text("人物档案", "CHARACTER ARCHIVE")}
+                </span>
+                <h2>{t(person.name)}</h2>
+                <p className={styles.symbol}>{t(person.symbol)}</p>
+                <details className={styles.disclosure}>
+                  <summary>
+                    {text("人物故事与权能", "Story and powers")}
+                    <ChevronDown size={17} />
+                  </summary>
+                  <p className={styles.symbol}>
+                    {text("小说权能", "Fictional powers")} · {t(person.powers)}
+                  </p>
+                  <Paragraphs value={person.content} />
+                </details>
+                <h3>{text("人物成长弧线", "Character growth arc")}</h3>
+                <ol className={styles.arc}>
+                  {person.arc.map((stage, i) => (
+                    <li key={i}>
+                      <span>{String(i + 1).padStart(2, "0")}</span>
+                      <p>{t(stage)}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </article>
           ))}
         </div>
       </section>
@@ -456,13 +500,6 @@ export function NovelLanding({
             en: "Polaris, seven classical planets, and three outer planets form the celestial world of STELLARNESTS.",
           }}
         />
-        <Art
-          src="/novel/image3.png"
-          label={{
-            zh: "星辰神权体系的十一位核心人物",
-            en: "The eleven central figures of the celestial order",
-          }}
-        />
         <h3 className={styles.subheading}>
           {text(
             "七个小矮人 · 七大古典行星 · 七星守护者",
@@ -470,13 +507,6 @@ export function NovelLanding({
           )}
         </h3>
         <p className={styles.intro}>{t(guardianIntroduction)}</p>
-        <Art
-          src="/novel/image4.png"
-          label={{
-            zh: "白雪公主的七位星辰守护者",
-            en: "Snow White's seven celestial guardians",
-          }}
-        />
         <div className={styles.guardianGrid}>
           {guardians.map((person) => (
             <Card
@@ -508,6 +538,58 @@ export function NovelLanding({
       </section>
       <section id="trials" className={styles.section} data-reveal>
         <Heading
+          title={{ zh: "十一场试炼 · 十一项命运选择", en: "Eleven Trials · Eleven Choices of Fate" }}
+          subtitle={{
+            zh: "七星解决她能不能审判；十一场试炼回答她有没有资格审判。力量不意味着有权替世界作出所有选择。",
+            en: "The seven stars determine whether she can judge. Eleven trials determine whether she is worthy to do so. The power to change the world does not confer the right to choose for it.",
+          }}
+        />
+        <div className={styles.trialGrid}>
+          {trials.map((trial, i) => (
+            <Card
+              key={trial.name.en}
+              className={styles.trialCard}
+              onPointerMove={tilt}
+              onPointerLeave={resetTilt}
+            >
+              <div className={styles.trialImage}>
+                <Image
+                  src={trial.image}
+                  alt={t(trial.name)}
+                  width={600}
+                  height={900}
+                  sizes="(min-width: 1440px) 310px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw"
+                />
+              </div>
+              <CardContent className="p-5">
+                <span className={styles.eyebrow}>
+                  {text(`第 ${i + 1} 场`, `Trial ${i + 1}`)} · {t(trial.place)}
+                </span>
+                <h3>{t(trial.name)}</h3>
+                <p className={styles.symbol}>{t(trial.symbol)}</p>
+                <div className={styles.trialStory}>
+                  <h4>{text("试炼故事", "Trial story")}</h4>
+                  <p>{t(trial.content)}</p>
+                </div>
+                <blockquote>{t(trial.lesson)}</blockquote>
+                <p className={styles.status}>
+                  {text("试炼印记", "Trial mark")} · {t(trial.token)}
+                </p>
+                <Link
+                  href={`/tarot-novel/chapter-${trial.chapter}`}
+                  className={styles.linkText}
+                >
+                  {text(
+                    `第 ${trial.chapter} 章完成`,
+                    `Completed in chapter ${trial.chapter}`,
+                  )}
+                  <ArrowRight size={15} />
+                </Link>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <Heading
           title={{
             zh: "塔罗 · 人物命运原型",
             en: "Tarot · Archetypes of Destiny",
@@ -527,68 +609,6 @@ export function NovelLanding({
               </div>
               <ArrowRight size={14} />
             </Link>
-          ))}
-        </div>
-        <h3 className={styles.subheading}>
-          {text(
-            "十一场试炼 · 十一项命运选择",
-            "Eleven Trials · Eleven Choices of Fate",
-          )}
-        </h3>
-        <p className={styles.intro}>
-          {text(
-            "七星解决她能不能审判；十一场试炼回答她有没有资格审判。力量不意味着有权替世界作出所有选择。",
-            "The seven stars determine whether she can judge. Eleven trials determine whether she is worthy to do so. The power to change the world does not confer the right to choose for it.",
-          )}
-        </p>
-        <div className={styles.trialGrid}>
-          {trials.map((trial, i) => (
-            <Card
-              key={trial.name.en}
-              className={styles.trialCard}
-              onPointerMove={tilt}
-              onPointerLeave={resetTilt}
-            >
-              <div className={styles.trialImage}>
-                <Image
-                  src={trial.image}
-                  alt={t(trial.name)}
-                  width={600}
-                  height={900}
-                  sizes="(max-width: 639px) 40vw, 320px"
-                />
-              </div>
-              <CardContent className="p-5">
-                <span className={styles.eyebrow}>
-                  {text(`第 ${i + 1} 场`, `Trial ${i + 1}`)} · {t(trial.place)}
-                </span>
-                <h3>{t(trial.name)}</h3>
-                <p className={styles.symbol}>{t(trial.symbol)}</p>
-                <details
-                  className={`${styles.disclosure} ${styles.trialDisclosure}`}
-                >
-                  <summary>
-                    {text("展开试炼故事", "Read the trial story")}
-                    <ChevronDown size={17} />
-                  </summary>
-                  <p>{t(trial.content)}</p>
-                </details>
-                <blockquote>{t(trial.lesson)}</blockquote>
-                <p className={styles.status}>
-                  {text("试炼印记", "Trial mark")} · {t(trial.token)}
-                </p>
-                <Link
-                  href={`/tarot-novel/chapter-${trial.chapter}`}
-                  className={styles.linkText}
-                >
-                  {text(
-                    `第 ${trial.chapter} 章完成`,
-                    `Completed in chapter ${trial.chapter}`,
-                  )}
-                  <ArrowRight size={15} />
-                </Link>
-              </CardContent>
-            </Card>
           ))}
         </div>
         <ButtonLink href={tarotHref} variant="secondary">
@@ -658,106 +678,6 @@ export function NovelLanding({
       <section className={styles.section}>
         <ReaderComments comments={comments} isAdmin={isAdmin} />
       </section>
-    </WorldFrame>
-  );
-}
-
-export function NovelArchive({
-  section,
-}: {
-  section: "relationships" | "characters";
-}) {
-  const { t, text } = useNovelText();
-  const relationships = section === "relationships";
-  return (
-    <WorldFrame>
-      <div className={styles.back}>
-        <ButtonLink href="/tarot-novel#novel-directory" variant="ghost">
-          <ArrowLeft size={16} />
-          {text("返回小说目录", "Back to the novel directory")}
-        </ButtonLink>
-      </div>
-      <header className={styles.actHeader}>
-        <span className={styles.eyebrow}>{t(novelTitle)}</span>
-        <h1>
-          {relationships
-            ? text("人物关系网", "The Character Relationship Network")
-            : text(
-                "四大星辰命运 · 核心人物档案",
-                "Four Celestial Destinies · Character Archives",
-              )}
-        </h1>
-      </header>
-      <Art
-        src={relationships ? "/novel/image1.png" : "/novel/image2.png"}
-        label={
-          relationships
-            ? {
-                zh: "四位主角、七位守护者与十一位试炼人物的关系网",
-                en: "Relationships between four protagonists, seven guardians, and eleven trial characters",
-              }
-            : {
-                zh: "四大主角的命运之网",
-                en: "The four protagonists' intertwined destinies",
-              }
-        }
-        priority
-      />
-      {relationships ? (
-        <p className={styles.caption}>
-          {text(
-            "神明可以指引命运，却不能拥有命运。",
-            "Gods may guide destiny. They cannot own it.",
-          )}
-        </p>
-      ) : (
-        <div className={styles.protagonists}>
-          {protagonists.map((person, index) => (
-            <article
-              key={person.name.en}
-              className={styles.profile}
-              data-reveal
-            >
-              <div className={styles.portrait}>
-                <Image
-                  src={person.image}
-                  alt={t(person.name)}
-                  width={600}
-                  height={900}
-                  sizes="(max-width: 767px) 90vw, 340px"
-                />
-              </div>
-              <div className={styles.profileCopy}>
-                <span className={styles.eyebrow}>
-                  {String(index + 1).padStart(2, "0")} ·{" "}
-                  {text("人物档案", "CHARACTER ARCHIVE")}
-                </span>
-                <h2>{t(person.name)}</h2>
-                <p className={styles.symbol}>{t(person.symbol)}</p>
-                <details className={styles.disclosure}>
-                  <summary>
-                    {text("人物故事与权能", "Story and powers")}
-                    <ChevronDown size={17} />
-                  </summary>
-                  <p className={styles.symbol}>
-                    {text("小说权能", "Fictional powers")} · {t(person.powers)}
-                  </p>
-                  <Paragraphs value={person.content} />
-                </details>
-                <h3>{text("人物成长弧线", "Character growth arc")}</h3>
-                <ol className={styles.arc}>
-                  {person.arc.map((stage, i) => (
-                    <li key={i}>
-                      <span>{String(i + 1).padStart(2, "0")}</span>
-                      <p>{t(stage)}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
     </WorldFrame>
   );
 }

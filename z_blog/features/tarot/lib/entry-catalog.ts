@@ -55,7 +55,7 @@ export const tarotSectionCopy = {
 };
 
 const relationshipEntry: TarotEntry = {
-  title: { en: "RELATIONSHIP SITUATIONS", zh: "关系情境" },
+  title: { en: "THE HIEROPHANT · 121 QUESTIONS OF LOVE", zh: "教皇的121道爱情审问" },
   description: {
     en: "Explore 121 questions about love and relationships with Rider–Waite tarot.",
     zh: "从 121 个情境中找到贴近你的感情问题，用韦特塔罗探索。",

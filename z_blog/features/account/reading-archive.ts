@@ -18,6 +18,7 @@ export type ReadingSummary = {
   created_at: string;
   completed_at: string | null;
   mode: string | null;
+  has_reflection?: string | null;
 };
 
 export type ReadingDetail = {

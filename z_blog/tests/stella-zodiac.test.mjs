@@ -6,8 +6,9 @@ import ts from "typescript";
 
 const require = createRequire(import.meta.url);
 function load(file) {
+  const url = new URL(file, import.meta.url);
   const { outputText } = ts.transpileModule(
-    readFileSync(new URL(file, import.meta.url), "utf8"),
+    readFileSync(url, "utf8"),
     {
       compilerOptions: {
         module: ts.ModuleKind.CommonJS,
@@ -16,7 +17,8 @@ function load(file) {
     },
   );
   const exports = {};
-  new Function("require", "exports", outputText)(require, exports);
+  const resolve = (name) => name.startsWith(".") ? load(new URL(name + ".ts", url)) : require(name);
+  new Function("require", "exports", outputText)(resolve, exports);
   return exports;
 }
 const { zodiacProfiles } = load("../features/stella/lib/zodiac-profiles.ts");
@@ -77,7 +79,7 @@ test("homepage categories retain the three module entrances and bilingual descri
   assert.equal(categories[3].href, undefined);
 });
 
-test("Astrology Tools derives all eleven links from the shared registry", () => {
+test("Astrology Tools derives all thirteen cards from the shared registry", () => {
   const page = readFileSync(
     new URL(
       "../app/categories/understanding-children/page.tsx",
@@ -102,8 +104,9 @@ test("Astrology Tools derives all eleven links from the shared registry", () => 
   assert.match(page, /StellaToolsOverview/);
   assert.doesNotMatch(page, /supabase/);
   assert.match(overview, /ExploreShell/);
-  assert.match(overview, /title=\{categories\[0\]\.title\}/);
+  assert.match(overview, /title=\{celestialEntries\[0\]\.title\}/);
   assert.match(shell, /tools = stellaTools/);
   assert.match(shell, /tools\.map/);
-  assert.match(overview, /tools=\{stellaTools\}/);
+  assert.match(overview, /stellaTools\.map/);
+  assert.match(overview, /explorer-images/);
 });

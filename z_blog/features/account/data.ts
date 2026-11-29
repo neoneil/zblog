@@ -82,7 +82,7 @@ async function starTimeline(db: Client, userId: string) {
 async function readingSummaries(db: Client, userId: string) {
   const ledger = db.schema(billingSchema());
   const { records, error } = await allRows<ReadingSummary>((from, to) => ledger.from("stardust_requests")
-    .select("id,sku,created_at,completed_at:result->archive->>completedAt,mode:result->>mode")
+    .select("id,sku,created_at,completed_at:result->archive->>completedAt,mode:result->>mode,has_reflection:result->>reflectionPresent")
     .eq("user_id", userId).eq("state", "completed").in("sku", archivedReadingSkus)
     .not("result", "is", null).order("created_at", { ascending: false }).order("id").range(from, to));
   if (records.some((record) => !record.completed_at)) {

@@ -1,5 +1,4 @@
-import { notFound } from "next/navigation";
-import { NovelArchive } from "@/features/tarot-novel/components/novel-experience";
+import { notFound, permanentRedirect } from "next/navigation";
 
 export default async function NovelArchivePage({
   params,
@@ -7,6 +6,6 @@ export default async function NovelArchivePage({
   params: Promise<{ section: string }>;
 }) {
   const { section } = await params;
-  if (section !== "relationships" && section !== "characters") notFound();
-  return <NovelArchive section={section} />;
+  if (section !== "characters") notFound();
+  permanentRedirect("/tarot-novel#characters");
 }

@@ -1,0 +1,5 @@
+{
+  "crons": [
+    { "path": "/api/tarot/love-reminders/dispatch", "schedule": "0 2 * * *" }
+  ]
+}

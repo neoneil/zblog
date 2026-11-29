@@ -117,7 +117,7 @@ export function AccountDashboard({ account, signedIn = true }: { account: Accoun
         {eventRail("all-salons", t({ zh: "所有沙龙", en: "All salons" }), account.events, account.eventsUnavailable, t({ zh: "暂无已发布的沙龙。", en: "No published salons yet." }))}
       </section>
       <StarMessageCollection {...account.timeline} />
-      <ReadingCollections {...account.readings} />
+      <ReadingCollections {...account.readings} signedIn={signedIn} />
     </div>
   );
 }

@@ -49,11 +49,60 @@
   overflow: hidden;
   border-radius: var(--radius-md);
 }
-.heroMedia > img {
-  display: block;
-  width: 100%;
-  height: auto;
+.heroSlides {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  background: var(--card);
 }
+.heroSlide {
+  position: absolute;
+  inset: 0;
+}
+.heroSlide > img {
+  object-fit: cover;
+}
+.heroSlide[data-slide="hidden"] {
+  visibility: hidden;
+}
+.heroSlide[data-slide="current"] {
+  z-index: 1;
+}
+.heroSlides[data-transition="fade"] .heroSlide[data-slide="current"] {
+  animation: novelFadeIn 1.5s ease-in-out both;
+}
+.heroSlide[data-slide="previous"] {
+  animation: novelFadeOut 1.5s ease-in-out both;
+}
+@keyframes novelFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes novelFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.heroArrow {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translateY(-50%);
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  background: rgb(16 12 22 / 55%);
+  color: white;
+  cursor: pointer;
+}
+.heroArrow:hover {
+  background: rgb(16 12 22 / 80%);
+}
+.heroPrev { left: 12px; }
+.heroNext { right: 12px; }
 .scan {
   pointer-events: none;
   position: absolute;
@@ -484,11 +533,6 @@
   gap: 24px;
   margin-block: 30px;
 }
-.trialCard {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: start;
-}
 .trialImage {
   aspect-ratio: 2 / 3;
   overflow: hidden;
@@ -523,10 +567,6 @@
   color: var(--title-ink);
   font-size: 14px;
   font-weight: 700;
-}
-.archiveGrid {
-  display: grid;
-  gap: 24px;
 }
 .actCard {
   display: block;
@@ -716,7 +756,8 @@
 }
 @media (min-width: 640px) {
   .guardianGrid,
-  .arcanaGrid {
+  .arcanaGrid,
+  .trialGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .world h1 {
@@ -740,9 +781,6 @@
   .profile:nth-child(even) .portrait {
     order: 2;
   }
-  .archiveGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .appleLayout {
     grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
     gap: 40px;
@@ -758,8 +796,9 @@
   .guardianGrid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .arcanaGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .arcanaGrid,
+  .trialGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .chapterLayout {
     /* 60% * 1.3 = 78%; preserve a readable minimum for chapter titles. */
@@ -772,23 +811,12 @@
   .chapterList {
     padding-inline: 24px;
   }
-  .trialCard {
-    display: grid;
-    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
-    align-items: start;
-  }
-  .trialImage {
-    aspect-ratio: 2/3;
-  }
 }
-.archiveGrid [id] {
-  scroll-margin-top: 110px;
-}
-.trialDisclosure {
+.trialStory {
   margin-block: 12px;
 }
-.trialDisclosure > p {
-  padding-bottom: 18px;
+.trialStory > h4 {
+  margin-block: 0 8px;
 }
 .world .backToDirectory {
   position: fixed;
@@ -836,11 +864,16 @@
   }
 }
 @media (max-width: 639px) {
-  .heroMedia > img {
-    min-height: 560px;
+  .heroSlides {
     height: 560px;
-    object-fit: cover;
+    aspect-ratio: auto;
+  }
+  .heroSlide[data-cover="true"] > img {
     object-position: 40% center;
+  }
+  .heroSlide[data-cover="false"] > img {
+    object-fit: contain;
+    object-position: center 35%;
   }
   .heroOverlay {
     height: 68%;
@@ -857,6 +890,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .heroSlide[data-slide="previous"] { visibility: hidden; }
   .world *,
   .world *::before {
     animation: none !important;

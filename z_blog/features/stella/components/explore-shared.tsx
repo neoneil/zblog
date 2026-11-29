@@ -47,16 +47,16 @@ export function ExploreShell({
   children,
   signs,
   tools = stellaTools,
-  afterTools,
+  toolsContent,
   toolsHeading,
 }: {
   title: Copy;
   description: Copy;
   subtitle?: Copy;
-  children: React.ReactNode;
+  children?: React.ReactNode;
   signs?: number[];
   tools?: readonly (typeof stellaTools)[number][];
-  afterTools?: React.ReactNode;
+  toolsContent?: React.ReactNode;
   toolsHeading?: Copy;
 }) {
   const { t } = useExplore();
@@ -78,7 +78,7 @@ export function ExploreShell({
         {children}
         <section className={styles.section}>
           <h2>{t(toolsHeading ?? { en: "Explore", zh: "探索星象" })}</h2>
-          <div className={styles.grid}>
+          {toolsContent ?? <div className={styles.grid}>
             {tools.map((tool, index) => (
               <Link
                 className={styles.link}
@@ -91,8 +91,7 @@ export function ExploreShell({
                 <ArrowRight aria-hidden size={16} />
               </Link>
             ))}
-          </div>
-          {afterTools}
+          </div>}
         </section>
         <p className={styles.small}>
           {t({

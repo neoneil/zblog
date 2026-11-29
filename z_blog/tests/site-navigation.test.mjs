@@ -58,7 +58,7 @@ test('footer reuses navbar groups with vertical children and no legacy link coll
   const footer = read('components/site/footer.tsx');
   const navigation = read('components/site/footer-navigation.tsx');
   const css = read('components/site/footer-navigation.module.css');
-  assert.ok(footer.includes('<FooterNavigation />'));
+  assert.ok(footer.includes('<FooterNavigation policies={featuredPolicies} />'));
   for (const legacy of ['footerColumns', 'zodiacLinks', 'horoscopeLinks', 'stellaTools']) assert.ok(!footer.includes(legacy));
   assert.ok(navigation.includes('from "./navigation-data"'));
   assert.ok(navigation.includes('siteNavigation.filter'));

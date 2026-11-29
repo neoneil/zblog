@@ -1,0 +1,855 @@
+{
+  "stages": [
+    {
+      "zh": "尚未开始：我单身，或还没有明确的对象",
+      "en": "Nothing has started: I am single, or there is no specific person."
+    },
+    {
+      "zh": "刚有心动：刚认识、暗恋，或还在暧昧",
+      "en": "A spark: We just met, I have a crush, or things are still undefined."
+    },
+    {
+      "zh": "正在相处：我们已经在一起",
+      "en": "Together: We are already in a relationship."
+    },
+    {
+      "zh": "长期关系：涉及婚姻、订婚或共同生活",
+      "en": "Long-term: Marriage, engagement, or living together is involved."
+    },
+    {
+      "zh": "关系有距离：疏远、冷战、暂停，或已经分开",
+      "en": "Distance: We have grown apart, stopped talking, taken a break, or separated."
+    },
+    {
+      "zh": "想先看看自己：没有特定对象，想理解我的情感模式",
+      "en": "Looking inward: I want to understand my patterns, without focusing on a specific person."
+    }
+  ],
+  "doors": [
+    {
+      "id": "attraction",
+      "image": "door_01_attraction.png",
+      "questions": [
+        {
+          "id": "what-he-likes-in-me",
+          "number": "01.01"
+        },
+        {
+          "id": "whos-in-love-with-me",
+          "number": "01.02"
+        },
+        {
+          "id": "love-for-the-single",
+          "number": "01.03"
+        },
+        {
+          "id": "on-finding-love",
+          "number": "01.04"
+        },
+        {
+          "id": "when-will-i-find-love",
+          "number": "01.05"
+        },
+        {
+          "id": "whos-coming-into-my-life",
+          "number": "01.06"
+        },
+        {
+          "id": "on-a-new-acquaintance",
+          "number": "01.07"
+        },
+        {
+          "id": "on-a-secret-admirer",
+          "number": "01.08"
+        },
+        {
+          "id": "on-a-date",
+          "number": "01.09"
+        },
+        {
+          "id": "about-a-man",
+          "number": "01.10"
+        },
+        {
+          "id": "about-a-woman",
+          "number": "01.11"
+        }
+      ],
+      "title": {
+        "zh": "心动之门",
+        "en": "Door of Attraction"
+      },
+      "intent": {
+        "zh": "我想认识新的可能，看看这份心动。",
+        "en": "I want to explore new possibilities and follow this spark."
+      },
+      "help": [
+        {
+          "zh": "我想辨别身边的好感信号",
+          "en": "Notice signs of affection around me",
+          "questionId": "whos-in-love-with-me"
+        },
+        {
+          "zh": "我想更了解新认识的人",
+          "en": "Get to know someone I recently met",
+          "questionId": "on-a-new-acquaintance"
+        },
+        {
+          "zh": "我想为约会或新关系做好准备",
+          "en": "Prepare for a date or a new relationship",
+          "questionId": "on-a-date"
+        }
+      ]
+    },
+    {
+      "id": "ambiguity",
+      "image": "door_02_ambiguity.png",
+      "questions": [
+        {
+          "id": "what-he-thinks-of-me",
+          "number": "02.01"
+        },
+        {
+          "id": "what-she-thinks-of-me",
+          "number": "02.02"
+        },
+        {
+          "id": "his-attitude-to-me",
+          "number": "02.03"
+        },
+        {
+          "id": "what-hes-doing-now",
+          "number": "02.04"
+        },
+        {
+          "id": "will-he-call",
+          "number": "02.05"
+        },
+        {
+          "id": "will-he-text",
+          "number": "02.06"
+        },
+        {
+          "id": "will-he-come",
+          "number": "02.07"
+        },
+        {
+          "id": "will-he-confess",
+          "number": "02.08"
+        },
+        {
+          "id": "should-i-text-first",
+          "number": "02.09"
+        },
+        {
+          "id": "clarify-the-relationship",
+          "number": "02.10"
+        },
+        {
+          "id": "friendship-or-love",
+          "number": "02.11"
+        }
+      ],
+      "title": {
+        "zh": "暧昧之门",
+        "en": "Door of Ambiguity"
+      },
+      "intent": {
+        "zh": "我们忽近忽远，我不确定这算什么关系。",
+        "en": "We keep getting closer and pulling away. I do not know where we stand."
+      },
+      "help": [
+        {
+          "zh": "我想看清忽近忽远的信号",
+          "en": "Make sense of the mixed signals",
+          "questionId": "his-attitude-to-me"
+        },
+        {
+          "zh": "我想澄清我们到底是什么关系",
+          "en": "Clarify what our relationship is",
+          "questionId": "clarify-the-relationship"
+        },
+        {
+          "zh": "我想决定是否主动联系",
+          "en": "Decide whether to contact them first",
+          "questionId": "should-i-text-first"
+        }
+      ]
+    },
+    {
+      "id": "sincerity",
+      "image": "door_03_sincerity.png",
+      "questions": [
+        {
+          "id": "his-feelings",
+          "number": "03.01"
+        },
+        {
+          "id": "does-he-love-me",
+          "number": "03.02"
+        },
+        {
+          "id": "what-she-feels",
+          "number": "03.03"
+        },
+        {
+          "id": "whats-in-his-heart",
+          "number": "03.04"
+        },
+        {
+          "id": "what-i-mean-to-him",
+          "number": "03.05"
+        },
+        {
+          "id": "what-he-wants-to-say",
+          "number": "03.06"
+        },
+        {
+          "id": "am-i-loved",
+          "number": "03.07"
+        },
+        {
+          "id": "how-deeply-im-loved",
+          "number": "03.08"
+        },
+        {
+          "id": "whats-between-us",
+          "number": "03.09"
+        },
+        {
+          "id": "about-my-beloved",
+          "number": "03.10"
+        },
+        {
+          "id": "lovers-pyramid",
+          "number": "03.11"
+        }
+      ],
+      "title": {
+        "zh": "真心之门",
+        "en": "Door of Sincerity"
+      },
+      "intent": {
+        "zh": "我想理解彼此的爱意，以及如何表达在乎。",
+        "en": "I want to understand how we feel and how we show we care."
+      },
+      "help": [
+        {
+          "zh": "我想理解对方表达的感受",
+          "en": "Understand the feelings they express",
+          "questionId": "his-feelings"
+        },
+        {
+          "zh": "我想看清自己有没有被认真在乎",
+          "en": "See whether I am genuinely cared for",
+          "questionId": "how-deeply-im-loved"
+        },
+        {
+          "zh": "我想把没说开的话好好表达",
+          "en": "Express what has gone unsaid",
+          "questionId": "what-he-wants-to-say"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "image": "door_04_trust.png",
+      "questions": [
+        {
+          "id": "on-the-rival",
+          "number": "04.01"
+        },
+        {
+          "id": "is-he-sincere",
+          "number": "04.02"
+        },
+        {
+          "id": "is-he-lying",
+          "number": "04.03"
+        },
+        {
+          "id": "what-he-hides",
+          "number": "04.04"
+        },
+        {
+          "id": "should-i-trust-him",
+          "number": "04.05"
+        },
+        {
+          "id": "is-my-partner-faithful",
+          "number": "04.06"
+        },
+        {
+          "id": "on-betrayal",
+          "number": "04.07"
+        },
+        {
+          "id": "on-faithfulness",
+          "number": "04.08"
+        },
+        {
+          "id": "him-and-the-rival",
+          "number": "04.09"
+        },
+        {
+          "id": "is-there-someone-else",
+          "number": "04.10"
+        },
+        {
+          "id": "love-triangle",
+          "number": "04.11"
+        }
+      ],
+      "title": {
+        "zh": "信任之门",
+        "en": "Door of Trust"
+      },
+      "intent": {
+        "zh": "有些事情让我怀疑，我想看清信任的问题。",
+        "en": "Something has made me doubt them. I want to understand the trust between us."
+      },
+      "help": [
+        {
+          "zh": "我想分清事实与自己的猜测",
+          "en": "Separate facts from assumptions",
+          "questionId": "is-he-lying"
+        },
+        {
+          "zh": "我想判断言语和行动是否一致",
+          "en": "See whether words and actions match",
+          "questionId": "should-i-trust-him"
+        },
+        {
+          "zh": "我想明确忠诚、约定和界限",
+          "en": "Clarify fidelity, commitments and boundaries",
+          "questionId": "on-faithfulness"
+        }
+      ]
+    },
+    {
+      "id": "desire",
+      "image": "door_05_desire.png",
+      "questions": [
+        {
+          "id": "attraction",
+          "number": "05.01"
+        },
+        {
+          "id": "what-he-wants-from-me",
+          "number": "05.02"
+        },
+        {
+          "id": "does-he-desire-me",
+          "number": "05.03"
+        },
+        {
+          "id": "will-he-kiss-me",
+          "number": "05.04"
+        },
+        {
+          "id": "does-he-need-me",
+          "number": "05.05"
+        },
+        {
+          "id": "love-for-a-married-man",
+          "number": "05.06"
+        },
+        {
+          "id": "about-a-named-person",
+          "number": "05.07"
+        },
+        {
+          "id": "how-they-treat-me",
+          "number": "05.08"
+        },
+        {
+          "id": "do-they-love-me-or-use-me",
+          "number": "05.09"
+        },
+        {
+          "id": "relationship-dynamic",
+          "number": "05.10"
+        },
+        {
+          "id": "relationship-energy",
+          "number": "05.11"
+        }
+      ],
+      "title": {
+        "zh": "欲望之门",
+        "en": "Door of Desire"
+      },
+      "intent": {
+        "zh": "我想分清吸引、依恋和真正的亲密需要。",
+        "en": "I want to tell attraction, attachment and genuine intimacy apart."
+      },
+      "help": [
+        {
+          "zh": "我想理解我们之间的吸引",
+          "en": "Understand the attraction between us",
+          "questionId": "attraction"
+        },
+        {
+          "zh": "我想分清被需要和被关心",
+          "en": "Distinguish being needed from being cared for",
+          "questionId": "does-he-need-me"
+        },
+        {
+          "zh": "我想看清彼此的投入是否平衡",
+          "en": "Assess whether our effort is balanced",
+          "questionId": "relationship-dynamic"
+        }
+      ]
+    },
+    {
+      "id": "conflict",
+      "image": "door_06_conflict.png",
+      "questions": [
+        {
+          "id": "why-he-withdrew",
+          "number": "06.01"
+        },
+        {
+          "id": "what-to-do-about-him",
+          "number": "06.02"
+        },
+        {
+          "id": "what-blocks-us",
+          "number": "06.03"
+        },
+        {
+          "id": "why-he-avoids-me",
+          "number": "06.04"
+        },
+        {
+          "id": "why-he-ignores-me",
+          "number": "06.05"
+        },
+        {
+          "id": "why-he-acts-this-way",
+          "number": "06.06"
+        },
+        {
+          "id": "long-distance-love",
+          "number": "06.07"
+        },
+        {
+          "id": "on-the-relationship",
+          "number": "06.08"
+        },
+        {
+          "id": "on-the-couple",
+          "number": "06.09"
+        },
+        {
+          "id": "station-for-two",
+          "number": "06.10"
+        },
+        {
+          "id": "is-he-jealous",
+          "number": "06.11"
+        }
+      ],
+      "title": {
+        "zh": "冲突之门",
+        "en": "Door of Conflict"
+      },
+      "intent": {
+        "zh": "我们之间有摩擦，我想找到沟通和边界。",
+        "en": "There is tension between us. I want to find ways to communicate and set boundaries."
+      },
+      "help": [
+        {
+          "zh": "我想理解疏远或回避的原因",
+          "en": "Understand the distance or avoidance",
+          "questionId": "why-he-withdrew"
+        },
+        {
+          "zh": "我想看清反复发生的相处问题",
+          "en": "Recognise recurring patterns between us",
+          "questionId": "what-blocks-us"
+        },
+        {
+          "zh": "我想找到打破僵局的方法",
+          "en": "Find a way through the impasse",
+          "questionId": "what-to-do-about-him"
+        }
+      ]
+    },
+    {
+      "id": "farewell",
+      "image": "door_07_farewell.png",
+      "questions": [
+        {
+          "id": "will-he-return-to-family",
+          "number": "07.01"
+        },
+        {
+          "id": "leave-or-stay",
+          "number": "07.02"
+        },
+        {
+          "id": "a-pause-or-the-end",
+          "number": "07.03"
+        },
+        {
+          "id": "why-he-betrayed-me",
+          "number": "07.04"
+        },
+        {
+          "id": "why-he-left-me",
+          "number": "07.05"
+        },
+        {
+          "id": "why-he-disappeared",
+          "number": "07.06"
+        },
+        {
+          "id": "why-he-fell-out-of-love",
+          "number": "07.07"
+        },
+        {
+          "id": "why-he-chose-another",
+          "number": "07.08"
+        },
+        {
+          "id": "about-my-ex",
+          "number": "07.09"
+        },
+        {
+          "id": "about-my-ex-her",
+          "number": "07.10"
+        },
+        {
+          "id": "on-divorce",
+          "number": "07.11"
+        }
+      ],
+      "title": {
+        "zh": "离别之门",
+        "en": "Door of Farewell"
+      },
+      "intent": {
+        "zh": "我正在面对失去，或考虑是否该告别。",
+        "en": "I am facing a loss or wondering whether it is time to say goodbye."
+      },
+      "help": [
+        {
+          "zh": "我想理解关系发生了什么变化",
+          "en": "Understand what changed in the relationship",
+          "questionId": "a-pause-or-the-end"
+        },
+        {
+          "zh": "我想面对心里还没有放下的部分",
+          "en": "Face what I have yet to let go of",
+          "questionId": "about-my-ex"
+        },
+        {
+          "zh": "我想认真权衡离开还是留下",
+          "en": "Think carefully about staying or leaving",
+          "questionId": "leave-or-stay"
+        }
+      ]
+    },
+    {
+      "id": "reunion",
+      "image": "door_08_reunion.png",
+      "questions": [
+        {
+          "id": "will-he-return",
+          "number": "08.01"
+        },
+        {
+          "id": "does-he-miss-me",
+          "number": "08.02"
+        },
+        {
+          "id": "does-he-remember-me",
+          "number": "08.03"
+        },
+        {
+          "id": "will-it-continue",
+          "number": "08.04"
+        },
+        {
+          "id": "does-he-want-to-return",
+          "number": "08.05"
+        },
+        {
+          "id": "will-the-ex-return",
+          "number": "08.06"
+        },
+        {
+          "id": "does-he-regret-the-breakup",
+          "number": "08.07"
+        },
+        {
+          "id": "will-we-reconcile",
+          "number": "08.08"
+        },
+        {
+          "id": "on-past-relationships",
+          "number": "08.09"
+        },
+        {
+          "id": "will-my-ex-return",
+          "number": "08.10"
+        },
+        {
+          "id": "when-will-they-reach-out",
+          "number": "08.11"
+        }
+      ],
+      "title": {
+        "zh": "复合之门",
+        "en": "Door of Reunion"
+      },
+      "intent": {
+        "zh": "我想知道，这段关系是否值得重新开始。",
+        "en": "I want to know whether this relationship is worth starting again."
+      },
+      "help": [
+        {
+          "zh": "我想理解分开后的联系与信号",
+          "en": "Understand contact and signals after separation",
+          "questionId": "when-will-they-reach-out"
+        },
+        {
+          "zh": "我想辨别重新开始的意愿",
+          "en": "Recognise willingness to start again",
+          "questionId": "does-he-want-to-return"
+        },
+        {
+          "zh": "我想知道重逢前需要确认什么",
+          "en": "Know what to clarify before reconnecting",
+          "questionId": "will-my-ex-return"
+        }
+      ]
+    },
+    {
+      "id": "marriage",
+      "image": "door_09_marriage.png",
+      "questions": [
+        {
+          "id": "compatibility",
+          "number": "09.01"
+        },
+        {
+          "id": "his-marriage-now",
+          "number": "09.02"
+        },
+        {
+          "id": "will-he-divorce",
+          "number": "09.03"
+        },
+        {
+          "id": "will-he-marry-me",
+          "number": "09.04"
+        },
+        {
+          "id": "when-will-i-marry",
+          "number": "09.05"
+        },
+        {
+          "id": "wife-or-mistress",
+          "number": "09.06"
+        },
+        {
+          "id": "who-is-my-future-husband",
+          "number": "09.07"
+        },
+        {
+          "id": "about-my-husband",
+          "number": "09.08"
+        },
+        {
+          "id": "about-my-wife",
+          "number": "09.09"
+        },
+        {
+          "id": "on-marriage",
+          "number": "09.10"
+        },
+        {
+          "id": "marriage-again",
+          "number": "09.11"
+        }
+      ],
+      "title": {
+        "zh": "婚姻之门",
+        "en": "Door of Marriage"
+      },
+      "intent": {
+        "zh": "我想认真考虑承诺、婚姻或共同生活。",
+        "en": "I want to think seriously about commitment, marriage or living together."
+      },
+      "help": [
+        {
+          "zh": "我想看清长期相处是否契合",
+          "en": "Explore how compatible we are long term",
+          "questionId": "compatibility"
+        },
+        {
+          "zh": "我想了解彼此对结婚的准备",
+          "en": "Understand our readiness for marriage",
+          "questionId": "will-he-marry-me"
+        },
+        {
+          "zh": "我想谈清共同生活中的需要",
+          "en": "Discuss what we each need in a shared life",
+          "questionId": "on-marriage"
+        }
+      ]
+    },
+    {
+      "id": "destiny",
+      "image": "door_10_destiny.png",
+      "questions": [
+        {
+          "id": "where-are-you-my-destined-one",
+          "number": "10.01"
+        },
+        {
+          "id": "his-plans-for-me",
+          "number": "10.02"
+        },
+        {
+          "id": "whats-in-his-life",
+          "number": "10.03"
+        },
+        {
+          "id": "will-we-be-together",
+          "number": "10.04"
+        },
+        {
+          "id": "will-i-be-happy-with-him",
+          "number": "10.05"
+        },
+        {
+          "id": "relationship-prospect",
+          "number": "10.06"
+        },
+        {
+          "id": "future-of-the-relationship",
+          "number": "10.07"
+        },
+        {
+          "id": "is-he-my-destiny",
+          "number": "10.08"
+        },
+        {
+          "id": "what-awaits-us",
+          "number": "10.09"
+        },
+        {
+          "id": "will-we-meet",
+          "number": "10.10"
+        },
+        {
+          "id": "choosing-between-two",
+          "number": "10.11"
+        }
+      ],
+      "title": {
+        "zh": "命运之门",
+        "en": "Door of Destiny"
+      },
+      "intent": {
+        "zh": "我面临选择，想看看未来有哪些可能。",
+        "en": "I am facing a choice and want to see what possibilities lie ahead."
+      },
+      "help": [
+        {
+          "zh": "我想看看当前关系的发展方向",
+          "en": "Explore the direction of the relationship",
+          "questionId": "relationship-prospect"
+        },
+        {
+          "zh": "我想看清未来需要哪些现实条件",
+          "en": "See what practical conditions a future together would require",
+          "questionId": "future-of-the-relationship"
+        },
+        {
+          "zh": "我想权衡不同的感情选择",
+          "en": "Weigh different relationship choices",
+          "questionId": "choosing-between-two"
+        }
+      ]
+    },
+    {
+      "id": "self",
+      "image": "door_11_self.png",
+      "questions": [
+        {
+          "id": "why-im-alone",
+          "number": "11.01"
+        },
+        {
+          "id": "should-i-continue",
+          "number": "11.02"
+        },
+        {
+          "id": "wait-or-forget",
+          "number": "11.03"
+        },
+        {
+          "id": "why-no-one-loves-me",
+          "number": "11.04"
+        },
+        {
+          "id": "why-my-love-life-stalls",
+          "number": "11.05"
+        },
+        {
+          "id": "why-he-appeared",
+          "number": "11.06"
+        },
+        {
+          "id": "do-i-love-this-person",
+          "number": "11.07"
+        },
+        {
+          "id": "karmic-relationships",
+          "number": "11.08"
+        },
+        {
+          "id": "three-cards",
+          "number": "11.09"
+        },
+        {
+          "id": "five-cards",
+          "number": "11.10"
+        },
+        {
+          "id": "self-love",
+          "number": "11.11"
+        }
+      ],
+      "title": {
+        "zh": "自我之门",
+        "en": "Door of Self"
+      },
+      "intent": {
+        "zh": "我想理解自己，改变反复出现的情感模式。",
+        "en": "I want to understand myself and change recurring relationship patterns."
+      },
+      "help": [
+        {
+          "zh": "我想理解自己的感情与需要",
+          "en": "Understand my feelings and needs",
+          "questionId": "do-i-love-this-person"
+        },
+        {
+          "zh": "我想改变反复出现的关系模式",
+          "en": "Change my recurring relationship patterns",
+          "questionId": "why-my-love-life-stalls"
+        },
+        {
+          "zh": "我想学习怎样更温柔地支持自己",
+          "en": "Learn to support myself with more kindness",
+          "questionId": "self-love"
+        }
+      ]
+    }
+  ]
+}

@@ -388,7 +388,7 @@ const trialRows = [
   ],
 ] as const;
 const trialTranslations = [
-  "An amnesiac boy, the Stardust Wanderer, travels with his little turtle, Xiaoguaiguai. Stubborn, unruly, argumentative, impulsive, and fiercely unbound, Xiaoxiongxiong accidentally finds the first forbidden apple. He guides Snow White through a forest that devours souls, unaware that he belongs to an ancient prophecy. She must choose whether to trust him without knowing the outcome. Freedom begins with accepting the risk of the unknown.",
+  "An amnesiac boy, the Stardust Wanderer, accidentally finds the first forbidden apple. He guides Snow White through a forest that devours souls, unaware that he belongs to an ancient prophecy. She must choose whether to trust him without knowing the outcome. Freedom begins with accepting the risk of the unknown.",
   "In an ancient sleeping kingdom, the Crimson Emperor believes absolute power can establish eternal order and seeks Snow White's divinity. Confronted with authority capable of preserving order, she must decide whether anyone may determine another's future. Power does not automatically confer justice.",
   "The High Hierophant preserves the religion and teachings left by the gods. Outwardly devout, he secretly spreads divine laws altered by the Devil. Snow White must identify their lies and refuse to confuse tradition with truth. Genuine faith permits questioning.",
   "Two souls inhabit the Twin-Souled Oracle: one loyal to Snow White, the other to Death. She must weigh their different loyalties and truths rather than deny either soul freedom because it chooses differently. Trust cannot require the erasure of another's independent will.",

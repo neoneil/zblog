@@ -1,5 +1,6 @@
 
 "use client";
+import { isFarewellReading } from "@/features/tarot/lib/hierophant";
 import { readingFetch } from "@/features/billing/lib/reading-fetch";
 import { MembershipActions } from "@/features/billing/components/membership-actions";
 
@@ -225,7 +226,7 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
             {isFinanceSituation ? (
               <Link href="/tarot-ai/finances" aria-current="location">{t({ zh: "财务情境", en: "Financial Situations" })}</Link>
             ) : (
-              <Link href="/tarot-ai/relationships" aria-current={config.layout ? "location" : undefined}>{t({ zh: "关系情境", en: "Relationship Situations" })}</Link>
+              <Link href="/tarot-ai/relationships" aria-current={config.layout ? "location" : undefined}>{t({ zh: "教皇的121道爱情审问", en: "The Hierophant · 121 Questions of Love" })}</Link>
             )}
           </nav>
           <header className={styles.heading}>
@@ -234,7 +235,7 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
             {accessLabel && <p className={styles.access}>{accessLabel}</p>}
             {mode === "love" && (
               <Link href="/tarot-ai/relationships" className={styles.relationshipLink}>
-                {t({ zh: "查看全部 121 种关系情境", en: "Explore all 121 relationship situations" })}
+                {t({ zh: "探索教皇的 11 扇爱情之门", en: "Explore the Hierophant’s 11 doors" })}
               </Link>
             )}
           </header>
@@ -327,6 +328,12 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
           </section>
           {!accessStatus.authenticated && stage === "done" && (
             <MembershipActions signedIn={false} actions={["signUp", "signIn"]} returnTo={config.href} />
+          )}
+          {isFarewellReading(mode) && readingSections && (
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link className="underline" href="/apple-tree#write-apple-message">{t({ zh: "在苹果树写下心声", en: "Write a reflection at the Apple Tree" })}</Link>
+              <Link className="underline" href="/tonight">{t({ zh: "抽取今日星语反思卡", en: "Draw today’s reflection card" })}</Link>
+            </div>
           )}
           {stage !== "idle" && <TarotReadingNotice />}
           {mode === "yes-no" && (loading || reading) && <p className={styles.verdict} role="status">{tarotAnswerLabels[getYesNoAnswer(selectedCards)]}</p>}

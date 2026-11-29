@@ -23,7 +23,7 @@ const catalogConfigs = {
   relationships: {
     data: relationships,
     prefix: "relationship",
-    title: { zh: "关系情境", en: "Relationship Situations" },
+    title: { zh: "教皇的121道爱情审问", en: "The Hierophant · 121 Questions of Love" },
     introduction: {
       zh: "选一个贴近你目前处境的问题，用韦特塔罗看清这段关系。",
       en: "Choose a question that fits your situation and explore it with Rider–Waite tarot.",

@@ -1,11 +1,13 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { loveDoors } from "@/features/tarot/lib/hierophant";
 import dynamic from "next/dynamic";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { isTarotReadingMode, tarotModes } from "@/lib/tarot/reading-modes";
-import { getMyReading } from "./actions";
+import { getMyReading, updateMyLoveMirror } from "./actions";
 import type { ArchivedReadingSku, ReadingDetail, ReadingSummary } from "./reading-archive";
 
 const ReadingDetailPanel = dynamic(() => import("./reading-detail-panel"));
@@ -18,13 +20,17 @@ const groups = [
     href: "/synastry", open: { zh: "去双人合盘", en: "Open Synastry" }, skus: ["synastry"] },
 ] satisfies { id: string; title: { zh: string; en: string }; href: string; open: { zh: string; en: string }; skus: ArchivedReadingSku[] }[];
 
-function ReadingEntry({ record, title }: { record: ReadingSummary; title: string }) {
+function ReadingEntry({ record, title, loveMirror = false }: { record: ReadingSummary; title: string; loveMirror?: boolean }) {
   const { language, t } = usePreferences();
   const [detail, setDetail] = useState<ReadingDetail | null>(null);
   const [failed, setFailed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [pending, startTransition] = useTransition();
   const requested = useRef(false);
+  const router = useRouter();
+  const [reflection, setReflection] = useState("");
+  const [notice, setNotice] = useState("");
+  const [deleted, setDeleted] = useState(false);
   const time = record.completed_at ?? record.created_at;
   const date = new Intl.DateTimeFormat(language === "zh" ? "zh-CN" : "en-AU", {
     timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short",
@@ -39,6 +45,8 @@ function ReadingEntry({ record, title }: { record: ReadingSummary; title: string
         const report = await getMyReading(record.id);
         if (!report) throw new Error("Reading unavailable");
         setDetail(report);
+        const saved = (report.result as { reflection?: unknown } | null)?.reflection;
+        setReflection(typeof saved === "string" ? saved : "");
       } catch {
         requested.current = false;
         setFailed(true);
@@ -46,6 +54,21 @@ function ReadingEntry({ record, title }: { record: ReadingSummary; title: string
     });
   }
 
+  function changeMirror(value: string | null) {
+    setNotice("");
+    startTransition(async () => {
+      try {
+        if (!(await updateMyLoveMirror(record.id, value))) throw new Error("Update failed");
+        if (value === null) setDeleted(true);
+        else setNotice(t({ zh: "反思已保存。", en: "Reflection saved." }));
+        router.refresh();
+      } catch {
+        setNotice(t({ zh: "未能保存更改，请重试。", en: "Your changes could not be saved. Try again." }));
+      }
+    });
+  }
+
+  if (deleted) return null;
   return (
     <details
       className="group rounded-lg border border-[var(--border)] bg-[var(--card)]"
@@ -69,6 +92,23 @@ function ReadingEntry({ record, title }: { record: ReadingSummary; title: string
           <Button size="sm" variant="secondary" onClick={load}>{t({ zh: "重试", en: "Retry" })}</Button>
         </div>}
         {expanded && detail && <ReadingDetailPanel detail={detail} />}
+        {loveMirror && detail && (
+          <div className="mt-5 space-y-3 border-t border-[var(--border)] pt-5">
+            <label className="block space-y-2">
+              <span>{t({ zh: "我的私人反思", en: "My private reflection" })}</span>
+              <textarea rows={4} maxLength={2000} value={reflection} disabled={pending}
+                onChange={(event) => setReflection(event.target.value)}
+                className="block w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3" />
+            </label>
+            <div className="flex flex-wrap gap-3">
+              <Button size="sm" disabled={pending} onClick={() => changeMirror(reflection)}>{t({ zh: "保存反思", en: "Save reflection" })}</Button>
+              <Button size="sm" variant="danger" disabled={pending} onClick={() => {
+                if (window.confirm(t({ zh: "删除这次解读及私人反思？", en: "Delete this reading and its private reflection?" }))) changeMirror(null);
+              }}>{t({ zh: "删除记录", en: "Delete record" })}</Button>
+            </div>
+            {notice && <p role="status">{notice}</p>}
+          </div>
+        )}
       </div>
     </details>
   );
@@ -77,13 +117,41 @@ function ReadingEntry({ record, title }: { record: ReadingSummary; title: string
 export function ReadingCollections({
   records,
   unavailable = records === undefined,
+  signedIn = false,
 }: {
   records?: ReadingSummary[];
   unavailable?: boolean;
+  signedIn?: boolean;
 }) {
   const { t } = usePreferences();
+  const mirrors = (records ?? []).filter((record) => record.mode?.startsWith("relationship-"));
+  const explored = new Set(mirrors.map((record) => record.mode));
+  const opened = loveDoors.filter((door) => door.questions.some((question) => explored.has(`relationship-${question.id}`))).length;
   return (
     <>
+      <section id="love-mirrors" aria-labelledby="love-mirrors-title" className="scroll-mt-24 space-y-4">
+        <h2 id="love-mirrors-title" className="text-2xl font-semibold">{t({ zh: "我的 121 面爱情之镜", en: "My 121 Mirrors of Love" })}</h2>
+        {signedIn ? (
+          <>
+            <div className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
+              <p className="text-sm text-[var(--text-soft)]">{t({ zh: "这里保存你的解读和反思，供你回看。记录默认私密，会保留到你删除为止。删除记录不会移除付款流水。", en: "Your private readings and reflections are kept here for review until you delete them. Deleting a reading leaves its payment record intact." })}</p>
+              <div className="grid grid-cols-3 gap-3 text-center text-sm">
+                <p><strong className="block text-xl">{explored.size}</strong>{t({ zh: "已探索问题", en: "Questions explored" })}</p>
+                <p><strong className="block text-xl">{opened}</strong>{t({ zh: "已开启主题", en: "Doors opened" })}</p>
+                <p><strong className="block text-xl">{mirrors.filter((record) => record.has_reflection === "true").length}</strong>{t({ zh: "个人反思", en: "Private reflections" })}</p>
+              </div>
+              <progress max={121} value={explored.size} className="w-full accent-[var(--primary)]" aria-label={t({ zh: "爱情之镜探索进度", en: "Mirrors of Love progress" })} />
+              {unavailable && <p role="status">{t({ zh: "部分解读记录暂时无法读取。", en: "Some readings are temporarily unavailable." })}</p>}
+              <ButtonLink href="/tarot-ai/relationships" size="sm" variant="secondary">{t({ zh: "探索爱情之门", en: "Explore the doors of love" })}</ButtonLink>
+            </div>
+            {mirrors.map((record) => (
+              <ReadingEntry key={record.id} record={record} loveMirror title={isTarotReadingMode(record.mode) ? t(tarotModes[record.mode].title) : ""} />
+            ))}
+          </>
+        ) : (
+          <ButtonLink href="/login?next=%2Faccount%23love-mirrors" variant="secondary">{t({ zh: "登录查看我的爱情之镜", en: "Sign in to view My Mirrors of Love" })}</ButtonLink>
+        )}
+      </section>
       {groups.map((group) => {
         const entries = (records ?? []).filter((item) => group.skus.some((sku) => sku === item.sku));
         return (

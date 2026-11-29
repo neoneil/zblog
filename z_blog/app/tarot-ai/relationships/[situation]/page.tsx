@@ -16,5 +16,5 @@ export default async function RelationshipSituationPage({ params }: Props) {
   const { situation } = await params;
   const mode = `relationship-${situation}`;
   if (!isSituationMode(mode)) notFound();
-  return <TarotExperiencePage mode={mode} />;
+  return <TarotExperiencePage mode={mode} manualReading />;
 }

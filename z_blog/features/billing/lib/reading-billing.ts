@@ -25,6 +25,9 @@ function readingResponse(stored: Record<string, unknown> | null) {
   if (!stored || !Object.hasOwn(stored, "archive")) return NextResponse.json(stored);
   const response = { ...stored };
   delete response.archive;
+  delete response.reflection;
+  delete response.reflectionVersion;
+  delete response.reflectionPresent;
   return NextResponse.json(response);
 }
 
@@ -82,7 +85,12 @@ export async function beginReading(
         { status: error.message.includes("REQUEST_RELEASED") ? 409 : 503 },
       ),
     );
-  if (data.status === "completed") return idle(readingResponse(data.result));
+  if (data.status === "completed") {
+    return idle(data.result ? readingResponse(data.result) : NextResponse.json(
+      { error: "此解读已删除。 / This reading was deleted.", code: "reading_deleted" },
+      { status: 410 },
+    ));
+  }
   if (data.status === "processing")
     return idle(
       NextResponse.json(

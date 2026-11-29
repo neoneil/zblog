@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { siteNavigation } from "./navigation-data";
-import { usePreferences } from "./preferences-provider";
+import { usePreferences, type LocalizedCopy } from "./preferences-provider";
 import styles from "./footer-navigation.module.css";
 import glowStyles from "./navigation-link.module.css";
 
-export default function FooterNavigation() {
+export default function FooterNavigation({ policies }: { policies: { slug: string; title: LocalizedCopy }[] }) {
   const { language, t } = usePreferences();
 
   return (
@@ -35,6 +35,20 @@ export default function FooterNavigation() {
             </ul>
           </section>
         ))}
+        <section aria-labelledby="footer-policies">
+          <h3 id="footer-policies" className={styles.title}>
+            <Link className={glowStyles.link} href="/policies">
+              {t({ zh: "网站条款与政策", en: "Terms and Conditions" })}
+            </Link>
+          </h3>
+          <ul className={styles.children}>
+            {policies.map(({ slug, title }) => (
+              <li key={slug}>
+                <Link className={glowStyles.link} href={`/policies/${slug}`}>{t(title)}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </nav>
   );

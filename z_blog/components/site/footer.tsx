@@ -1,7 +1,21 @@
+import policies from "@/features/policies/content.json";
 import Container from "./container";
 import FooterNavigation from "./footer-navigation";
 import { LocalizedText } from "./preferences-provider";
 import { siteCopy } from "@/lib/i18n/copy";
+
+const featuredPolicySlugs = [
+  "stars-credit-policy",
+  "privacy-policy",
+  "disclaimer",
+  "membership-policy",
+  "refund-cancellation-policy",
+];
+
+const featuredPolicies = featuredPolicySlugs.flatMap((slug) => {
+  const policy = policies.find((entry) => entry.slug === slug);
+  return policy ? [{ slug, title: policy.title }] : [];
+});
 
 export default function Footer() {
   return (
@@ -16,7 +30,7 @@ export default function Footer() {
               <LocalizedText copy={siteCopy.footerDescription} />
             </p>
           </div>
-          <FooterNavigation />
+          <FooterNavigation policies={featuredPolicies} />
           <div className="mt-10 flex flex-col gap-3 border-t border-[var(--border)] pt-6 text-sm text-[var(--text-faint)] sm:flex-row sm:items-center sm:justify-between">
             <p>
               © 2026 <LocalizedText copy={siteCopy.brand} />.{" "}
