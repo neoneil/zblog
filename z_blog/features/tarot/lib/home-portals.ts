@@ -1,5 +1,6 @@
+import { siteImage } from "@/lib/site-images";
 import { getProduct, productHref } from "@/features/services/lib/catalog";
-import { tarotCollections, tarotEntries } from "./entry-catalog";
+import { tarotCollections } from "./entry-catalog";
 
 const email = getProduct("personal-tarot-email");
 const voice = getProduct("tarot-reading");
@@ -16,7 +17,7 @@ export const tarotHomePortals = [
       zh: "即时解读 · 快速指引",
       en: "Instant insight · Clear guidance",
     },
-    image: tarotEntries[0].image,
+    image: siteImage("tarot-readings"),
     href: tarotCollections.readings.href,
     action: { zh: "立即测算", en: "Start reading" },
     containImage: false,
@@ -46,7 +47,7 @@ export const tarotHomePortals = [
       zh: "系统课程 · 图文精解",
       en: "Structured study · Illustrated wisdom",
     },
-    image: tarotEntries[1].image,
+    image: siteImage("tarot-library"),
     href: tarotCollections.library.href,
     action: { zh: "了解更多", en: "Explore meanings" },
     containImage: false,

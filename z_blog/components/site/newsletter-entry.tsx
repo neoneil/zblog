@@ -1,5 +1,6 @@
 "use client";
 
+import { siteImage } from "@/lib/site-images";
 import Image from "next/image";
 import { usePreferences } from "./preferences-provider";
 import { Card, CardContent } from "@/components/ui/card";
@@ -10,12 +11,12 @@ export default function NewsletterEntry() {
   const { t } = usePreferences();
   return <Card className={styles.card}>
     <div className={styles.media}>
-      <Image src="/knowledge/xingchenlaixin.png" alt="" fill sizes="(max-width: 639px) 100vw, 672px" className={styles.image} />
+      <Image src={siteImage("newsletter")} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className={styles.image} />
     </div>
     <CardContent className={styles.copy}>
       <h2 className="text-xl font-semibold text-[var(--heading)]">{t({ en: "NEWSLETTER", zh: "星辰来信" })}</h2>
       <p>{t({ zh: "订阅宇宙的低语，开启属于你的灵魂探索之旅。", en: "Receive celestial insights and begin your journey of self-discovery." })}</p>
-      <NewsletterForm />
+      <div className="mt-auto"><NewsletterForm /></div>
     </CardContent>
   </Card>;
 }

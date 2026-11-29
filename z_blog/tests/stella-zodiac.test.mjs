@@ -17,7 +17,8 @@ function load(file) {
     },
   );
   const exports = {};
-  const resolve = (name) => name.startsWith(".") ? load(new URL(name + ".ts", url)) : require(name);
+  const resolve = (name) => name.startsWith(".") ? load(new URL(name + ".ts", url))
+    : name === "@/lib/site-images" ? load("../lib/site-images.ts") : require(name);
   new Function("require", "exports", outputText)(resolve, exports);
   return exports;
 }

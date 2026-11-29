@@ -1,3 +1,4 @@
+import { siteImage } from "@/lib/site-images";
 export const celestialEntries = [
   {
     title: { en: "STELLAR EXPLORER", zh: "星象天机" },
@@ -5,7 +6,7 @@ export const celestialEntries = [
       en: "Explore Eleven Astrology Tools — From Birth Charts and Zodiac Compatibility to Today's Sky, Moon Calendars, Numerology, Eclipses, and Birthday Horoscopes. Unlock the Secrets of the Cosmos.",
       zh: "探索十一项占星工具，从出生星盘、星座配对、今日星空到月亮日历、生命数字、日月食与生日密码，揭开宇宙星辰的神秘奥秘。",
     },
-    backgroundImage: "/knowledge/xingxiangtianji.png",
+    backgroundImage: siteImage("celestial"),
   },
   {
     title: { en: "ZODIAC SIGNS", zh: "黄道十二宫" },
@@ -29,7 +30,7 @@ export const celestialEntries = [
       en: "Explore Tarot and Astrology Courses, Immerse Yourself in Stardust Stories, and Discover Ancient Wisdom Through Inspiring Videos.",
       zh: "探索塔罗与占星课程，沉浸于星尘原创故事，在精彩影像中开启神秘学智慧之旅。",
     },
-    backgroundImage: "/knowledge/xingxueyingyuan.png",
+    backgroundImage: siteImage("cinema"),
   },
 ];
 

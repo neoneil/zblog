@@ -1,5 +1,6 @@
 "use client";
 
+import { SiteBanner } from "@/components/site/site-banner";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -55,6 +56,8 @@ export default function StellaToolsOverview() {
           })}
         </ul>
       }
-    />
+    >
+      <SiteBanner name="celestial-hero" />
+    </ExploreShell>
   );
 }

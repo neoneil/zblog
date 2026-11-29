@@ -1,6 +1,7 @@
+import { siteImage } from "@/lib/site-images";
 export const serviceGuideImages: Partial<Record<string, string>> = {
-  "transits-course": "/products/arcane-astrology-course.png",
-  "tarot-course": "/products/arcane-tarot-course.png",
-  "natal-masterclass": "/products/arcane-chart-consultation.png",
-  "tarot-reading": "/products/arcane-tarot-consultation.png",
+  "transits-course": siteImage("astrology-study"),
+  "tarot-course": siteImage("tarot-study"),
+  "natal-masterclass": siteImage("chart-voice"),
+  "tarot-reading": siteImage("tarot-voice"),
 };

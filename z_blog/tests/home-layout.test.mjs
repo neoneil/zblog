@@ -18,7 +18,6 @@ test("homepage assembles existing modules in plan order without nesting page mai
     "<ServicesList embedded",
     "<ContactSection",
     "home-newsletter",
-    "<AboutSection embedded",
   ];
   let cursor = -1;
   for (const item of order) {

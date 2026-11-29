@@ -3,14 +3,14 @@ import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getStarCard } from "./cards";
 
-export async function signPng(key: string, filename?: string) {
-  const endpoint = process.env.CLOUDFLARE_R2_S3_API_ENDPOINT;
-  const accessKeyId = process.env.CLOUDFLARE_R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY;
+export async function signPng(key: string, filename?: string, env: Readonly<Record<string, string | undefined>> = process.env) {
+  const endpoint = env.CLOUDFLARE_R2_S3_API_ENDPOINT;
+  const accessKeyId = env.CLOUDFLARE_R2_ACCESS_KEY_ID;
+  const secretAccessKey = env.CLOUDFLARE_R2_SECRET_ACCESS_KEY;
   if (!endpoint || !accessKeyId || !secretAccessKey) throw new Error("Missing R2 configuration");
   const client = new S3Client({ region: "auto", endpoint, forcePathStyle: true, credentials: { accessKeyId, secretAccessKey } });
   return getSignedUrl(client, new GetObjectCommand({
-    Bucket: process.env.CLOUDFLARE_R2_BUCKET ?? "videos",
+    Bucket: env.CLOUDFLARE_R2_BUCKET ?? "videos",
     Key: key,
     ResponseContentType: "image/png",
     ...(filename && { ResponseContentDisposition: `attachment; filename="${filename}"` }),

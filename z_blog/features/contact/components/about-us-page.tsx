@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteImage } from "@/lib/site-images";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
@@ -45,12 +46,9 @@ export default function AboutUsPage() {
       <Container>
         <section className={styles.hero} aria-labelledby="about-us-title">
           <Image
-            src="/about/two-sides-one-universe.png"
+            src={siteImage("about")}
             data-brand-art
-            alt={t({
-              zh: "现实中的自己与星辰下的另一个自己，在湖畔相遇",
-              en: "Two sides of the founder meet beneath the stars beside a lake",
-            })}
+            alt=""
             fill
             priority
             sizes="(max-width: 1440px) 100vw, 1312px"

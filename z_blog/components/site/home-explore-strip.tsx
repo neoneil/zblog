@@ -1,15 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import {
-  Circle,
-  LockKeyhole,
-  ShoppingBag,
-  Sparkle,
-  Star,
-  TreeDeciduous,
-  UsersRound,
-} from "lucide-react";
+import Image from "next/image";
+import { Sparkle } from "lucide-react";
+import { siteImage } from "@/lib/site-images";
 import { usePreferences } from "./preferences-provider";
 import styles from "./home-explore-strip.module.css";
 
@@ -39,12 +33,6 @@ const entries = [
     },
   },
   {
-    id: "community",
-    href: "/community",
-    title: { zh: "星魂社区", en: "Stellar Community" },
-    subtitle: { zh: "你的星辰同行", en: "Your companions among the stars" },
-  },
-  {
     id: "shop",
     href: "/services",
     title: { zh: "奥秘商店", en: "Mystic Shop" },
@@ -54,48 +42,6 @@ const entries = [
     },
   },
 ] as const;
-
-function EntryIcon({ id }: { id: (typeof entries)[number]["id"] }) {
-  if (id === "archive")
-    return <TreeDeciduous strokeWidth={1.25} className={styles.tree} />;
-  if (id === "celestial")
-    return (
-      <span className={styles.planet}>
-        <Circle strokeWidth={1.1} />
-        <span className={styles.planetRing} />
-        <span className={styles.planetRingOuter} />
-      </span>
-    );
-  if (id === "cinema")
-    return (
-      <span className={styles.reel}>
-        <Circle strokeWidth={1.3} />
-        {[0, 1, 2, 3, 4].map((index) => (
-          <span
-            key={index}
-            className={styles.reelSpoke}
-            style={{ transform: `rotate(${index * 72}deg)` }}
-          >
-            <Circle strokeWidth={2} />
-          </span>
-        ))}
-        <Circle strokeWidth={2} className={styles.reelCenter} />
-      </span>
-    );
-  if (id === "community")
-    return (
-      <span className={styles.community}>
-        <UsersRound strokeWidth={1.25} />
-        <LockKeyhole strokeWidth={1.6} className={styles.keyhole} />
-      </span>
-    );
-  return (
-    <span className={styles.shop}>
-      <ShoppingBag strokeWidth={1.25} />
-      <Star strokeWidth={1.2} className={styles.shopStar} />
-    </span>
-  );
-}
 
 export default function HomeExploreStrip() {
   const { t, language } = usePreferences();
@@ -110,8 +56,9 @@ export default function HomeExploreStrip() {
         {entries.map((entry) => (
           <li key={entry.id} className={styles.entry}>
             <Link href={entry.href} className={styles.entryLink}>
-              <div className={styles.icon} aria-hidden="true">
-                <EntryIcon id={entry.id} />
+              <div className={styles.entryMedia}>
+                <Image src={siteImage(entry.id)} alt="" fill
+                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw" />
               </div>
               <h2 className={styles.title}>{t(entry.title)}</h2>
               <p className={styles.subtitle}>{t(entry.subtitle)}</p>

@@ -2,8 +2,7 @@ import Image from "next/image";
 import { ParentingNewsletter } from "@/components/ParentingLabSection";
 import { CalculatorsHomeSection } from "@/components/site/home-tool-sections";
 import HomeTarotPortals from "@/components/site/home-tarot-portals";
-import { AboutSection } from "@/features/contact/components/about-contact";
-import ContactEntry from "@/features/contact/components/contact-entry";
+import ContactEntry, { CommunityEntry } from "@/features/contact/components/contact-entry";
 import Container from "@/components/site/container";
 import EventAnnouncement from "@/features/services/components/event-announcement";
 import HomeExploreStrip from "@/components/site/home-explore-strip";
@@ -41,7 +40,8 @@ export default async function HomePage() {
         <Container>
           <CalculatorsHomeSection />
 
-          <div className="grid items-stretch gap-6 lg:grid-cols-2">
+          <div className="grid items-stretch gap-6 lg:grid-cols-3">
+            <CommunityEntry />
             <ContactEntry />
             <section
               id="home-newsletter"
@@ -50,7 +50,6 @@ export default async function HomePage() {
               <ParentingNewsletter />
             </section>
           </div>
-          <AboutSection embedded />
         </Container>
       </div>
       <EventAnnouncement />

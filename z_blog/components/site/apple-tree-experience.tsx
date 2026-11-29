@@ -1,5 +1,6 @@
 "use client";
 
+import { siteImage, siteImages } from "@/lib/site-images";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import Image from "next/image";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -40,14 +41,11 @@ export default function AppleTreeExperience() {
     <section aria-labelledby="apple-tree-title" className="py-6 sm:py-10">
       <div className="relative">
         <Image
-          src="/appletree.png"
+          src={siteImage("apple-tree-hero")}
           data-brand-art
-          alt={t({
-            zh: "星空湖畔两棵挂满心愿卡的苹果树",
-            en: "Two apple trees filled with wish cards beside a starlit lake",
-          })}
-          width={1755}
-          height={896}
+          alt=""
+          width={siteImages["apple-tree-hero"].width}
+          height={siteImages["apple-tree-hero"].height}
           sizes="(max-width: 1280px) 100vw, 1280px"
           priority
           className="block h-auto w-full rounded-[var(--radius-md)]"

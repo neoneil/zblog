@@ -5,6 +5,12 @@
 - If the current branch is not `neo-backend`, immediately notify the user and pause project code changes. Do not automatically switch branches or modify another contributor's branch.
 - Work on a different branch only when the user explicitly requests it.
 
+## Cloudflare R2
+
+- For all R2-related agent operations in this project, load R2 settings exclusively from .env.r2-target.local by default. This file points to the client's R2 account and its videos bucket.
+- Do not read R2 credentials from .env.local or fall back to the developer's R2 if the target file is absent or incomplete. Check the expected account endpoint and bucket before any write. Use the developer's R2 only when the user explicitly authorizes it for the current operation.
+- Keep credentials out of command output and version control. This rule governs agent operations; app runtime environment settings are changed only when requested.
+
 ## Membership And Payments Handoff
 
 - When resuming membership/payment work, including when the user says to continue that task, read `docs/payments/CURRENT-PROGRESS.md`, `docs/payments/AGENTS.md`, and `docs/payments/STRIPE-SETUP.md` first.

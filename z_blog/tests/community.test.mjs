@@ -11,6 +11,7 @@ function load(file) {
   }).outputText;
   new Function('exports', 'require', output)(exports, name => {
     if (name === '@/features/stella/lib/explore-config') return load('features/stella/lib/explore-config.ts');
+    if (name === '@/lib/site-images') return load('lib/site-images.ts');
     if (name === './celestial-entries') return load('features/stella/lib/celestial-entries.ts');
     throw new Error(name);
   });

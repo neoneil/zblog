@@ -23,10 +23,11 @@ test("About Us replaces only the requested page and has one H1 and three narrati
  assert.doesNotMatch(page,/<form|fetch\(|dangerouslySetInnerHTML/);
  assert.match(read("../app/contact/page.tsx"),/<ContactSection \/>/);
   assert.doesNotMatch(read("../features/services/components/product-detail.tsx"), /\/aboutus#contact-title/);
- assert.match(read("../app/page.tsx"),/<AboutSection embedded \/>/);
+ assert.doesNotMatch(read("../app/page.tsx"),/<AboutSection\b/);
  assert.match(page,/prefers-reduced-motion/);
 });
-test("the supplied original hero exists and full theme tokens drive the new page",()=>{
- const path=new URL("../public/about/two-sides-one-universe.png",import.meta.url);assert.ok(existsSync(path));const image=readFileSync(path);assert.equal(image.subarray(1,4).toString(),"PNG");assert.ok(image.readUInt32BE(16)>1200&&image.readUInt32BE(20)>700);
+test("the new R2 hero replaces the retired local image and uses theme tokens",()=>{
+ assert.equal(existsSync(new URL("../public/about/two-sides-one-universe.png", import.meta.url)), false);
+ assert.match(read("../features/contact/components/about-us-page.tsx"), /src=\{siteImage\("about"\)\}/);
  const css=read("../features/contact/components/about-us-page.module.css");assert.match(css,/var\(--reading-ink\)/);assert.match(css,/var\(--title-ink-dark\)/);assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
 });

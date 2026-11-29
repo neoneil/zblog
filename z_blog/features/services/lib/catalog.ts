@@ -1,3 +1,4 @@
+import { siteImage } from "@/lib/site-images";
 import type { LocalizedCopy as Copy } from "@/components/site/preferences-provider";
 import { serviceGuideImages } from "./service-guide-assets";
 
@@ -15,6 +16,11 @@ export type Product = {
   description?: Copy;
   sections: { title: Copy; paragraphs?: Copy[]; bullets?: Copy[] }[];
 };
+const shopFeatureImages: Record<string, string> = {
+  "personal-tarot-email": siteImage("tarot-email"),
+  "mystic-salons": siteImage("salons"),
+};
+
 const legacyProducts: Product[] = [
   {
     id: "transits-course",
@@ -188,23 +194,23 @@ const offerings = [
 ] satisfies Omit<Product, "date" | "sections">[];
 
 export const products: Product[] = offerings.map((item, index) => ({
-  ...item, image: serviceGuideImages[item.id] ?? `/products/${item.image}.png`, date: `2026-01-${String(index + 1).padStart(2, "0")}`,
+  ...item, image: serviceGuideImages[item.id] ?? shopFeatureImages[item.id] ?? `/products/${item.image}.png`, date: `2026-01-${String(index + 1).padStart(2, "0")}`,
   sections: [{ title: { en: "Details & Arrangements", zh: "详情与安排" }, paragraphs: [item.intro, { en: "This is a product preview with an example AUD price. Checkout is not available yet. Contact us for availability, booking or delivery details.", zh: "目前为商品预览，AUD 价格仅为示例，尚未开放结算。课程预约、供货与配送安排请联系我们确认。" }] }],
 }));
 
 export const videoCourses: Product[] = [
   {
-    id: "waite-course", image: "/video-hub/xingxueyingyuan03.png",
+    id: "waite-course", image: siteImage("cinema-waite"),
     title: { zh: "韦特塔罗课程", en: "Rider–Waite Tarot Course" },
     intro: { zh: "探索韦特塔罗牌面、象征与解读方法。", en: "Explore Rider–Waite tarot imagery, symbolism and reading methods." },
   },
   {
-    id: "thoth-course", image: "/video-hub/xingchenyingyuan04.png",
+    id: "thoth-course", image: siteImage("cinema-thoth"),
     title: { zh: "托特塔罗课程", en: "Thoth Tarot Course" },
     intro: { zh: "探索透特塔罗的牌义、生命之树与秘学象征。", en: "Explore Thoth tarot meanings, the Tree of Life and esoteric symbolism." },
   },
   {
-    id: "astrology-course", image: "/video-hub/xingchenyingyuan05.png",
+    id: "astrology-course", image: siteImage("cinema-astrology"),
     title: { zh: "摘星树课程", en: "Star-Picking Tree Course" },
     intro: { zh: "从星座、行星与宫位出发，学习本命盘与行运的解读。", en: "Study signs, planets and houses, and explore natal charts and transits." },
   },

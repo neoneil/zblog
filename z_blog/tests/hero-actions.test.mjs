@@ -17,9 +17,12 @@ function visit(node) {
 visit(ast);
 const catalog = {};
 const assets = {};
-new Function('exports', ts.transpileModule(read('features/services/lib/service-guide-assets.ts'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText)(assets);
+const images = {};
+new Function('exports', ts.transpileModule(read('lib/site-images.ts'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText)(images);
+new Function('exports', 'require', ts.transpileModule(read('features/services/lib/service-guide-assets.ts'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText)(assets, () => images);
 new Function('exports', 'require', ts.transpileModule(read('features/services/lib/catalog.ts'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText)(catalog, name => {
   if(name === './service-guide-assets') return assets;
+  if(name === '@/lib/site-images') return images;
   throw new Error(name);
 });
 

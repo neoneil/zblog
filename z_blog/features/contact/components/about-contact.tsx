@@ -38,13 +38,12 @@ export default function AboutContact() {
   );
 }
 
-export function AboutSection({ embedded = false }: { embedded?: boolean }) {
+export function AboutSection() {
   const { t } = usePreferences();
-  const Heading = embedded ? "h2" : "h1";
   return (
-    <section id={embedded ? "home-about" : undefined} className={styles.about}>
+    <section className={styles.about}>
       <p className={styles.eyebrow}>{t({ en: "About Us", zh: "关于我们" })}</p>
-      <Heading>{t({ en: "Stellarnests", zh: "星辰之巢" })}</Heading>
+      <h1>{t({ en: "Stellarnests", zh: "星辰之巢" })}</h1>
       <p>
         {t({
           en: "We bring astrology, tarot and thoughtful learning into a space for curiosity, self-understanding and meaningful connection.",

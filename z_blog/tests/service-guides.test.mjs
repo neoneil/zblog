@@ -17,6 +17,7 @@ function load(file) {
     },
   }).outputText;
   new Function("exports", "require", js)(exports, (name) => {
+    if (name === "@/lib/site-images") return load("lib/site-images.ts");
     if (name.startsWith("."))
       return load(
         normalize(dirname(file) + "/" + name).replaceAll("\\", "/") + ".ts",
@@ -37,18 +38,16 @@ const ids = [
   "tarot-reading",
 ];
 
-test("Word-defined guides and embedded images apply to exactly four online products", () => {
+test("Word-defined guides and R2 cover images apply to exactly four online products", () => {
   assert.deepEqual(Object.keys(serviceGuides).sort(), [...ids, "personal-tarot-email", "mystic-salons", "stellar-soul-sigil"].sort());
+  const { siteImages } = load("lib/site-images.ts");
   assert.deepEqual(Object.keys(serviceGuideImages).sort(), ids.slice().sort());
   assert.equal(products.length, 10);
   for (const id of ids) {
     const product = products.find((p) => p.id === id);
     assert.equal(product.image, serviceGuideImages[id]);
-    const path = new URL("public" + product.image, root);
-    assert.ok(existsSync(path));
-    const png = readFileSync(path);
-    assert.equal(png.subarray(1, 4).toString(), "PNG");
-    assert.ok(png.readUInt32BE(16) > 600 && png.readUInt32BE(20) > 600);
+    const asset = Object.values(siteImages).find(({ id }) => product.image === `/api/site-images/${id}`);
+    assert.ok(asset && asset.width > 600 && asset.height > 600);
   }
   for (const product of products.filter((p) => p.category === "physical")) {
     assert.equal(serviceGuides[product.id], undefined);

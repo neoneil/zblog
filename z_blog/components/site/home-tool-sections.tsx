@@ -1,5 +1,6 @@
 "use client";
 
+import { siteImage } from "@/lib/site-images";
 import Link from "next/link";
 import Image from "next/image";
 import { BookOpen, Globe, Hash, Heart, Sparkles } from "lucide-react";
@@ -28,7 +29,7 @@ const calculatorEntries: Entry[] = [
     },
     href: "/astroplate",
     icon: Globe,
-    image: "/knowledge/benmingxingtu.png",
+    image: siteImage("natal-chart"),
   },
   {
     title: { en: "SYNASTRY", zh: "双人合盘" },
@@ -38,7 +39,7 @@ const calculatorEntries: Entry[] = [
     },
     href: "/synastry",
     icon: Heart,
-    image: "/knowledge/shuangrenhepan.png",
+    image: siteImage("synastry"),
   },
   {
     title: { en: "STELLAR BIRTH CHART", zh: "星辰命盘" },
@@ -49,7 +50,7 @@ const calculatorEntries: Entry[] = [
     href: "/stella",
     guide: "/stella/birth-chart",
     icon: Globe,
-    image: "/knowledge/xingchenmingpan.png",
+    image: siteImage("stellar-chart"),
   },
   {
     title: { en: "NUMEROLOGY", zh: "生命灵数" },
@@ -59,7 +60,7 @@ const calculatorEntries: Entry[] = [
     },
     href: "/stella/numerology",
     icon: Hash,
-    image: "/knowledge/shengminglingshu.png",
+    image: siteImage("numerology"),
   },
 ];
 

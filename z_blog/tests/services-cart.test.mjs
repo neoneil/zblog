@@ -22,18 +22,22 @@ function load(path, imports = {}) {
   );
   return exports;
 }
+const images = load("../lib/site-images.ts");
+const imageImports = { "@/lib/site-images": images };
 const catalog = load("../features/services/lib/catalog.ts", {
-  "./service-guide-assets": load("../features/services/lib/service-guide-assets.ts"),
+  ...imageImports,
+  "./service-guide-assets": load("../features/services/lib/service-guide-assets.ts", imageImports),
 });
 const cart = load("../features/services/lib/cart.ts", { "./catalog": catalog });
 
-test("ten bilingual products have distinct local images, minor-unit AUD prices and valid routes", () => {
+test("ten bilingual products have distinct catalog images, minor-unit AUD prices and valid routes", () => {
   assert.equal(catalog.products.length, 10);
   assert.equal(new Set(catalog.products.map((p) => p.id)).size, 10);
   assert.equal(new Set(catalog.products.map((p) => p.slug)).size, 10);
   assert.equal(new Set(catalog.products.map((p) => p.image)).size, 10);
   for (const p of catalog.products) {
-    assert.ok(existsSync(new URL(`../public${p.image}`, import.meta.url)));
+    assert.ok(Object.values(images.siteImages).some(({ id }) => p.image === `/api/site-images/${id}`) ||
+      existsSync(new URL(`../public${p.image}`, import.meta.url)));
     assert.ok(Number.isSafeInteger(p.priceCents) && p.priceCents > 0);
     assert.ok(p.title.en.length && p.title.zh.length && p.intro.zh.length);
     assert.equal(catalog.productHref(p), `/services/${p.slug}`);

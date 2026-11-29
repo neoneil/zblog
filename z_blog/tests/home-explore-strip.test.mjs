@@ -19,7 +19,6 @@ const labels = {
     "Esoteric Archive",
     "Celestial Insights",
     "Stellar Cinema",
-    "Stellar Community",
     "Mystic Shop",
   ],
 };
@@ -57,7 +56,7 @@ try {
           await section.locator("h2").allTextContents(),
           labels[language],
         );
-        assert.equal(await section.locator("li").count(), 5);
+        assert.equal(await section.locator("li").count(), 4);
         assert.deepEqual(
           await section
             .locator("a")
@@ -68,7 +67,6 @@ try {
             "/esoteric-archive",
             "/categories/understanding-children",
             "/parentinglab/healingdaily/videos?category=general",
-            "/community",
             "/services",
           ],
         );
@@ -114,7 +112,7 @@ try {
         assert.ok(sizes.every((item) => !item.overflow));
         assert.equal(
           new Set(sizes.map((item) => Math.round(item.top))).size,
-          width === 1440 ? 1 : 3,
+          width === 1440 ? 1 : 4,
         );
         assert.equal(
           await section.evaluate(
@@ -128,7 +126,7 @@ try {
           style: "aside { display: none !important; }",
         });
         console.log(
-          `PASS ${width}px ${theme} ${language}: five entries, placement, wrapping, no placeholder links`,
+          `PASS ${width}px ${theme} ${language}: four entries, placement, wrapping, no placeholder links`,
         );
         await context.close();
       }

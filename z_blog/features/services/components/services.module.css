@@ -74,8 +74,9 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
-.onlineGrid, .physicalGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
-.physicalGrid:not(:empty) { margin-top: 32px; }
+.onlineGrid, .physicalGrid, .featuredRow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.physicalGrid:not(:empty), .featuredRow + .featuredRow { margin-top: 32px; }
+.featuredRow + .onlineGrid:not(:empty) { margin-top: 32px; }
 .cardImage.onlineImage { aspect-ratio: 16 / 9; }
 .cardImage.onlineImage.documentImage { aspect-ratio: 1; }
 .cardImage.documentImage img { object-fit: contain; }
@@ -83,11 +84,12 @@
 .cardContent .cardDescription { font-size: 16px; line-height: 28px; color: var(--subtitle-ink); margin-bottom: 20px; }
 .cardContent h2 { color: var(--archive-heading); overflow-wrap: anywhere; }
 @media (min-width: 640px) {
-  .onlineGrid, .physicalGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .onlineGrid, .physicalGrid, .featuredRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cardContent .cardDescription { font-size: 18px; line-height: 32px; }
 }
 @media (min-width: 1024px) {
   .onlineGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .featuredFirstRow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .physicalGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
@@ -96,6 +98,15 @@
   }
 }
 .onlineGrid > :is([data-product-id="personal-tarot-email"], [data-product-id="mystic-salons"]) .cardImage img {
+  object-fit: contain;
+}
+.featuredRow > :is([data-product-id="tarot-reading"], [data-product-id="personal-tarot-email"]) .cardImage {
+  aspect-ratio: 3 / 2;
+}
+.featuredRow > [data-product-id="mystic-salons"] .cardImage {
+  aspect-ratio: 1;
+}
+.featuredRow > .productCard .cardImage img {
   object-fit: contain;
 }
 .productCard {

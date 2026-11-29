@@ -1,5 +1,7 @@
 "use client";
 
+import { siteImage } from "@/lib/site-images";
+import { SiteBanner } from "@/components/site/site-banner";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +19,12 @@ import {
 } from "../lib/catalog";
 import { ProductCard, ShopShell, styles } from "./shop-shared";
 import archiveStyles from "@/features/thoth/components/knowledge-entries.module.css";
+
+const featuredRows = [
+  ["transits-course", "natal-masterclass", "tarot-course"],
+  ["personal-tarot-email", "tarot-reading"],
+  ["mystic-salons", "stellar-soul-sigil"],
+];
 
 export default function ServicesList({
   embedded = false,
@@ -49,7 +57,7 @@ export default function ServicesList({
           <Card className={styles.productCard}>
             <div className={styles.entryImage}>
               <Image
-                src="/products/arcane-creations.png"
+                src={siteImage("shop")}
                 alt={t({
                   zh: "塔罗与星辰主题的神秘珍藏",
                   en: "Mystical treasures inspired by tarot and the stars",
@@ -70,8 +78,13 @@ export default function ServicesList({
         </Link>
       </section>
     );
+  const showFeaturedRows = filter === "all" && sort === "featured";
+  const remaining = showFeaturedRows
+    ? selected.filter(({ id }) => !featuredRows.some((row) => row.includes(id)))
+    : selected;
   const content = (
     <>
+      <SiteBanner name="shop-hero" className="mb-6" />
       <header className={styles.header}>
         <h1>{title}</h1>
         <div className={`${archiveStyles.subtitle} mt-3`}>{introduction}</div>
@@ -178,15 +191,23 @@ export default function ServicesList({
         </div>
       ) : (
         <>
+          {showFeaturedRows && featuredRows.map((ids, index) => {
+            const row = ids.flatMap((id) => selected.filter((product) => product.id === id));
+            return row.length > 0 && (
+              <div key={ids[0]} className={`${styles.featuredRow} ${index === 0 ? styles.featuredFirstRow : ""}`}>
+                {row.map((product) => <ProductCard key={product.id} product={product} />)}
+              </div>
+            );
+          })}
           <div className={styles.onlineGrid}>
-            {selected
+            {remaining
               .filter((product) => product.category !== "physical")
               .map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
           </div>
           <div className={styles.physicalGrid}>
-            {selected
+            {remaining
               .filter((product) => product.category === "physical")
               .map((product) => (
                 <ProductCard key={product.id} product={product} />
