@@ -111,9 +111,9 @@ export const emailReadingCopy = [
     en: "Choose the number of questions you wish to consult.",
   },
   {
-    zh: "一个问题购买一份塔罗占卜；如果你希望咨询多个独立问题，可以根据问题数量购买相应份数。",
+    zh: "选择 1 题、最多 3 题或最多 6 题的邮件解读套餐。",
     id: 36,
-    en: "One question per tarot reading; if you wish to consult multiple independent questions, purchase the corresponding number of readings.",
+    en: "Choose a reading package for one question, up to three questions, or up to six questions.",
   },
   {
     zh: "无论是爱情、关系、事业、学业、个人成长，还是生活中的重要选择，都可以围绕你最关心的主题提出问题。",

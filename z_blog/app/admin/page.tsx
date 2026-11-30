@@ -73,6 +73,15 @@ export default async function AdminPage() {
             <FeatureCard title="实物商品管理" description="管理奥秘商店的商品图片、双语标题与 STARS 定价。" href="/admin/products" badge="Shop" meta="仅管理员" />
           )}
           {profile.role === "admin" && (
+            <FeatureCard title="数字商品管理" description="管理数字商品的双语内容、图片与澳元定价。" href="/admin/digital-products" badge="Shop" meta="仅管理员" />
+          )}
+          {profile.role === "admin" && (
+            <FeatureCard title="塔罗在线咨询定价" description="管理 30、45、60 和 90 分钟的 AUD 价格。" href="/admin/tarot-reading" badge="Shop" meta="仅管理员" />
+          )}
+          {profile.role === "admin" && (
+            <FeatureCard title="邮件塔罗套餐定价" description="管理 1 题、最多 3 题和最多 6 题的 AUD 套餐价格。" href="/admin/email-tarot" badge="Shop" meta="仅管理员" />
+          )}
+          {profile.role === "admin" && (
             <FeatureCard title="沙龙与活动" description="管理活动、价格、发布时间与报名名单，审核并确认名额。" href="/admin/events" badge="Events" meta="仅管理员" />
           )}
           {profile.role === "admin" && (

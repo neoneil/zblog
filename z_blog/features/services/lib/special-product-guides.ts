@@ -66,8 +66,8 @@ export const lecturesGuide: ServiceGuide = {
         {
           label: c("活动费用及报名信息", "TICKET PRICE"),
           text: c(
-            "当前示例价 AUD 78，正式场次票价与报名安排待确认。",
-            "Current preview price: AUD 78. Final event pricing and registration arrangements are awaiting confirmation.",
+            "请以活动公布的正式场次票价及报名安排为准。",
+            "See the published event for its final ticket price and registration details.",
           ),
         },
         {

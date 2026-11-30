@@ -1,3 +1,4 @@
+import { shopProducts } from "@/features/services/lib/physical-products";
 import Image from "next/image";
 import { ParentingNewsletter } from "@/components/ParentingLabSection";
 import { CalculatorsHomeSection } from "@/components/site/home-tool-sections";
@@ -10,6 +11,9 @@ import HomeHeroContent from "@/components/site/home-hero-content";
 import HomeNovelBanner from "@/components/site/home-novel-banner";
 
 export default async function HomePage() {
+  const servicePreviews = (await shopProducts())
+    .filter(({ id }) => id === "personal-tarot-email" || id === "tarot-reading")
+    .map(({ id, title, intro, image }) => ({ id, title, intro, image }));
   return (
     <main className="brand-home min-h-screen text-[var(--text)]">
       <div className="brand-home-upper pt-4 sm:pt-6 lg:pt-8">
@@ -32,7 +36,7 @@ export default async function HomePage() {
 
           <HomeExploreStrip />
 
-          <HomeTarotPortals />
+          <HomeTarotPortals servicePreviews={servicePreviews} />
           <HomeNovelBanner />
         </Container>
       </div>

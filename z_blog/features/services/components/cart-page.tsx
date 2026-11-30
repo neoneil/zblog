@@ -5,23 +5,27 @@ import Link from "next/link";
 import { ShoppingBag, Trash2 } from "lucide-react";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { formatPrice, formatProductPrice, products, productHref, videoCourses, type Product } from "../lib/catalog";
+import { formatPrice, formatProductPrice, productTotalCents, products, productHref, videoCourses, type Product } from "../lib/catalog";
 import { useCart } from "./use-cart";
 import { QuantityControl, ShopShell, styles } from "./shop-shared";
-import { EMAIL_READING_PRODUCT_ID } from "../lib/email-reading-order";
+import { tarotConsultationDraft } from "../lib/tarot-consultation-draft";
+import { TAROT_READING_ID, tarotDuration, tarotDurationLabel } from "../lib/tarot-reading-options";
+import { EMAIL_READING_PRODUCT_ID, emailPackageLabel, emailPackageSize } from "../lib/email-reading-order";
 import {
   useEmailReadingDraft,
   setEmailReadingDraft,
 } from "./use-email-reading-draft";
+import { natalDrafts } from "../lib/natal-consultation-drafts";
 import emailStyles from "./email-reading.module.css";
 
 export default function CartPage({ catalog = [...products, ...videoCourses] }: { catalog?: Product[] }) {
   const { t, language } = usePreferences(),
     { cart, setQuantity } = useCart();
   const byId = new Map(catalog.map((product) => [product.id, product]));
-  const subtotal = cart.reduce((total, line) => {
+  const visibleCart = cart.filter(({ productId }) => byId.has(productId));
+  const subtotal = visibleCart.reduce((total, line) => {
     const product = byId.get(line.productId);
-    return total + (product?.priceCents ?? 0) * line.quantity;
+    return total + (product ? productTotalCents(product, line.quantity) : 0);
   }, 0);
   const emailDraft = useEmailReadingDraft();
   return (
@@ -32,7 +36,7 @@ export default function CartPage({ catalog = [...products, ...videoCourses] }: {
           {t({ en: "Continue shopping", zh: "继续购物" })}
         </Link>
       </header>
-      {cart.length === 0 ? (
+      {visibleCart.length === 0 ? (
         <div className={styles.empty}>
           <ShoppingBag size={48} aria-hidden />
           <p>
@@ -66,7 +70,7 @@ export default function CartPage({ catalog = [...products, ...videoCourses] }: {
               </tr>
             </thead>
             <tbody>
-              {cart.map((line) => {
+              {visibleCart.map((line) => {
                 const product = byId.get(line.productId);
                 if (!product) return (
                   <tr key={line.productId}>
@@ -74,6 +78,7 @@ export default function CartPage({ catalog = [...products, ...videoCourses] }: {
                     <td><Button variant="ghost" onClick={() => setQuantity(line.productId, 0)}>{t({ zh: "移除", en: "Remove" })}</Button></td>
                   </tr>
                 );
+                const natalDraft = product.birthForm ? natalDrafts[product.id] : undefined;
                 return (
                   <tr key={line.productId} data-product-id={line.productId}>
                     <td>
@@ -92,6 +97,8 @@ export default function CartPage({ catalog = [...products, ...videoCourses] }: {
                             variant="ghost"
                             onClick={() => {
                               setQuantity(product.id, 0);
+                              if (product.birthForm) delete natalDrafts[product.id];
+                              if (product.id === TAROT_READING_ID) delete tarotConsultationDraft.contact;
                               if (product.id === EMAIL_READING_PRODUCT_ID)
                                 setEmailReadingDraft(null);
                             }}
@@ -101,10 +108,39 @@ export default function CartPage({ catalog = [...products, ...videoCourses] }: {
                             <Trash2 size={14} aria-hidden />
                             {t({ en: "Remove", zh: "移除" })}
                           </Button>
+                          {product.id === TAROT_READING_ID && (
+                            <>
+                              {tarotConsultationDraft.contact && (
+                                <details className={emailStyles.review}>
+                                  <summary>{t({ zh: "查看姓名与邮箱", en: "Review name and email" })}</summary>
+                                  <p>{tarotConsultationDraft.contact.name} · {tarotConsultationDraft.contact.email}</p>
+                                </details>
+                              )}
+                              <Link href={`${productHref(product)}#tarot-consultation-order`} className={emailStyles.reviewLink}>
+                                {t({ zh: "填写或编辑联系资料", en: "Enter or edit contact details" })}
+                              </Link>
+                            </>
+                          )}
+                          {product.birthForm && (
+                            <>
+                              {natalDraft ? (
+                                <details className={emailStyles.review}>
+                                  <summary>{t({ zh: "查看出生资料与邮箱", en: "Review birth information and email" })}</summary>
+                                  <p>{natalDraft.name} · {natalDraft.email}</p>
+                                  <p>{natalDraft.date} · {natalDraft.unknown ? t({ zh: "出生时间未知", en: "Birth time unknown" }) : natalDraft.time}</p>
+                                  <p>{natalDraft.city}, {natalDraft.country}</p>
+                                  {natalDraft.questions && <p>{natalDraft.questions}</p>}
+                                </details>
+                              ) : <p>{t({ zh: "出生资料未填写或已随页面刷新清空。", en: "Birth information is missing or was cleared on refresh." })}</p>}
+                              <Link href={`${productHref(product)}#natal-consultation-order`} className={emailStyles.reviewLink}>
+                                {t({ zh: "填写或编辑咨询资料", en: "Enter or edit consultation details" })}
+                              </Link>
+                            </>
+                          )}
                           {product.id === EMAIL_READING_PRODUCT_ID && (
                             <>
                               {emailDraft &&
-                              emailDraft.questions.length === line.quantity ? (
+                              emailDraft.questions.length <= line.quantity ? (
                                 <details className={emailStyles.review}>
                                   <summary>
                                     {t({
@@ -152,16 +188,17 @@ export default function CartPage({ catalog = [...products, ...videoCourses] }: {
                       </div>
                     </td>
                     <td data-label={t({ en: "Price", zh: "单价" })}>
-                      {formatProductPrice(product, language)}
+                      {formatProductPrice(product, language, [EMAIL_READING_PRODUCT_ID, TAROT_READING_ID].includes(product.id) ? line.quantity : 1)}
                     </td>
                     <td data-label={t({ en: "Quantity", zh: "数量" })}>
                       {product.id === EMAIL_READING_PRODUCT_ID ? (
                         <span>
-                          {t({
-                            zh: `${line.quantity} 个独立问题`,
-                            en: `${line.quantity} independent question${line.quantity === 1 ? "" : "s"}`,
-                          })}
+                          {t(emailPackageLabel(emailPackageSize(line.quantity)))}
                         </span>
+                      ) : product.id === TAROT_READING_ID ? (
+                        <span>{t(tarotDurationLabel(tarotDuration(line.quantity)))}</span>
+                      ) : product.birthForm ? (
+                        <span>{line.quantity}</span>
                       ) : (
                         <QuantityControl
                           value={line.quantity}

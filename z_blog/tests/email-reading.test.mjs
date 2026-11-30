@@ -15,10 +15,11 @@ test("consultation validation trims fields, preserves one question per reading a
 test("personal information stays out of persisted cart and has no submission endpoint",()=>{
  const draft=read("../features/services/components/use-email-reading-draft.ts");assert.doesNotMatch(draft,/localStorage|sessionStorage|fetch\(/);
  const form=read("../features/services/components/email-reading-form.tsx");assert.doesNotMatch(form,/fetch\(|apiKey|OPENAI/);assert.match(form,/normaliseEmailReadingDraft/);assert.match(form,/values.getAll\("questions"\)/);
- assert.match(read("../features/services/components/product-detail.tsx"),/cart.setQuantity\(product.id, draft.questions.length\)/);
+ assert.match(read("../features/services/components/product-detail.tsx"),/cart.setQuantity\(product.id, size\)/);
  const cart=read("../features/services/components/cart-page.tsx");assert.match(cart,/setEmailReadingDraft\(null\)/);assert.match(cart,/咨询资料尚未填写/);assert.match(cart,/<Button disabled>/);
 });
-test("new product uses the supplied image and AUD49 per question without enabling STARS payments",()=>{
- const catalog=read("../features/services/lib/catalog.ts");assert.match(catalog,/id: "personal-tarot-email".*priceCents: 4900/);
+test("email tarot offers three AUD packages without enabling STARS payments",()=>{
+ const catalog=read("../features/services/lib/catalog.ts");assert.match(catalog,/id: "personal-tarot-email".*priceCents: defaultEmailPackagePrices\[1\]/);
+ assert.deepEqual(order.defaultEmailPackagePrices,{1:4500,3:9000,6:18000});
  const guide=read("../features/services/lib/email-reading-guide.ts");for(const heading of ["WHY CHOOSE EMAIL TAROT READING?","HOW IT WORKS","WHAT CAN YOU ASK?","A PRIVATE MOMENT, JUST FOR YOU"])assert.ok(guide.includes(heading));assert.match(guide,/STARS payments.*not enabled/);
 });

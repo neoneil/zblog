@@ -6,25 +6,36 @@ import { requireAdmin } from "@/lib/auth/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { imageBucket } from "@/features/services/lib/physical-products";
 
+export type ShopProductKind = "physical" | "digital";
+
+const config = {
+  physical: { table: "physical_products", path: "/admin/products" },
+  digital: { table: "digital_products", path: "/admin/digital-products" },
+} as const;
+
 export type ProductActionResult = { ok: boolean; message: string };
 
-function productPaths(slug: string) {
-  revalidatePath("/admin/products");
+function productPaths(slug: string, path: string) {
+  revalidatePath(path);
+  revalidatePath("/");
   revalidatePath("/services");
   revalidatePath(`/services/${slug}`);
   revalidatePath("/cart");
 }
 
-export async function savePhysicalProduct(form: FormData): Promise<ProductActionResult> {
-  await requireAdmin("/admin/products");
+export async function saveShopProduct(form: FormData, kind: ShopProductKind): Promise<ProductActionResult> {
+  if (kind !== "physical" && kind !== "digital") return { ok: false, message: "商品类型无效。" };
+  const { table: tableName, path } = config[kind];
+  await requireAdmin(path);
   const db = createAdminClient();
   const read = (name: string) => String(form.get(name) ?? "").trim();
   const original = read("slug");
-  const slug = original || `physical-${randomUUID()}`;
+  const slug = original || `${kind}-${randomUUID()}`;
   const version = read("version");
   if (original && (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(original) || !version)) {
     return { ok: false, message: "商品记录无效，请刷新页面。" };
   }
+  const tieredPrice = kind === "digital" && ["personal-tarot-reading-by-email", "tarot-reading"].includes(original ?? "");
   const amount = read("price_aud");
   const priceCents = /^\d{1,7}(?:\.\d{1,2})?$/.test(amount) ? Math.round(Number(amount) * 100) : NaN;
   const descriptionZh = read("description_zh");
@@ -35,13 +46,13 @@ export async function savePhysicalProduct(form: FormData): Promise<ProductAction
   const values = {
     title_zh: read("title_zh"), title_en: read("title_en"),
     subtitle_zh: read("subtitle_zh"), subtitle_en: read("subtitle_en"),
-    price_stars: priceCents,
+    ...(!tieredPrice && { price_stars: priceCents }),
     ...(form.has("description_zh") && { description_zh: descriptionZh }),
     ...(form.has("description_en") && { description_en: descriptionEn }),
   };
   if (![values.title_zh, values.title_en].every((value) => value && value.length <= 120) ||
       ![values.subtitle_zh, values.subtitle_en].every((value) => value && value.length <= 500) ||
-      !Number.isSafeInteger(values.price_stars) || values.price_stars < 1 || values.price_stars > 100000000) {
+      (!tieredPrice && (!Number.isSafeInteger(priceCents) || priceCents < 1 || priceCents > 100000000))) {
     return { ok: false, message: "请填写双语标题、副标题和有效的 AUD 价格（最多两位小数）。" };
   }
 
@@ -68,7 +79,7 @@ export async function savePhysicalProduct(form: FormData): Promise<ProductAction
       image = bucket.getPublicUrl(path).data.publicUrl;
     }
     if (!original && !image) return { ok: false, message: "新增商品需要上传图片。" };
-    const table = db.from("physical_products");
+    const table = db.from(tableName);
     const row = { ...values, ...(image ? { image } : {}), updated_at: new Date().toISOString() };
     const result = original
       ? await table.update(row).eq("slug", slug).eq("updated_at", version).eq("archived", false).select("slug").maybeSingle()
@@ -82,19 +93,21 @@ export async function savePhysicalProduct(form: FormData): Promise<ProductAction
   } catch {
     return { ok: false, message: "商品保存状态无法确认，请刷新商品列表后再重试。" };
   }
-  productPaths(slug);
+  productPaths(slug, path);
   return { ok: true, message: "商品已保存。" };
 }
 
-export async function archivePhysicalProduct(form: FormData): Promise<ProductActionResult> {
-  await requireAdmin("/admin/products");
+export async function archiveShopProduct(form: FormData, kind: ShopProductKind): Promise<ProductActionResult> {
+  if (kind !== "physical" && kind !== "digital") return { ok: false, message: "商品类型无效。" };
+  const { table, path } = config[kind];
+  await requireAdmin(path);
   const slug = String(form.get("slug") ?? "");
   const version = String(form.get("version") ?? "");
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug) || !version) return { ok: false, message: "商品记录无效。" };
-  const { data, error } = await createAdminClient().from("physical_products")
+  const { data, error } = await createAdminClient().from(table)
     .update({ archived: true, updated_at: new Date().toISOString() })
     .eq("slug", slug).eq("updated_at", version).eq("archived", false).select("slug").maybeSingle();
   if (error || !data) return { ok: false, message: "未能删除，请刷新商品记录后重试。" };
-  productPaths(slug);
+  productPaths(slug, path);
   return { ok: true, message: "商品已从商店移除。" };
 }

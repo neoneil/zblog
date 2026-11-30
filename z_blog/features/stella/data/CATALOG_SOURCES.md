@@ -9,7 +9,7 @@ Source: HYG v4.1, David Nash / Astronomy Nexus, compiled from Hipparcos,
 Yale Bright Star and Gliese catalogs. Copyright/license: CC BY-SA 4.0.
 The adapted star catalog is distributed under that same license.
 
-- Repository: https://github.com/astronexus/HYG-Database
+- Repository: https://github.com/astronexus/HYG-
 - Revision: `3bf37f4b2d5460e1278286320d1d62fab9b493c1`
 - Input: `hyg/CURRENT/hygdata_v41.csv`
 - Documentation: https://github.com/astronexus/HYG-Database/tree/main/hyg

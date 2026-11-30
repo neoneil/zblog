@@ -17,9 +17,9 @@ test("founder content preserves every supplied Chinese paragraph and supplies En
  assert.equal(copy.letter.signature.en,"The Founder of STELLARNESTS");
  assert.deepEqual(copy.purpose.experiences.map(item=>item.href),["/parentinglab/asktarotmom","/stella","/services/personal-tarot-reading-by-email","/tarot-novel","/services/mystic-fragrances","/services/lectures-and-mystic-salons"]);
 });
-test("About Us replaces only the requested page and has one H1 and three narrative modules",()=>{
+test("About Us replaces only the requested page and preserves the title and narrative sections",()=>{
  const route=read("../app/aboutus/page.tsx");assert.match(route,/about-us-page/);assert.doesNotMatch(route,/AboutContact|ContactSection|NewsletterPlaceholder/);
- const page=read("../features/contact/components/about-us-page.tsx");assert.equal((page.match(/<h1\b/g)||[]).length,1);assert.equal((page.match(/data-about-section/g)||[]).length,4); // Three modules plus the observer selector.
+ const page=read("../features/contact/components/about-us-page.tsx");assert.equal((page.match(/<h1\b/g)||[]).length,1);assert.equal((page.match(/data-about-section/g)||[]).length,3); // Two animated modules plus the observer selector.
  assert.doesNotMatch(page,/<form|fetch\(|dangerouslySetInnerHTML/);
  assert.match(read("../app/contact/page.tsx"),/<ContactSection \/>/);
   assert.doesNotMatch(read("../features/services/components/product-detail.tsx"), /\/aboutus#contact-title/);

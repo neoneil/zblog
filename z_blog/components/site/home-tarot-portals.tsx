@@ -6,13 +6,22 @@ import { ChevronRight } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { usePreferences } from "./preferences-provider";
+import type { Product } from "@/features/services/lib/catalog";
 import { tarotHomePortals } from "@/features/tarot/lib/home-portals";
 import { tarotSectionCopy } from "@/features/tarot/lib/entry-catalog";
 import archiveStyles from "@/features/thoth/components/knowledge-entries.module.css";
 import styles from "./home-tarot-portals.module.css";
 
-export default function HomeTarotPortals() {
+type ProductPreview = Pick<Product, "id" | "title" | "intro" | "image">;
+
+export default function HomeTarotPortals({ servicePreviews }: { servicePreviews: ProductPreview[] }) {
   const { t } = usePreferences();
+  const entries = tarotHomePortals.flatMap((entry) => {
+    if (entry.id !== "email" && entry.id !== "voice") return [entry];
+    const id = entry.id === "email" ? "personal-tarot-email" : "tarot-reading";
+    const product = servicePreviews.find((item) => item.id === id);
+    return product ? [{ ...entry, title: product.title, image: product.image, description: product.intro }] : [];
+  });
   return (
     <section
       id="home-tarot"
@@ -28,7 +37,7 @@ export default function HomeTarotPortals() {
         </p>
       </header>
       <div className={styles.grid}>
-        {tarotHomePortals.map((entry) => (
+        {entries.map((entry) => (
           <Link
             key={entry.id}
             href={entry.href}

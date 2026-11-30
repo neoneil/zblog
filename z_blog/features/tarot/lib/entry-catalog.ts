@@ -1,3 +1,4 @@
+import { siteImage } from "@/lib/site-images";
 import type { LocalizedCopy } from "@/components/site/preferences-provider";
 
 export type TarotEntry = {
@@ -15,7 +16,7 @@ export const tarotEntries: readonly TarotEntry[] = [
       zh: "探索爱情塔罗、是非占卜、单张牌与三张牌阵，寻找答案、指引与全新视角。",
     },
     href: "/tarot-ai",
-    image: "/knowledge/waite-reading.png",
+    image: siteImage("waite-reading"),
   },
   {
     title: { en: "RIDER–WAITE LIBRARY", zh: "韦特秘典" },
@@ -24,7 +25,7 @@ export const tarotEntries: readonly TarotEntry[] = [
       zh: "探索韦特塔罗78张牌的画面奥秘，解读隐藏符号，结合真实案例，掌握实战占卜技巧。",
     },
     href: "/feishu-docs",
-    image: "/knowledge/waite-library.png",
+    image: siteImage("waite-library"),
   },
   {
     title: { en: "THOTH TAROT READING", zh: "透特占卜" },
@@ -33,7 +34,7 @@ export const tarotEntries: readonly TarotEntry[] = [
       zh: "探索生命之树、跨越深渊、四重世界、黄金黎明十五张牌阵、单张神谕与神圣结合六大牌阵，揭示隐秘智慧，照亮命运之路。",
     },
     href: "/thoth-tarot/readings",
-    image: "/knowledge/thoth-reading.png",
+    image: siteImage("thoth-reading"),
   },
   {
     title: { en: "THOTH TAROT LIBRARY", zh: "透特秘典" },
@@ -42,7 +43,7 @@ export const tarotEntries: readonly TarotEntry[] = [
       zh: "探索透特塔罗78张牌的深层牌义、元素能量与状态，揭开每张牌蕴藏的神秘智慧。",
     },
     href: "/thoth-tarot",
-    image: "/knowledge/thoth-library.png",
+    image: siteImage("thoth-library"),
   },
 ];
 
@@ -61,7 +62,7 @@ const relationshipEntry: TarotEntry = {
     zh: "从 121 个情境中找到贴近你的感情问题，用韦特塔罗探索。",
   },
   href: "/tarot-ai/relationships",
-  image: "/NEW CARDS/The Lovers.png",
+  image: siteImage("hierophant-reading"),
 };
 
 const financeEntry: TarotEntry = {
@@ -71,7 +72,7 @@ const financeEntry: TarotEntry = {
     zh: "用韦特塔罗探索 25 个有关金钱习惯、收入和财务选择的情境。",
   },
   href: "/tarot-ai/finances",
-  image: "/NEW CARDS/Pentacles/Ten of Pentacles.png",
+  image: siteImage("finance-reading"),
 };
 
 export const tarotCollections = {

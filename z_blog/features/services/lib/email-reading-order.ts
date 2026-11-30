@@ -1,4 +1,21 @@
 export const EMAIL_READING_PRODUCT_ID = "personal-tarot-email";
+export const emailPackageSizes = [1, 3, 6] as const;
+export type EmailPackageSize = (typeof emailPackageSizes)[number];
+export type EmailPackagePrices = Record<EmailPackageSize, number>;
+export const defaultEmailPackagePrices: EmailPackagePrices = { 1: 4500, 3: 9000, 6: 18000 };
+
+export function emailPackageSize(quantity: number): EmailPackageSize {
+  return emailPackageSizes.find((size) => size >= quantity) ?? 6;
+}
+
+export function emailPackageLabel(size: EmailPackageSize) {
+  return size === 1
+    ? { zh: "1 个问题", en: "1 question" }
+    : size === 3
+      ? { zh: "最多 3 个问题", en: "Up to 3 questions" }
+      : { zh: "最多 6 个问题 · 综合邮件解读", en: "Up to 6 questions · Comprehensive email reading" };
+}
+
 export type EmailReadingDraft = {
   name: string;
   birthDate: string;
@@ -44,7 +61,7 @@ export function normaliseEmailReadingDraft(
   }
   if (
     !item.questions.length ||
-    item.questions.length > 99 ||
+    item.questions.length > 6 ||
     item.questions.some(
       (question) =>
         typeof question !== "string" ||

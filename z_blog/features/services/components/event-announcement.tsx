@@ -1,6 +1,7 @@
 "use client";
 
 import Image from 'next/image';
+import { siteImage, siteImages } from '@/lib/site-images';
 import Link from 'next/link';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, MapPin, Pause, Play, X } from 'lucide-react';
@@ -88,7 +89,7 @@ export default function EventAnnouncement() {
     <dialog id={`${id}-board`} ref={dialog} className={styles.dialog} aria-labelledby={`${id}-board-title`} onClose={()=>setBoardOpen(false)} onCancel={()=>setBoardOpen(false)} onClick={event=>{if(event.target===event.currentTarget){const bounds=event.currentTarget.getBoundingClientRect();if(event.clientX<bounds.left||event.clientX>bounds.right||event.clientY<bounds.top||event.clientY>bounds.bottom)setBoardOpen(false);}}}>
       <div className={styles.boardHeader}><h2 id={`${id}-board-title`}>{t({zh:'星辰活动公告',en:'Stellar events'})}</h2><Button variant="secondary" size="icon" aria-label={t({zh:'关闭活动公告',en:'Close events'})} title={t({zh:'关闭活动公告',en:'Close events'})} onClick={()=>setBoardOpen(false)}><X size={20}/></Button></div>
       <div className={styles.artwork}>
-        <div className={styles.posterFrame}><Image src="/events/monthly-events-board.png" alt={t({zh:'星夜湖畔两位女子举起魔杖，右侧为活动公告。',en:'Two women raise their wands beside a starlit lake, with the events board to the right.'})} width={1670} height={941} sizes="(min-width:1000px) 1200px, 100vw" className={styles.poster}/></div>
+        <div className={styles.posterFrame}><Image src={siteImage("event-board")} alt="" width={siteImages["event-board"].width} height={siteImages["event-board"].height} sizes="(min-width:1000px) 1200px, 100vw" className={styles.poster}/></div>
         <section className={styles.eventList} aria-label={heading}>
           <h3>{heading}</h3>
           {events.length?<ol>{events.slice(safePage*3,safePage*3+3).map(event=><li key={event.id}><Link href={`/events/${encodeURIComponent(event.slug)}`} className={styles.eventRow}>

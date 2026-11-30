@@ -1,11 +1,13 @@
-import { getProduct, isProductPurchasable } from "./catalog";
+import { EMAIL_READING_PRODUCT_ID, emailPackageSize } from "./email-reading-order";
+import { TAROT_READING_ID, tarotDuration } from "./tarot-reading-options";
+import { getProduct, isProductPurchasable, productTotalCents } from "./catalog";
 
 export type CartLine = { productId: string; quantity: number };
 export const CART_KEY = "cosmic-childhood-cart-v1";
 export const MAX_QUANTITY = 99;
 function isCartProduct(id: unknown): id is string {
   return typeof id === "string" && (isProductPurchasable(getProduct(id)) ||
-    /^physical-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id));
+    /^(?:physical|digital)-[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id));
 }
 export function normaliseCart(value: unknown): CartLine[] {
   if (!Array.isArray(value)) return [];
@@ -20,6 +22,17 @@ export function normaliseCart(value: unknown): CartLine[] {
       line.quantity > MAX_QUANTITY
     )
       continue;
+    if (line.productId === TAROT_READING_ID) {
+      const duration = tarotDuration(line.quantity);
+      if (duration === line.quantity || !quantities.has(line.productId)) {
+        quantities.set(line.productId, duration);
+      }
+      continue;
+    }
+    if (line.productId === EMAIL_READING_PRODUCT_ID) {
+      quantities.set(line.productId, emailPackageSize(Math.max(line.quantity, quantities.get(line.productId) ?? 0)));
+      continue;
+    }
     quantities.set(
       line.productId,
       Math.min(
@@ -58,12 +71,13 @@ export function changeQuantity(
 }
 export function cartTotals(cart: CartLine[]) {
   return normaliseCart(cart).reduce(
-    (total, line) => ({
-      count: total.count + line.quantity,
-      subtotalCents:
-        total.subtotalCents +
-        (getProduct(line.productId)?.priceCents ?? 0) * line.quantity,
-    }),
+    (total, line) => {
+      const product = getProduct(line.productId);
+      return {
+        count: total.count + ([EMAIL_READING_PRODUCT_ID, TAROT_READING_ID].includes(line.productId) ? 1 : line.quantity),
+        subtotalCents: total.subtotalCents + (product ? productTotalCents(product, line.quantity) : 0),
+      };
+    },
     { count: 0, subtotalCents: 0 },
   );
 }

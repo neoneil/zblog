@@ -2,6 +2,10 @@ import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { products, type Product } from "./catalog";
+import { readEmailTarotPrices } from "./email-tarot-prices";
+import { readTarotReadingPrices } from "./tarot-reading-prices";
+import { defaultTarotReadingPrices, TAROT_READING_ID } from "./tarot-reading-options";
+import { EMAIL_READING_PRODUCT_ID } from "./email-reading-order";
 
 export const imageBucket = "physical-product-images";
 // Select the row so the store can read both schemas during the description rollout.
@@ -20,12 +24,17 @@ export type PhysicalProduct = {
   created_at: string;
   updated_at: string;
   archived: boolean;
+  birth_form?: boolean;
 };
 
-const managed = new Set(["stellar-soul-sigil", "celestial-jewelry", "mystic-fragrances", "arcane-creations"]);
+const managedPhysical = new Set(["stellar-soul-sigil", "celestial-jewelry", "mystic-fragrances", "arcane-creations"]);
 
-function asProduct(row: PhysicalProduct): Product {
-  const original = products.find((item) => item.slug === row.slug);
+const managedDigital = new Set([
+  "natal-chart-interpretation-masterclass", "astrological-forecasting-with-transits", "tarot-course", "tarot-reading",
+  "personal-tarot-reading-by-email", "lectures-and-mystic-salons",
+]);
+
+function asProduct(row: PhysicalProduct, original: Product | undefined, digital: boolean): Product {
   const subtitle = { zh: row.subtitle_zh, en: row.subtitle_en };
   return {
     ...original,
@@ -34,23 +43,52 @@ function asProduct(row: PhysicalProduct): Product {
     title: { zh: row.title_zh, en: row.title_en },
     image: row.image,
     // The legacy column stores 100 units per AUD, matching Australian cents.
-    priceCents: row.price_stars,
-    category: "physical",
+    priceCents: original?.emailPackagePrices?.[1] ?? original?.tarotReadingPrices?.[30] ?? row.price_stars,
+    category: digital ? original?.category ?? "special" : "physical",
     date: row.created_at.slice(0, 10),
     intro: subtitle,
+    subtitle,
     description: { zh: row.description_zh ?? "", en: row.description_en ?? "" },
-    sections: [],
-    availabilityNote: { zh: "结算暂未开放。", en: "Checkout is not available yet." },
+    birthForm: digital && (row.birth_form ?? original?.birthForm ?? false),
+    sections: digital ? (original ?? (row.birth_form ? products.find((item) => item.id === "natal-masterclass") : undefined))?.sections ?? [] : [],
+    availabilityNote: original?.availabilityNote && digital ? original.availabilityNote : { zh: "结算暂未开放。", en: "Checkout is not available yet." },
   };
 }
 
 export const shopProducts = cache(async (): Promise<Product[]> => {
-  const { data, error } = await (await createClient()).from("physical_products")
-    .select(productFields).eq("archived", false).order("created_at").order("slug");
-  // Keep the original shop working while the migration is awaiting installation.
-  if (error?.code === "PGRST205" || error?.code === "42P01") return products;
-  const published = ((data ?? []) as PhysicalProduct[]).map(asProduct);
-  const replacements = new Map(published.map((item) => [item.slug, item]));
-  const existing = products.flatMap((item) => managed.has(item.slug) ? replacements.get(item.slug) ?? [] : item);
-  return [...existing, ...published.filter((item) => !managed.has(item.slug))];
+  const db = await createClient();
+  const digitalProducts = (fields: string) => db.from("digital_products").select(fields)
+    .eq("archived", false).order("created_at").order("slug");
+  const [physical, digitalWithBirth, prices, tarotPrices] = await Promise.all([
+    db.from("physical_products").select(productFields).eq("archived", false).order("created_at").order("slug"),
+    digitalProducts("*,birth_form"),
+    readEmailTarotPrices().catch(() => null),
+    readTarotReadingPrices().catch(() => null),
+  ]);
+  const digital = digitalWithBirth.error?.code === "42703" || digitalWithBirth.error?.code === "PGRST204"
+    ? await digitalProducts(productFields) : digitalWithBirth;
+  const tarotReadingPrices = tarotPrices ?? defaultTarotReadingPrices;
+  const catalog = products.map((product) => {
+    if (product.id === TAROT_READING_ID) {
+      return { ...product, priceCents: tarotReadingPrices[30], tarotReadingPrices };
+    }
+    if (product.id === EMAIL_READING_PRODUCT_ID && prices) {
+      return { ...product, priceCents: prices[1], emailPackagePrices: prices };
+    }
+    return product;
+  });
+  const originals = new Map(catalog.map((item) => [item.slug, item]));
+  const publishedPhysical = ((physical.data ?? []) as PhysicalProduct[])
+    .map((row) => asProduct(row, originals.get(row.slug), false));
+  const publishedDigital = ((digital.data ?? []) as unknown as PhysicalProduct[])
+    .map((row) => asProduct(row, originals.get(row.slug), true));
+  const replacements = new Map([...publishedPhysical, ...publishedDigital].map((item) => [item.slug, item]));
+  const existing = catalog.flatMap((item) => {
+    const managed = (managedPhysical.has(item.slug) && !physical.error) ||
+      (managedDigital.has(item.slug) && !digital.error &&
+        (item.id !== "natal-masterclass" || !digitalWithBirth.error));
+    return managed ? replacements.get(item.slug) ?? [] : item;
+  });
+  return [...existing, ...publishedPhysical.filter(({ slug }) => !originals.has(slug)),
+    ...publishedDigital.filter(({ slug }) => !originals.has(slug))];
 });

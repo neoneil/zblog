@@ -1,0 +1,223 @@
+.header {
+  position: relative;
+  isolation: isolate;
+  min-height: 310px;
+  overflow: hidden;
+  background: #291739;
+}
+
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 310px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroCopy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding-inline: 1.25rem;
+  text-align: center;
+  gap: clamp(6px, 1vw, 14px);
+  color: #fff4fd;
+  text-shadow: 0 2px 8px #251337;
+}
+
+.header .heroCopy h1,
+.header .heroCopy p {
+  color: inherit;
+}
+
+.header h1 {
+  font-size: clamp(1.6rem, 4.3vw, 3.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.header p {
+  max-width: 38ch;
+  font-size: clamp(0.8rem, 1.45vw, 1.125rem);
+  line-height: 1.55;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.card {
+  --gold: #f6d898;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  height: 100%;
+  grid-template-rows: 1fr auto auto;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #c6925b;
+  border-radius: 16px;
+  background: linear-gradient(158deg, #24162f, #321940 62%, #2d1839);
+  box-shadow: inset 0 0 0 3px #f5cb7d12, 0 4px 16px #1a092530;
+  transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-top: 1px solid #fae1a7;
+  pointer-events: none;
+}
+
+.card::before {
+  left: 7px;
+  border-left: 1px solid #fae1a7;
+  border-top-left-radius: 5px;
+}
+
+.card::after {
+  right: 7px;
+  border-right: 1px solid #fae1a7;
+  border-top-right-radius: 5px;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  padding: 20px 22px 0;
+  color: #ffe6b4;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 650;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.preview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 118px;
+  padding: 12px 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 77% 42%, #ffe7b5 0 1px, #ffc78288 2px, transparent 12px),
+    radial-gradient(circle at 91% 64%, #ffdfac 0 1px, transparent 3px),
+    radial-gradient(circle at 67% 69%, #ffe1b4 0 1px, transparent 3px),
+    radial-gradient(ellipse at 70% 119%, #b376d953, transparent 64%);
+}
+
+.preview::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -4%;
+  bottom: 18px;
+  width: 78%;
+  height: 70px;
+  transform: rotate(-12deg);
+  border-bottom: 1px solid #ffcd8cc7;
+  border-radius: 50%;
+  box-shadow: 0 10px 19px -12px #ff9f66, 0 16px 33px -17px #f273dc;
+  opacity: 0.7;
+  transition: opacity 240ms ease, transform 320ms ease;
+}
+
+.board {
+  position: relative;
+  display: block;
+  width: min(100%, 150px);
+}
+
+.preview[data-layout="staggered"] .board {
+  width: min(100%, 84px);
+}
+
+.miniCard {
+  position: absolute;
+  aspect-ratio: 5 / 8;
+  transform: translate(-50%, -50%);
+  border: 1px solid #efcf95;
+  border-radius: 3px;
+  background: #2f213d url("/tarot-experience/card-back.webp") center / cover;
+  box-shadow: 0 2px 5px #130d20a0;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 46px;
+  gap: 8px;
+  padding: 9px 22px;
+  border-top: 1px solid #e6b26a3b;
+  background: #160d2454;
+  color: var(--gold);
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition: background-color 240ms ease;
+}
+
+.action svg {
+  transition: transform 240ms ease;
+}
+
+.card:is(:hover, :focus-visible) {
+  border-color: #ffe2a0;
+  box-shadow: inset 0 0 0 3px #ffe0a520, 0 8px 24px #2b153b4d;
+}
+
+.card:is(:hover, :focus-visible) .action {
+  background: #ffe1a818;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+
+  .card:hover .preview::before {
+    transform: translateY(-4px) rotate(-12deg);
+    opacity: 1;
+  }
+
+  .card:hover .miniCard {
+    transform: translate(-50%, -57%);
+    box-shadow: 0 3px 9px #f4b96659;
+  }
+
+  .card:hover .action svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .miniCard, .action, .action svg, .preview::before { transition: none; }
+  .card:hover .preview::before { transform: rotate(-12deg); }
+  .card:hover, .card:hover .action svg { transform: none; }
+  .card:hover .miniCard { transform: translate(-50%, -50%); }
+}

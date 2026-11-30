@@ -30,6 +30,14 @@ export const siteImages = {
   "cinema-thoth": { id: "79ef9f5f4a6c89c16a165cdd", width: 1536, height: 1024 },
   "thoth-wisdom": { id: "ab1859c3ff804fb206dfab6b", width: 1672, height: 941 },
   "cinema-waite": { id: "999eedbba85bf80c40c84115", width: 1536, height: 1024 },
+  "event-board": { id: "f7ece41b68cc0f0a6a072657", width: 1672, height: 941 },
+  "finance-reading": { id: "8f1162cf2b39f3aa52e94cd4", width: 1670, height: 941 },
+  "hierophant-reading": { id: "28a4ff28110fd52593771a22", width: 1671, height: 941 },
+  "thoth-library": { id: "c6177706d9502979fb1b0641", width: 1672, height: 941 },
+  "thoth-reading": { id: "2e987317010d7aa44cb5c59b", width: 1670, height: 941 },
+  "waite-library": { id: "c0695f3975199b6cec7daf1f", width: 1671, height: 941 },
+  "waite-reading": { id: "4e226804a6f7d533c5f13437", width: 1671, height: 941 },
+  "finance-hero": { id: "ef381779b817ed828b6f597f", width: 1774, height: 887 },
 } as const;
 
 export type SiteImageName = keyof typeof siteImages;

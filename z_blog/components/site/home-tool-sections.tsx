@@ -96,10 +96,10 @@ export function TarotCollection({ kind }: { kind: keyof typeof tarotCollections 
         <h1 className={styles.goldHeading}>{t(collection.title)}</h1>
         <div className={`${archiveStyles.subtitle} mt-3`}>{t(tarotSectionCopy.description)}</div>
       </header>
-      <div className={`${archiveStyles.grid} ${styles.collectionGrid} ${kind === "readings" ? styles.readingsGrid : ""}`}>
+      <div className={`${archiveStyles.grid} ${styles.collectionGrid}`}>
         {collection.entries.map((entry) => <Link key={entry.href} href={entry.href === "/thoth-tarot/readings" ? `${entry.href}?lang=${language}` : entry.href} className="group block h-full" data-tarot-entry={entry.href}>
           <Card className={`${archiveStyles.card} transition-colors group-hover:border-[var(--primary)]`}>
-            <div className={archiveStyles.media}><Image src={entry.image!} alt="" fill sizes="(max-width: 1023px) 100vw, 25vw" className={archiveStyles.image} /></div>
+            <div className={archiveStyles.media}><Image src={entry.image!} alt="" fill sizes="(max-width: 767px) 100vw, 50vw" className={archiveStyles.image} /></div>
             <CardContent className={archiveStyles.copy}>
               <h3 className="break-words text-lg font-semibold">{t(entry.title)}</h3>
               <p className="flex-1 text-base leading-7 sm:text-lg sm:leading-8">{t(entry.description)}</p>

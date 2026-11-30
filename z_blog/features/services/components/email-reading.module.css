@@ -77,3 +77,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.packageOptions { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; }
+.packageOptions legend { margin-bottom: 8px; }
+.packageOptions .packageOption {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.packageOption strong { margin-inline-start: auto; white-space: nowrap; }
+
+.form .consultationChoice {
+  display: flex;
+  align-items: flex-start;
+}
+
+.consultationChoice > input {
+  margin-top: 0.3em;
+  flex-shrink: 0;
+}

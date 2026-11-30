@@ -23,12 +23,16 @@ function load(path, imports = {}) {
   return exports;
 }
 const images = load("../lib/site-images.ts");
+const emailOrder = load("../features/services/lib/email-reading-order.ts");
+const tarotOptions = load("../features/services/lib/tarot-reading-options.ts");
 const imageImports = { "@/lib/site-images": images };
 const catalog = load("../features/services/lib/catalog.ts", {
   ...imageImports,
+  "./email-reading-order": emailOrder,
+  "./tarot-reading-options": tarotOptions,
   "./service-guide-assets": load("../features/services/lib/service-guide-assets.ts", imageImports),
 });
-const cart = load("../features/services/lib/cart.ts", { "./catalog": catalog });
+const cart = load("../features/services/lib/cart.ts", { "./catalog": catalog, "./email-reading-order": emailOrder, "./tarot-reading-options": tarotOptions });
 
 test("ten bilingual products have distinct catalog images, minor-unit AUD prices and valid routes", () => {
   assert.equal(catalog.products.length, 10);
@@ -42,7 +46,7 @@ test("ten bilingual products have distinct catalog images, minor-unit AUD prices
     assert.ok(p.title.en.length && p.title.zh.length && p.intro.zh.length);
     assert.equal(catalog.productHref(p), `/services/${p.slug}`);
   }
-  assert.equal(catalog.getProduct("tarot-reading").priceCents, 14378);
+  assert.equal(catalog.getProduct("tarot-reading").priceCents, 9000);
   assert.match(catalog.formatPrice(14378), /143\.78/);
 });
 
@@ -87,17 +91,17 @@ test("cart rejects corrupt, forged and out-of-bounds records and merges duplicat
       { productId: "tarot-reading", quantity: 90 },
       { productId: "tarot-reading", quantity: 20 },
     ]),
-    [{ productId: "tarot-reading", quantity: 99 }],
+    [{ productId: "tarot-reading", quantity: 90 }],
   );
   const forged = [{ productId: "tarot-reading", quantity: 2, priceCents: 1 }];
-  assert.equal(cart.cartTotals(forged).subtotalCents, 28756);
+  assert.equal(cart.cartTotals(forged).subtotalCents, 9000);
 });
 
 test("quantities, removals and exact integer subtotals remain consistent", () => {
   let value = cart.changeQuantity([], "tarot-reading", 1);
-  value = cart.changeQuantity(value, "tarot-reading", 3);
+  value = cart.changeQuantity(value, "tarot-reading", 45);
   value = cart.changeQuantity(value, "natal-masterclass", 2);
-  assert.deepEqual(cart.cartTotals(value), { count: 5, subtotalCents: 80934 });
+  assert.deepEqual(cart.cartTotals(value), { count: 3, subtotalCents: 51300 });
   assert.deepEqual(cart.changeQuantity(value, "fake", 1), value);
   assert.deepEqual(cart.changeQuantity(value, "tarot-reading", -1), value);
   assert.deepEqual(cart.changeQuantity(value, "tarot-reading", 100), value);
