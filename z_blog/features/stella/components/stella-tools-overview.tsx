@@ -2,6 +2,7 @@
 
 import { SiteBanner } from "@/components/site/site-banner";
 import Image from "next/image";
+import { siteImage } from "@/lib/site-images";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { usePreferences } from "@/components/site/preferences-provider";
@@ -26,6 +27,11 @@ const toolDescriptions = {
   horoscope: { zh: "查看十二星座的每日、每月与年度运势。", en: "Browse daily, monthly and yearly horoscopes for the twelve signs." },
 } satisfies Record<(typeof stellaTools)[number]["slug"], Copy>;
 
+const updatedToolImages: Partial<Record<(typeof stellaTools)[number]["slug"], string>> = {
+  numerology: siteImage("explorer-numerology"),
+  horoscope: siteImage("explorer-horoscope"),
+};
+
 export default function StellaToolsOverview() {
   const { t } = usePreferences();
 
@@ -42,7 +48,7 @@ export default function StellaToolsOverview() {
               <li key={id}>
                 <Link href={stellaHref(tool.slug)} className={styles.card} data-stella-tool={id} data-tool-index={index + 1}>
                   <div className={styles.media}>
-                    <Image src={`/api/stella/explorer-images/${id}`} alt="" fill
+                    <Image src={updatedToolImages[tool.slug] ?? `/api/stella/explorer-images/${id}`} alt="" fill
                       sizes="(min-width: 1200px) 276px, (min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" />
                   </div>
                   <div className={styles.copy}>

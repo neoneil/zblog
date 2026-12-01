@@ -66,17 +66,15 @@ export default function ProductDetail({ product, catalog = products }: { product
         {t({ en: "All products", zh: "全部产品" })}
       </Link>
       <div className={styles.detail}>
-        <figure
-          className={liveTarot ? styles.tarotMainImage : `${styles.mainImage} ${emailReading ? styles.emailMainImage : ""}`}
-        >
-          <Image
-            src={product.image}
-            alt={t(product.title)}
-            {...(liveTarot ? { width: 1200, height: 800 } : { fill: true })}
-            priority
-            sizes="(min-width:900px) 532px, 90vw"
-          />
-        </figure>
+        <Image
+          className={styles.mainImage}
+          src={product.image}
+          alt={t(product.title)}
+          width={1200}
+          height={800}
+          priority
+          sizes="(min-width: 1168px) 532px, (min-width: 900px) calc((100vw - 104px) / 2), calc(100vw - 48px)"
+        />
         <div className={styles.productInfo}>
           <h1>{t(product.title)}</h1>
           {subtitle && <p className={styles.productSubtitle}>{subtitle}</p>}

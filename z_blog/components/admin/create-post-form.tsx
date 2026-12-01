@@ -1,110 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createPost } from "@/app/admin/posts/new/actions";
 
-function slugify(text: string) {
-  return text
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, "-")
-    .replace(/[^\w\u4e00-\u9fa5-]+/g, "")
-    .replace(/--+/g, "-");
-}
-type PostCategory =
-  | "Understanding Children"
-  | "Teaching Practice"
-  | "Family Education"
-  | "Teacher Reflection";
 export default function CreatePostForm() {
-  const supabase = createClient();
-
   const [title, setTitle] = useState("");
   const [excerpt, setExcerpt] = useState("");
   const [content, setContent] = useState("");
   const [status, setStatus] = useState<"draft" | "published">("draft");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  const [cover, setCover] = useState<File | null>(null);
-  const [category, setCategory] = useState<PostCategory>("Understanding Children");
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
     setMessage("");
 
-    const {
-      data: { user },
-      error: userError,
-    } = await supabase.auth.getUser();
-
-    if (userError || !user) {
-      setMessage("请先登录");
-      setLoading(false);
-      return;
-    }
-
-    const slug = slugify(title);
-
-    if (!slug) {
-      setMessage("标题无法生成链接标识");
-      setLoading(false);
-      return;
-    }
-
-    let coverUrl = null;
-
-    if (cover) {
-      const cleanName = cover.name.replace(/\s+/g, "-");
-      const filename = `${Date.now()}-${cleanName}`;
-
-      const { error } = await supabase.storage
-        .from("images")
-        .upload(filename, cover, {
-          contentType: cover.type,
-        });
-
-      if (!error) {
-        const { data } = supabase.storage
-          .from("images")
-          .getPublicUrl(filename);
-
-        coverUrl = data.publicUrl;
+    const form = e.currentTarget;
+    try {
+      const { error } = await createPost(new FormData(form));
+      if (error) {
+        setMessage(error);
+        return;
       }
-    }
-
-
-
-    const { error } = await supabase.from("posts").insert({
-      title,
-      slug,
-      excerpt: excerpt || null,
-      content,
-      status,
-      author_id: user.id,
-      cover_image: coverUrl,
-      published_at: status === "published" ? new Date().toISOString() : null,
-      category
-    });
-
-    if (error) {
-      setMessage(error.message);
+      form.reset();
+      setMessage("文章创建成功");
+      setTitle("");
+      setExcerpt("");
+      setContent("");
+      setStatus("draft");
+    } catch {
+      setMessage("无法创建文章，请重试。");
+    } finally {
       setLoading(false);
-      return;
     }
-
-    setMessage("文章创建成功");
-    setTitle("");
-    setExcerpt("");
-    setContent("");
-    setStatus("draft");
-    setCategory("Understanding Children");
-    setLoading(false);
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
       <input
         className="w-full rounded border px-3 py-2"
+        name="title"
         placeholder="标题"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
@@ -112,6 +47,7 @@ export default function CreatePostForm() {
 
       <textarea
         className="w-full rounded border px-3 py-2"
+        name="excerpt"
         placeholder="摘要"
         value={excerpt}
         onChange={(e) => setExcerpt(e.target.value)}
@@ -120,7 +56,7 @@ export default function CreatePostForm() {
 
       <textarea
         className="w-full rounded border px-3 py-2"
-        // placeholder="Content"
+        name="content"
         placeholder={`# 标题
 
         ## 副标题
@@ -139,23 +75,13 @@ export default function CreatePostForm() {
 
       <input
         type="file"
-        accept="image/*"
-        onChange={(e) => setCover(e.target.files?.[0] ?? null)}
+        name="cover"
+        aria-label="封面图片（最多 5 MB）"
+        accept="image/png,image/jpeg,image/webp,image/gif"
       />
       <select
-        name="category"
-        value={category}
-        onChange={(e) => setCategory(e.target.value as "Understanding Children" | "Teaching Practice" | "Family Education" | "Teacher Reflection")}
-        className="border rounded px-3 py-2"
-      >
-        <option value="Understanding Children">理解儿童</option>
-        <option value="Teaching Practice">教学实践</option>
-        <option value="Family Education">家庭教育</option>
-        <option value="Teacher Reflection">教师反思</option>
-      </select>
-
-      <select
         className="rounded border px-3 py-2"
+        name="status"
         value={status}
         onChange={(e) => setStatus(e.target.value as "draft" | "published")}
       >

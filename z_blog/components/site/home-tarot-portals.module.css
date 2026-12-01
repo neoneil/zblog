@@ -53,12 +53,8 @@
 .media {
   position: relative;
   flex: none;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2 / 1;
   background: var(--card-soft);
-}
-
-.cover {
-  object-fit: cover;
 }
 
 .contained {

@@ -1,48 +1,30 @@
-.header {
-  position: relative;
-  isolation: isolate;
-  min-height: 310px;
-  overflow: hidden;
-  background: #291739;
-}
-
 .heroImage {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 310px;
-  object-fit: cover;
-  object-position: center;
 }
 
 .heroCopy {
-  position: absolute;
-  inset: 0;
   display: grid;
-  place-content: center;
   justify-items: center;
-  padding-inline: 1.25rem;
+  gap: clamp(8px, 1vw, 14px);
+  padding: clamp(18px, 3vw, 36px) 1.25rem 0;
   text-align: center;
-  gap: clamp(6px, 1vw, 14px);
-  color: #fff4fd;
-  text-shadow: 0 2px 8px #251337;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
 }
 
-.header .heroCopy h1,
-.header .heroCopy p {
-  color: inherit;
-}
-
-.header h1 {
+.heroCopy h1 {
+  color: var(--heading);
   font-size: clamp(1.6rem, 4.3vw, 3.75rem);
-  line-height: 1.08;
+  line-height: 1.15;
   letter-spacing: -0.035em;
 }
 
-.header p {
-  max-width: 38ch;
-  font-size: clamp(0.8rem, 1.45vw, 1.125rem);
-  line-height: 1.55;
+.heroCopy p {
+  max-width: 52ch;
+  font-size: clamp(0.9rem, 1.45vw, 1.125rem);
+  line-height: 1.65;
 }
 
 .grid {

@@ -111,14 +111,14 @@ export function TarotCollection({ kind }: { kind: keyof typeof tarotCollections 
     </section>
   );
 }
-export function CalculatorsHomeSection() {
+export function AstrologyCalculatorCollection() {
   const { t } = usePreferences();
   return (
-    <section className={styles.section} id="home-calculators">
+    <section className={styles.section} id="astrology-calculators">
       <header>
-        <h2 className={styles.goldHeading}>
-          {t({ en: "COSMIC BLUEPRINTS", zh: "星图与命数" })}
-        </h2>
+        <h1 className={styles.goldHeading}>
+          {t({ en: "Online Astrology Tools", zh: "占星在线测算" })}
+        </h1>
         <div className={`${archiveStyles.subtitle} mt-3`}>{t({ en: "Discover the patterns written in your stars and numbers.", zh: "星辰记录诞生的瞬间，数字映照生命的轨迹。" })}</div>
       </header>
       <div className={archiveStyles.grid}>

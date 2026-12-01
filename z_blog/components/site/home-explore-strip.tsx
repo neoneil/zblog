@@ -33,12 +33,12 @@ const entries = [
     },
   },
   {
-    id: "shop",
-    href: "/services",
-    title: { zh: "奥秘商店", en: "Mystic Shop" },
+    id: "blog",
+    href: "/posts",
+    title: { zh: "我的博客", en: "My Blog" },
     subtitle: {
-      zh: "课程 · 解读 · 魔法珍藏",
-      en: "Courses · Readings · Treasures",
+      zh: "两个我 · 一个宇宙",
+      en: "Two Selves · One Universe",
     },
   },
 ] as const;

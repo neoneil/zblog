@@ -54,7 +54,6 @@ export const footerColumns = [
   {
     title: { zh: "社区", en: "Community" },
     links: [
-      { label: { zh: "亲子实验室", en: "Parenting Lab" }, href: "/parentinglab" },
       { label: { zh: "每日疗愈视频", en: "Healing Daily" }, href: "/parentinglab/healingdaily/videos" },
       { label: { zh: "在线课堂", en: "Online Class" }, href: "/classroom" },
       { label: { zh: "订阅通讯", en: "Newsletter" }, href: "/newsletter" },

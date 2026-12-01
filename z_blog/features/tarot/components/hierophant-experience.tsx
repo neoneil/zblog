@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteImage, siteImages, type SiteImageName } from "@/lib/site-images";
 import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -16,6 +17,12 @@ const prompts = [
   { zh: "此刻，你最想弄清楚哪件事？", en: "What would you most like to understand right now?" },
   { zh: "关于这件事，你现在最需要哪一种帮助？", en: "What kind of help would you most like with this?" },
 ];
+
+function doorImage(door: string) {
+  const name = `love-door-${door}` as SiteImageName;
+  const { width, height } = siteImages[name];
+  return { src: siteImage(name), width, height };
+}
 
 export function HierophantExperience({ daily, analyticsEnabled, children }: { daily: LoveQuestion; analyticsEnabled: boolean; children?: ReactNode }) {
   const { t } = usePreferences();
@@ -103,7 +110,7 @@ export function HierophantExperience({ daily, analyticsEnabled, children }: { da
                       <button type="button" onClick={() => choose(index)}
                         className="flex h-full min-h-14 w-full items-center gap-3 rounded-lg border border-[var(--border)] p-3 text-left hover:border-[var(--primary)] hover:bg-[var(--bg-soft)]">
                         {step === 1 && (
-                          <Image src={`/api/tarot/doors/${loveDoors[index].id}`} alt="" width={27} height={40} className="h-10 w-auto shrink-0 rounded object-contain" />
+                          <Image {...doorImage(loveDoors[index].id)} alt="" className="h-10 w-auto shrink-0 rounded object-contain" />
                         )}
                         {t(option)}
                       </button>
@@ -162,7 +169,7 @@ export function HierophantExperience({ daily, analyticsEnabled, children }: { da
             {loveDoors.map((door, index) => (
               <li key={door.id} className="mx-auto w-full max-w-[224px]">
                 <button type="button" onClick={() => explore(index)} className="flex h-full w-full flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] text-left hover:border-[var(--primary)]">
-                  <Image src={`/api/tarot/doors/${door.id}`} alt="" width={1024} height={1536}
+                  <Image {...doorImage(door.id)} alt=""
                     sizes="(min-width: 800px) 224px, (min-width: 640px) 29vw, (min-width: 500px) 224px, 45vw"
                     className="block h-auto w-full" />
                   <span className="w-full p-3 font-semibold text-[var(--heading)]">{t(door.title)}</span>

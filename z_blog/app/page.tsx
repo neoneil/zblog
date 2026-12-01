@@ -1,9 +1,9 @@
 import { shopProducts } from "@/features/services/lib/physical-products";
 import Image from "next/image";
 import { ParentingNewsletter } from "@/components/ParentingLabSection";
-import { CalculatorsHomeSection } from "@/components/site/home-tool-sections";
+import HomeAstrologyPortals from "@/components/site/home-astrology-portals";
 import HomeTarotPortals from "@/components/site/home-tarot-portals";
-import ContactEntry, { CommunityEntry } from "@/features/contact/components/contact-entry";
+import ContactEntry, { CommunityEntry, ShopEntry } from "@/features/contact/components/contact-entry";
 import Container from "@/components/site/container";
 import EventAnnouncement from "@/features/services/components/event-announcement";
 import HomeExploreStrip from "@/components/site/home-explore-strip";
@@ -12,8 +12,8 @@ import HomeNovelBanner from "@/components/site/home-novel-banner";
 
 export default async function HomePage() {
   const servicePreviews = (await shopProducts())
-    .filter(({ id }) => id === "personal-tarot-email" || id === "tarot-reading")
-    .map(({ id, title, intro, image }) => ({ id, title, intro, image }));
+    .filter(({ id }) => ["personal-tarot-email", "tarot-reading", "tarot-course"].includes(id))
+    .map(({ id, title, intro }) => ({ id, title, intro }));
   return (
     <main className="brand-home min-h-screen text-[var(--text)]">
       <div className="brand-home-upper pt-4 sm:pt-6 lg:pt-8">
@@ -42,9 +42,10 @@ export default async function HomePage() {
       </div>
       <div className="brand-home-lower pb-10 sm:pb-12 lg:pb-14">
         <Container>
-          <CalculatorsHomeSection />
+          <HomeAstrologyPortals />
 
-          <div className="grid items-stretch gap-6 lg:grid-cols-3">
+          <div className="grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ShopEntry />
             <CommunityEntry />
             <ContactEntry />
             <section

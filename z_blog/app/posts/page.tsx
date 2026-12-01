@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { siteImage, siteImages } from "@/lib/site-images";
 import Link from "next/link";
 import { PageHero, PageSection, PageShell } from "@/components/site/page-shell";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +36,17 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
 
   return (
     <PageShell>
+      <PageSection className="pb-0">
+        <Image
+          src={siteImage("blog")}
+          alt=""
+          width={siteImages.blog.width}
+          height={siteImages.blog.height}
+          sizes="(max-width: 1280px) 100vw, 1280px"
+          className="block h-auto w-full rounded-[var(--radius-lg)]"
+          preload
+        />
+      </PageSection>
       <PageHero
         eyebrow="Posts"
         title="文章"

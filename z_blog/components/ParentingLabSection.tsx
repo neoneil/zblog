@@ -1,13 +1,5 @@
 import { FeatureCard } from "@/components/site/feature-card";
-import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import NewsletterEntry from "@/components/site/newsletter-entry";
 
 const cards = [
@@ -17,7 +9,7 @@ const cards = [
     adminHref: "/parentinglab/asktarotmom",
     badge: "塔罗",
     description:
-      "用塔罗式提问整理情绪、关系与选择，适合作为亲子沟通前的思考工具。",
+      "用塔罗式提问整理情绪、关系与选择。",
   },
   {
     title: "The Art of Tarot",
@@ -25,7 +17,7 @@ const cards = [
     adminHref: "/parentinglab/healingdaily/videos",
     badge: "疗愈",
     description:
-      "展示已发布的视频内容，让每日练习、情绪照顾与家庭节奏更容易落地。",
+      "观看已发布的疗愈视频，探索日常练习与情绪照顾。",
   },
   {
     title: "The Tarot Archive ",
@@ -49,25 +41,6 @@ export default function ParentingLabSection({
   return (
     <section className="py-8 sm:py-10">
       <Card className="overflow-hidden bg-[color:var(--card)]/94">
-        <CardHeader className="border-b border-[var(--border)] bg-[var(--section-gradient)] px-5 py-6 sm:px-6">
-          <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Badge variant="secondary">Parenting Lab</Badge>
-              <CardTitle className="mt-3 text-2xl sm:text-3xl">
-                亲子实验室
-              </CardTitle>
-              <CardDescription className="max-w-2xl leading-6">
-                把
-                AI、疗愈视频与素材知识库放在同一个运营入口里，前端体验保持轻量，后台入口清晰可控。
-              </CardDescription>
-            </div>
-
-            <ButtonLink href="/parentinglab" variant="secondary" size="sm">
-              查看全部
-            </ButtonLink>
-          </div>
-        </CardHeader>
-
         <CardContent
           className={`grid gap-5 p-5 sm:p-6 ${includeNewsletter ? "lg:grid-cols-[1fr_320px]" : ""}`}
         >

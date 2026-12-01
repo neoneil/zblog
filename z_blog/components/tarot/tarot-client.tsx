@@ -214,6 +214,7 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
   const canFlip = stage === "ready" || stage === "revealing";
   const board = collected ? config.layout : undefined;
   const isFinanceSituation = config.href.startsWith("/tarot-ai/finances/");
+  const isRelationshipSituation = config.href.startsWith("/tarot-ai/relationships/");
 
   return (
     <main className={`${styles.experience} ${useGuidedStyles ? spreadStyles.guided : ""}`} data-mode={mode} data-stage={stage} data-card-count={cardCount} data-situation-layout={Boolean(config.layout)}>
@@ -225,9 +226,9 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
             {tarotModeOrder.map(key => <Link key={key} href={tarotModes[key].href} aria-current={mode === key ? "page" : undefined}>{t(tarotModes[key].title)}</Link>)}
             {isFinanceSituation ? (
               <Link href="/tarot-ai/finances" aria-current="location">{t({ zh: "财务情境", en: "Financial Situations" })}</Link>
-            ) : (
-              <Link href="/tarot-ai/relationships" aria-current={config.layout ? "location" : undefined}>{t({ zh: "教皇的121道爱情审问", en: "The Hierophant · 121 Questions of Love" })}</Link>
-            )}
+            ) : isRelationshipSituation ? (
+              <Link href="/tarot-ai/relationships" aria-current="location">{t({ zh: "教皇的121道爱情审问", en: "The Hierophant · 121 Questions of Love" })}</Link>
+            ) : null}
           </nav>
           <header className={styles.heading}>
             <p className={styles.eyebrow}>{t(config.title)} · {cardCount} {t({ zh: "张牌", en: cardCount === 1 ? "card" : "cards" })}</p>

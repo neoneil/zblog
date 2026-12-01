@@ -22,7 +22,7 @@ function ConnectionEntry({ id, href, image, title, description, action }: Entry)
     <Link href={href} className="group block w-full flex-1">
       <Card className={`${styles.card} transition-colors group-hover:border-[var(--primary)]`}>
         <div className={styles.media}>
-          <Image src={siteImage(image)} alt="" fill sizes="(min-width: 1024px) 33vw, 100vw" className={styles.image} />
+          <Image src={siteImage(image)} alt="" fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className={styles.image} />
         </div>
         <CardContent className={styles.copy}>
           <h2 className="text-xl font-semibold text-[var(--heading)]">{t(title)}</h2>
@@ -49,4 +49,11 @@ export function CommunityEntry() {
     title={{ zh: "星魂社区", en: "STELLAR COMMUNITY" }}
     description={[{ zh: "在星辰之间相遇，认识分享占星与塔罗智慧的同行者。", en: "Meet others exploring astrology, tarot and the stories written in the stars." }]}
     action={{ zh: "进入社区", en: "Explore the community" }} />;
+}
+
+export function ShopEntry() {
+  return <ConnectionEntry id="home-shop" href="/services" image="shop"
+    title={{ zh: "奥秘商店", en: "Mystic Shop" }}
+    description={[{ zh: "课程 · 解读 · 魔法珍藏", en: "Courses · Readings · Treasures" }]}
+    action={{ zh: "逛奥秘商店", en: "Explore the shop" }} />;
 }

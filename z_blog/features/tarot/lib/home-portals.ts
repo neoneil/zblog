@@ -4,9 +4,10 @@ import { tarotCollections } from "./entry-catalog";
 
 const email = getProduct("personal-tarot-email");
 const voice = getProduct("tarot-reading");
-if (!email || !voice)
+const course = getProduct("tarot-course");
+if (!email || !voice || !course)
   throw new Error(
-    "The tarot home entries require the existing email and voice products.",
+    "The tarot home entries require the existing email, voice, and course products.",
   );
 
 export const tarotHomePortals = [
@@ -17,39 +18,32 @@ export const tarotHomePortals = [
       zh: "即时解读 · 快速指引",
       en: "Instant insight · Clear guidance",
     },
-    image: siteImage("tarot-readings"),
+    image: siteImage("home-tarot-online"),
     href: tarotCollections.readings.href,
     action: { zh: "立即测算", en: "Start reading" },
-    containImage: false,
   },
   {
     id: "email",
     title: email.title,
     description: email.intro,
-    image: email.image,
+    image: siteImage("home-tarot-email"),
     href: productHref(email),
     action: { zh: "邮件咨询", en: "Email reading" },
-    containImage: true,
   },
   {
     id: "voice",
     title: voice.title,
     description: voice.intro,
-    image: voice.image,
+    image: siteImage("home-tarot-voice"),
     href: productHref(voice),
     action: { zh: "立即预约", en: "View consultation" },
-    containImage: true,
   },
   {
-    id: "library",
-    title: tarotCollections.library.title,
-    description: {
-      zh: "系统课程 · 图文精解",
-      en: "Structured study · Illustrated wisdom",
-    },
-    image: siteImage("tarot-library"),
-    href: tarotCollections.library.href,
-    action: { zh: "了解更多", en: "Explore meanings" },
-    containImage: false,
+    id: "course",
+    title: course.title,
+    description: course.intro,
+    image: siteImage("home-tarot-course"),
+    href: productHref(course),
+    action: { zh: "了解课程", en: "Explore courses" },
   },
 ];

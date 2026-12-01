@@ -74,6 +74,22 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
+.consultationGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr));
+  gap: 18px;
+}
+.consultationGrid .cardImage {
+  width: 100%;
+  max-width: 250px;
+  height: clamp(110px, 15vw, 145px);
+  aspect-ratio: auto;
+  margin: 12px auto 0;
+  background: transparent;
+}
+.consultationGrid .cardImage img {
+  object-fit: contain;
+}
 .onlineGrid, .physicalGrid, .featuredRow { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .physicalGrid:not(:empty), .featuredRow + .featuredRow { margin-top: 32px; }
 .featuredRow + .onlineGrid:not(:empty) { margin-top: 32px; }
@@ -181,23 +197,10 @@
   align-items: start;
 }
 .mainImage {
-  position: relative;
-  aspect-ratio: 1;
-  background: var(--card-soft);
-  margin: 0;
-}
-.mainImage img {
-  object-fit: contain;
-}
-.tarotMainImage {
-  margin: 0;
-}
-.tarotMainImage img {
   display: block;
   width: 100%;
   height: auto;
 }
-.mainImage.emailMainImage { aspect-ratio: 696 / 479; }
 .productInfo {
   min-width: 0;
 }

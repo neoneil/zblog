@@ -15,7 +15,7 @@ export const tarotEntries: readonly TarotEntry[] = [
       en: "Explore Love Tarot, Yes/No, One-Card and Three-Card Readings — Find Clarity, Guidance, and New Perspectives.",
       zh: "探索爱情塔罗、是非占卜、单张牌与三张牌阵，寻找答案、指引与全新视角。",
     },
-    href: "/tarot-ai",
+    href: "/parentinglab/asktarotmom",
     image: siteImage("waite-reading"),
   },
   {

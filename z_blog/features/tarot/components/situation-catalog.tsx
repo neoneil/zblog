@@ -30,7 +30,7 @@ export function SituationCatalog({ category }: { category: SituationCategory }) 
 
   return (
     <section className="space-y-7 py-8 sm:py-12" aria-labelledby={titleId}>
-      <header className={finance ? styles.header : "space-y-3"}>
+      <header>
         {finance && <Image src={siteImage("finance-hero")} alt="" className={styles.heroImage}
           width={siteImages["finance-hero"].width} height={siteImages["finance-hero"].height}
           sizes="(min-width: 1440px) 1312px, 100vw" priority />}
