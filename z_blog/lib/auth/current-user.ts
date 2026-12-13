@@ -6,17 +6,7 @@ export async function getCurrentUserWithRole() {
 
   const { user } = await readServerUser(supabase);
 
-  let role: string | null = null;
-
-  if (user) {
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", user.id)
-      .single();
-
-    role = profile?.role ?? null;
-  }
+  const role = user ? await getProfileRole(supabase, user.id) : null;
 
   return {
     supabase,
@@ -24,4 +14,9 @@ export async function getCurrentUserWithRole() {
     role,
     canManagePosts: role === "admin" || role === "editor",
   };
+}
+
+export async function getProfileRole(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
+  const { data } = await supabase.from("profiles").select("role").eq("id", userId).single();
+  return (data?.role as string | undefined) ?? null;
 }

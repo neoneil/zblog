@@ -56,12 +56,6 @@ export default function AboutUsPage() {
           />
           <div className={styles.scrim} aria-hidden="true" />
           <header className={styles.heroCopy}>
-            <p>
-              {t({
-                zh: "关于我们 · STELLARNESTS",
-                en: "ABOUT US · STELLARNESTS",
-              })}
-            </p>
             <h1 id="about-us-title">{t(content.title)}</h1>
           </header>
         </section>
@@ -74,6 +68,7 @@ export default function AboutUsPage() {
         >
           <h2>{t(content.declaration)}</h2>
           <p className={styles.promise}>{t(content.promise)}</p>
+          <p className={styles.reflection}>{t(content.reflection)}</p>
           <p className={styles.brand}>
             {t({ zh: "STELLARNESTS · 星辰之巢", en: "STELLARNESTS" })}
           </p>
@@ -83,7 +78,6 @@ export default function AboutUsPage() {
               en: "AMIDST CHAOS, ALWAYS CENTERED.",
             })}
           </p>
-          <p>{t(content.reflection)}</p>
         </section>
         <div className={styles.story}>
           <section
@@ -92,7 +86,6 @@ export default function AboutUsPage() {
             data-about-section
           >
             <header>
-              <span className={styles.index}>01 · STELLARNESTS</span>
               <h2>{t(content.portrait.title)}</h2>
             </header>
             <div className={styles.prose}>
@@ -107,7 +100,6 @@ export default function AboutUsPage() {
             data-about-section
           >
             <header>
-              <span className={styles.index}>02 · STELLARNESTS</span>
               <h2>{t(content.purpose.title)}</h2>
             </header>
             <div className={styles.prose}>

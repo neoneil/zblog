@@ -28,6 +28,9 @@ function isChart(value: unknown): value is OpenAIChartJson {
 
 function ChartData({ chart, label, showTime = true }: { chart: OpenAIChartJson; label?: string; showTime?: boolean }) {
   const { language, t } = usePreferences();
+  const formatDegrees = new Intl.NumberFormat(language === "zh" ? "zh-CN" : "en-AU", {
+    maximumFractionDigits: 4,
+  }).format;
   const birth = chart.meta.birth;
   const pad = (value: number) => String(value).padStart(2, "0");
 
@@ -55,24 +58,20 @@ function ChartData({ chart, label, showTime = true }: { chart: OpenAIChartJson; 
       <NatalWheelCN chartJson={chart} language={language} />
       <details open className="rounded-md border border-[var(--border)] p-3 text-sm">
         <summary className="cursor-pointer font-medium">{t({ zh: "行星、宫位与相位数据", en: "Planetary, house and aspect data" })}</summary>
-        <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          <ul className="space-y-1">
-            {[...chart.planets, ...chart.angles].map((point) => (
-              <li key={point.key}>
-                {language === "zh" ? point.labelZh : point.label} · {language === "zh" ? point.signZh : point.sign} {point.signDegrees}°
-                {point.retrograde ? " ℞" : ""}{point.house ? ` · ${t({ zh: "第 " + point.house + " 宫", en: "House " + point.house })}` : ""}
-              </li>
-            ))}
-          </ul>
-          <ul className="space-y-1">
-            {chart.houses.map((house) => <li key={house.house}>
-              {t({ zh: "第 " + house.house + " 宫", en: "House " + house.house })} · {language === "zh" ? house.signZh : house.sign} {house.signDegrees}°
-            </li>)}
-            {chart.aspects.map((aspect, index) => <li key={index}>
-              {language === "zh" ? aspect.point1LabelZh : aspect.point1Label} · {language === "zh" ? aspect.labelZh : aspect.label} · {language === "zh" ? aspect.point2LabelZh : aspect.point2Label} ({aspect.orb}°)
-            </li>)}
-          </ul>
-        </div>
+        <ul className="mt-3 gap-x-6 [columns:2_17rem] [&>li]:mb-1 [&>li]:break-inside-avoid">
+          {[...chart.planets, ...chart.angles].map((point) => (
+            <li key={point.key}>
+              {language === "zh" ? point.labelZh : point.label} · {language === "zh" ? point.signZh : point.sign} {formatDegrees(point.signDegrees)}°
+              {point.retrograde ? " ℞" : ""}{point.house ? ` · ${t({ zh: "第 " + point.house + " 宫", en: "House " + point.house })}` : ""}
+            </li>
+          ))}
+          {chart.houses.map((house) => <li key={`house-${house.house}`}>
+            {t({ zh: "第 " + house.house + " 宫", en: "House " + house.house })} · {language === "zh" ? house.signZh : house.sign} {formatDegrees(house.signDegrees)}°
+          </li>)}
+          {chart.aspects.map((aspect, index) => <li key={`aspect-${index}`}>
+            {language === "zh" ? aspect.point1LabelZh : aspect.point1Label} · {language === "zh" ? aspect.labelZh : aspect.label} · {language === "zh" ? aspect.point2LabelZh : aspect.point2Label} ({formatDegrees(aspect.orb)}°)
+          </li>)}
+        </ul>
       </details>
     </section>
   );

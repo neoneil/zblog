@@ -11,10 +11,12 @@ export function MembershipActions({
   signedIn,
   actions = defaultActions,
   returnTo,
+  className = "",
 }: {
   signedIn: boolean;
   actions?: readonly MembershipAction[];
   returnTo?: string;
+  className?: string;
 }) {
   const { language, t } = usePreferences();
   const authQuery = returnTo ? `?next=${encodeURIComponent(returnTo)}` : "";
@@ -42,7 +44,7 @@ export function MembershipActions({
   if (!visibleActions.length) return null;
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className={`flex flex-wrap gap-2 ${className}`}>
       {visibleActions.map((action) => (
         <ButtonLink
           key={action}

@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
-import { Sparkles } from "lucide-react";
+import TarotDeck from "@/components/tarot/tarot-deck";
+import { siteImage, siteImages } from "@/lib/site-images";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { MembershipActions } from "@/features/billing/components/membership-actions";
@@ -10,14 +11,18 @@ import { getStarCard, starCards } from "./cards";
 
 export type ReflectionResult = { cardId: number; drawId: string; image: string };
 
-export function Reflection({ result, backImage, onDraw }: {
+const deckPositions = starCards.map(({ id }) => ({ id: String(id) }));
+const starCardBack = { ...siteImages["star-card-back"], src: siteImage("star-card-back") };
+
+export function Reflection({ result, canRedraw, onDraw }: {
   result: ReflectionResult | null;
-  backImage: string | null;
-  onDraw: (result: ReflectionResult) => void;
+  canRedraw: boolean;
+  onDraw: (result: ReflectionResult | null) => void;
 }) {
   const { t } = usePreferences();
   const [resultLanguage, setResultLanguage] = useState<"en" | "zh">("en");
   const resultText = (copy: { en: string; zh: string }) => copy[resultLanguage];
+  const [drawStage, setDrawStage] = useState<"idle" | "shuffling" | "selecting">("idle");
   const [pending, startTransition] = useTransition();
   const [download, setDownload] = useState("");
   const [feedback, setFeedback] = useState("");
@@ -26,7 +31,7 @@ export function Reflection({ result, backImage, onDraw }: {
   const card = result && getStarCard(result.cardId);
 
   function draw(position: number) {
-    if (drawing.current) return;
+    if (drawStage !== "selecting" || drawing.current) return;
     drawing.current = true;
     setFeedback("");
     startTransition(async () => {
@@ -75,12 +80,12 @@ export function Reflection({ result, backImage, onDraw }: {
 
   return (
     <section id="reflection" aria-labelledby="reflection-title" className="w-full scroll-mt-24 rounded-[var(--radius-lg)] border border-[var(--border)] bg-[var(--card)] px-4 py-8 sm:px-10 sm:py-12">
-      <header className="mx-auto mb-8 max-w-xl space-y-3 text-center">
-        <Sparkles aria-hidden="true" className="mx-auto size-6 text-[var(--primary)]" />
-        <h2 id="reflection-title" className="text-2xl sm:text-3xl">
-          {t({ zh: "每日星语", en: "Daily Stardust Message" })}
+      <header className="mx-auto mb-8 max-w-xl space-y-3 text-center text-lg">
+        <p className="text-2xl font-semibold sm:text-3xl text-[var(--primary)]">{t({ zh: "今天，星辰想对你说些什么？", en: "What do the stars want to tell you today?" })}</p>
+        <h2 id="reflection-title" className="text-lg font-bold">
+          {t({ zh: "每天一颗星，照见不一样的自己。", en: "A star a day to see a different side of yourself." })}
         </h2>
-        {!card && <p className="text-[var(--text-soft)]">
+        {!card && !canRedraw && <p className="text-[var(--text-soft)]">
           {t({
             zh: "慢慢呼吸，选一张你想翻开的卡。每天一张，免费抽取。",
             en: "Take a slow breath and choose a card to turn over. One free card each day.",
@@ -125,29 +130,39 @@ export function Reflection({ result, backImage, onDraw }: {
               )}
               <Button variant="secondary" onClick={copy}>{t({ zh: "复制星语", en: "Copy message" })}</Button>
             </div>
+            {canRedraw ? (
+              <Button type="button" variant="secondary" disabled={pending} onClick={() => {
+                setDownload("");
+                setFeedback("");
+                setDrawStage("shuffling");
+                onDraw(null);
+              }}>{t({ zh: "再抽一张", en: "Draw another card" })}</Button>
+            ) : (
+              <p role="status" className="rounded-md border border-[var(--primary)] bg-[var(--primary-soft)] px-4 py-3 font-semibold text-[var(--heading)]">
+                {t({ zh: "明天再来抽一张新的星语卡。", en: "Come back tomorrow for a new card." })}
+              </p>
+            )}
           </div>
         </div>
       ) : (
-        <div className="mx-auto grid max-w-3xl grid-cols-6 gap-2 sm:gap-3">
-          {starCards.map(({ id }, position) => (
-            <button
-              type="button"
-              key={id}
-              aria-label={t({ zh: `翻开第 ${id} 张卡`, en: `Reveal card ${id}` })}
-              disabled={pending}
-              onClick={() => draw(position)}
-              className="group flex aspect-[2/3] cursor-pointer overflow-hidden items-center justify-center rounded-md border border-amber-200/45 bg-slate-950 text-amber-200 shadow-sm transition hover:border-amber-100 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] disabled:cursor-wait motion-safe:hover:-translate-y-1"
-            >
-              {backImage ? (
-                // eslint-disable-next-line @next/next/no-img-element -- All cards share the same signed R2 image.
-                <img src={backImage} alt="" width={1024} height={1536} loading="lazy" className="block h-full w-full object-contain" />
-              ) : (
-                <span aria-hidden="true" className="flex h-[82%] w-[78%] items-center justify-center rounded-sm border border-amber-200/25">
-                  <Sparkles className="size-4 sm:size-7" strokeWidth={1.2} />
-                </span>
-              )}
-            </button>
-          ))}
+        <div className="space-y-4 text-center" data-star-draw-stage={drawStage}>
+          {drawStage !== "selecting" ? (
+            <Button type="button" onClick={() => setDrawStage(drawStage === "idle" ? "shuffling" : "selecting")}>
+              {drawStage === "idle"
+                ? t({ zh: "开始洗牌", en: "Start shuffling" })
+                : t({ zh: "停止洗牌", en: "Stop shuffling" })}
+            </Button>
+          ) : (
+            <p role="status">{t({ zh: "请选择一张牌翻开。", en: "Choose one card to reveal." })}</p>
+          )}
+          {drawStage !== "idle" && (
+            <TarotDeck cards={deckPositions} stage={drawStage} selectedIds={[]} disabled={pending}
+              cardBack={starCardBack} cardLabel={(position) => t({
+                zh: `翻开第 ${position + 1} 张卡`,
+                en: `Reveal card ${position + 1}`,
+              })}
+              onSelectCard={(_, position) => draw(position)} />
+          )}
         </div>
       )}
       {(feedback || pending) && (

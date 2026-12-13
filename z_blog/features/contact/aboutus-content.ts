@@ -48,10 +48,10 @@ export const aboutUsContent = {
     moreIntroduction: paragraph([60, 61]),
     experiences: [
       { copy: text(62), href: "/parentinglab/asktarotmom" },
-      { copy: text(63), href: "/stella" },
+      { copy: text(63), href: "/services/natal-chart-interpretation-masterclass" },
       { copy: text(64), href: "/services/personal-tarot-reading-by-email" },
       { copy: text(65), href: "/tarot-novel" },
-      { copy: text(66), href: "/services/mystic-fragrances" },
+      { copy: text(66), href: "/services/arcane-creations" },
       { copy: text(67), href: "/services/lectures-and-mystic-salons" },
     ],
     invitation: text(68),

@@ -70,25 +70,27 @@ export function HierophantExperience({ daily, analyticsEnabled, children }: { da
     <div className="mx-auto max-w-6xl space-y-10 py-8 sm:space-y-14 sm:py-12">
       <header className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5 py-12 text-center sm:px-10 sm:py-16">
         <div className="absolute right-4 top-4"><LanguageToggle /></div>
-        <p className="mb-4 text-sm font-semibold tracking-widest text-[var(--primary)]">STELLARNESTS</p>
         <h1 className="mx-auto max-w-4xl text-3xl font-semibold leading-tight text-[var(--heading)] sm:text-5xl">{t(hierophantTitle)}</h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[var(--text-soft)]">
-          {t({ zh: "教皇不审判你的爱情，他只问你是否真正看清了自己。", en: "The Hierophant passes no judgment on your love. He asks whether you have truly seen yourself." })}
+        <p className="mx-auto mt-5 max-w-2xl text-lg font-semibold leading-8 text-[var(--primary)]">
+          {t({ zh: "121道问题，121面镜子，一场关于爱情与自我的探索。", en: "121 questions, 121 mirrors, and a chance to explore love and yourself." })}
         </p>
-        <p className="mt-3 text-[var(--primary)]">{t({ zh: "121 道问题，121 面镜子。", en: "121 Questions. One Truth. Yourself." })}</p>
-        <p className="mx-auto mt-6 max-w-2xl whitespace-pre-line leading-8 text-[var(--text-soft)]">
-          {t({
-            zh: "你想知道他爱不爱你。你想知道他会不会回来。你想知道这段感情是否还有未来。\n可是，你有没有问过自己：为什么你总是在爱情里等待一个答案？\n教皇为你准备了121道爱情问题。每一道问题，都是一面镜子。\n你可以询问爱情，也可以借由塔罗的象征，重新审视自己的内心。",
-            en: "You want to know whether they love you, whether they will return, and whether this relationship has a future.\nHave you asked yourself why you keep waiting for an answer in love?\nThe Hierophant has prepared 121 questions about love. Each one is a mirror.\nExplore a question about love, and use the symbols of tarot to look within.",
-          })}
-        </p>
-        <p className="mx-auto mt-4 max-w-2xl whitespace-pre-line text-[var(--text-soft)]">
-          {t({
-            zh: "你以为你在寻找他的答案，其实你正在寻找自己。\n你能看见爱情。但你敢看清自己吗？",
-            en: "You think you are looking for their answer. You are looking for yourself.\nYou can see love. Can you dare to see yourself clearly?",
-          })}
-        </p>
+        <div className="mx-auto mt-6 max-w-2xl space-y-4 leading-8 text-[var(--text-soft)]">
+          <p className="text-left">{t({
+            zh: "你想知道他爱不爱你，想知道他会不会回来，也想知道这段感情是否还有未来。可是，你有没有问过自己：为什么你总是在爱情里等待一个答案？",
+            en: "You want to know whether they love you, whether they will come back, and whether this relationship still has a future. But have you ever asked yourself why you are always waiting for an answer in love?",
+          })}</p>
+          <p className="text-left">{t({
+            zh: "教皇为你准备了121道爱情问题，每一道问题都是一面照见内心的镜子。在这里，你可以询问爱情，也可以借由塔罗的象征，探索关系中的困惑、期待、欲望与真实需求。",
+            en: "The Hierophant has prepared 121 questions about love, each a mirror that lets you look within. Ask about love and use the symbols of tarot to explore uncertainty, expectations, desires, and what you truly need in a relationship.",
+          })}</p>
+          <p className="text-left">{t({
+            zh: "教皇不审判你的爱情，他只问你是否真正看清了自己。你以为自己在寻找他的答案，其实，你正在寻找自己。",
+            en: "The Hierophant passes no judgment on your love. He asks whether you have truly seen yourself. You may think you are looking for their answer, but you are looking for yourself.",
+          })}</p>
+          <p className="font-semibold text-[var(--heading)]">{t({ zh: "你渴望看清爱情，但你敢看清自己吗？", en: "You long to see love clearly, but do you dare to see yourself clearly?" })}</p>
+        </div>
         <h2 className="mt-7 text-xl font-semibold">{t({ zh: "此刻，你想从哪里看清爱情？", en: "Where would you like to begin exploring love?" })}</h2>
+        <p lang="en" className="mt-3 text-sm font-semibold tracking-widest text-[var(--primary)]">STELLARNESTS · THE HIEROPHANT'S 121 QUESTIONS OF LOVE</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Button onClick={begin}><Sparkles className="mr-2 size-4" aria-hidden="true" />{t({ zh: "请教皇帮我选", en: "Ask the Hierophant to choose" })}</Button>
           <Button variant="secondary" onClick={() => explore()}>{t({ zh: "自由探索 11 扇门", en: "Explore the 11 doors" })}</Button>

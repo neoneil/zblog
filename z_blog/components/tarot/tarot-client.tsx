@@ -20,6 +20,7 @@ import TarotDeck from "@/components/tarot/tarot-deck";
 import TarotReadingPanel from "@/components/tarot/tarot-reading-panel";
 import type { AiAccessStatus } from "@/features/billing/lib/types";
 import { tarotDeck as fullTarotDeck } from "@/lib/tarot/full-deck";
+import { tarotDeck } from "@/lib/tarot/full-deck";
 import { shuffleCards } from "@/lib/tarot/shuffle";
 import { isTarotReadingResult, type TarotReadingResult } from "@/lib/tarot/reading-result";
 import type { DrawnTarotCard, TarotCard as TarotCardType } from "@/types/tarot";
@@ -265,7 +266,7 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
                 disabled={actionDisabled} className={styles.action}>
                 <span>{actionLabel}</span>
               </button>}
-              {stage !== "idle" && <button type="button" onClick={handleReset} disabled={loading}
+              {stage !== "idle" && stage !== "shuffling" && <button type="button" onClick={handleReset} disabled={loading}
                 className={styles.reset} aria-label={t({ zh: "重置抽牌", en: "Reset reading" })} title={t({ zh: "重置抽牌", en: "Reset reading" })}>↺</button>}
             </div>
             {dailyLimitReached && <p className={styles.notice}>{t({ zh: "暂无可用次数或足够积分，请前往会员与钱包查看。", en: "No allowance or sufficient STARS available. Please check Membership & Wallet." })}</p>}
@@ -284,7 +285,7 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
             </p>
 
             <div className={styles.cardScene} data-collected={collected} data-idle={stage === "idle"}>
-              <TarotDeck cards={tableCards} stage={stage} selectedIds={selectedIds} onSelectCard={handleSelectCard} />
+              <TarotDeck cards={tableCards} idleCards={tarotDeck.slice(0, 22)} stage={stage} selectedIds={selectedIds} onSelectCard={handleSelectCard} />
             {selectedCards.length > 0 && <motion.div layout className={`${styles.selected} ${board ? styles.situationBoard : ""} ${useGuidedStyles ? spreadStyles.selected : ""}`}
               style={board ? { aspectRatio: board.ratio } : undefined}
               data-spread-board={board ? "" : undefined}
@@ -328,7 +329,7 @@ export default function TarotClient({ accessStatus, mode = "three-cards", manual
             )}
           </section>
           {!accessStatus.authenticated && stage === "done" && (
-            <MembershipActions signedIn={false} actions={["signUp", "signIn"]} returnTo={config.href} />
+            <MembershipActions signedIn={false} actions={["signUp", "signIn"]} returnTo={config.href} className="justify-center" />
           )}
           {isFarewellReading(mode) && readingSections && (
             <div className="flex flex-wrap justify-center gap-3">

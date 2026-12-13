@@ -19,13 +19,21 @@ function sign(value: string) {
   return createHmac("sha256", secret).update(value).digest("hex");
 }
 
-export async function readDraw() {
-  const token = (await cookies()).get(cookieName)?.value;
+function drawCookie(adminId?: string) {
+  return adminId ? `${cookieName}-admin-${adminId}` : cookieName;
+}
+
+function signDraw(value: string, adminId?: string) {
+  return sign(adminId ? `${adminId}:${value}` : value);
+}
+
+export async function readDraw(adminId?: string) {
+  const token = (await cookies()).get(drawCookie(adminId))?.value;
   if (!token) return null;
   const [day, card, id, mac, extra] = token.split(".");
   if (extra || !day || !id || !/^[a-f0-9]{64}$/.test(mac ?? "")) return null;
   const cardId = Number(card);
-  const expected = sign(`${day}.${card}.${id}`);
+  const expected = signDraw(`${day}.${card}.${id}`, adminId);
   if (!timingSafeEqual(Buffer.from(mac, "hex"), Buffer.from(expected, "hex")) || !getStarCard(cardId)) return null;
   return { day, cardId, id };
 }
@@ -39,9 +47,9 @@ export function pickDraw(position: number, day: string): Draw {
   return { day, cardId: options[position], id: randomUUID() };
 }
 
-export async function writeDraw(draw: Draw) {
+export async function writeDraw(draw: Draw, adminId?: string) {
   const value = `${draw.day}.${draw.cardId}.${draw.id}`;
-  (await cookies()).set(cookieName, `${value}.${sign(value)}`, {
+  (await cookies()).set(drawCookie(adminId), `${value}.${signDraw(value, adminId)}`, {
     httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production",
     path: "/", maxAge: 7 * 24 * 60 * 60,
   });

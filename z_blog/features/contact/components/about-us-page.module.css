@@ -32,12 +32,6 @@
   --reading-ink: var(--text-white);
   animation: founderIntro 0.8s ease-out both;
 }
-.heroCopy p {
-  color: var(--text-white);
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
 .page .heroCopy h1 {
   font-size: 26px;
   font-weight: 700;
@@ -61,19 +55,26 @@
   line-height: 1.9;
   color: var(--reading-ink);
 }
-.manifesto .promise {
+.manifesto .promise,
+.manifesto .reflection {
   color: var(--title-ink);
   font-size: 20px;
   line-height: 1.7;
   max-width: 860px;
-  margin: 0 auto 28px;
+  margin: 0 auto;
+}
+.manifesto .promise {
+  margin-bottom: 16px;
 }
 .manifesto .brand {
+  margin-top: 36px;
   font-weight: 700;
+}
+.manifesto .brand,
+.manifesto .motto {
   color: var(--title-ink);
 }
 .manifesto .motto {
-  font-size: 14px;
   margin: 6px 0 16px;
 }
 .story {
@@ -87,13 +88,6 @@
 }
 .section header {
   margin-bottom: 24px;
-}
-.index {
-  display: block;
-  color: var(--text-soft);
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 12px;
 }
 .section h2 {
   font-size: 24px;
@@ -210,7 +204,8 @@
   .manifesto h2 {
     font-size: 26px;
   }
-  .manifesto .promise {
+  .manifesto .promise,
+  .manifesto .reflection {
     font-size: 24px;
   }
   .section {

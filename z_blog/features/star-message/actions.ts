@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getProfileRole } from "@/lib/auth/current-user";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { starCards } from "./cards";
@@ -17,6 +18,12 @@ export async function drawStarCard(position: number) {
     const db = await createClient();
     const { data: { user }, error: authError } = await db.auth.getUser();
     if (authError && authError.name !== "AuthSessionMissingError") throw authError;
+    if (user && await getProfileRole(db, user.id) === "admin") {
+      const draw = pickDraw(position, day);
+      const image = await starCardImage(draw.cardId);
+      await writeDraw(draw, user.id);
+      return { ok: true as const, cardId: draw.cardId, drawId: draw.id, image };
+    }
     const browserDraw = await readDraw();
     const accountDraw = user ? await memberDailyDraw(db, user.id, day) : null;
     const candidate = browserDraw?.day === day ? browserDraw : pickDraw(position, day);
@@ -42,9 +49,10 @@ export async function saveStarCard(drawId: string) {
 
   try {
     const accountDraw = await memberDrawById(supabase, user.id, drawId);
-    const candidate = accountDraw ?? await readDraw();
+    const isAdmin = await getProfileRole(supabase, user.id) === "admin";
+    const candidate = accountDraw ?? await readDraw(isAdmin ? user.id : undefined);
     if (!candidate || candidate.id !== drawId) return { status: "error" as const };
-    const draw = accountDraw ?? await recordDailyDraw(supabase, user.id, candidate) ?? candidate;
+    const draw = isAdmin ? candidate : accountDraw ?? await recordDailyDraw(supabase, user.id, candidate) ?? candidate;
     if (draw.id !== candidate.id) return { status: "error" as const };
     const download = await starCardImage(draw.cardId, true);
     const { error } = await createAdminClient().from("star_message_collection").upsert({

@@ -80,7 +80,7 @@
 .action:hover:not(:disabled) { box-shadow: 0 0 18px var(--button-glow); opacity: .88; }
 .action:disabled { opacity: .6; cursor: default; }
 .reset { width: 44px; height: 44px; border: 1px solid var(--tarot-line); border-radius: 50%; color: var(--tarot-ink); font-size: 26px; background: transparent; cursor: pointer; }
-.action:focus-visible, .reset:focus-visible, .deckCard:focus-visible { outline: 2px solid var(--tarot-gold); outline-offset: 5px; }
+.action:focus-visible, .reset:focus-visible, .deckCard:focus-visible { outline: 2px solid var(--tarot-gold, var(--primary)); outline-offset: 5px; }
 .stageStatus, .notice { position: relative; z-index: 2; min-height: 28px; margin: 14px 20px; text-align: center; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; color: var(--tarot-muted); }
 .notice { color: var(--tarot-gold); }
 .counter { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
@@ -96,13 +96,13 @@
 }
 .counterLine { display: flex; align-items: center; justify-content: center; gap: 20px; font-family: "Songti SC", SimSun, Georgia, serif; font-size: 22px; }
 .counterLine strong { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--tarot-gold); border-radius: 50%; font-size: 32px; font-weight: 400; }
-.deckViewport { position: relative; z-index: 1; width: 100%; height: 390px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--tarot-line) transparent; }
+.deckViewport { position: relative; z-index: 1; width: 100%; height: 390px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--tarot-line, var(--border)) transparent; }
 .wheel { position: relative; width: 960px; height: 960px; margin: 36px auto 0; transform-origin: center; }
 .axis { position: absolute; top: 0; left: 50%; width: 112px; height: 480px; margin-left: -56px; transform-origin: center bottom; pointer-events: none; }
-.deckCard { position: relative; display: block; width: 100%; aspect-ratio: 625 / 1024; border: 1px solid var(--tarot-line); border-radius: 7px; overflow: hidden; box-shadow: 0 0 6px var(--tarot-shadow), 0 8px 25px var(--tarot-shadow); pointer-events: auto; cursor: pointer; background: var(--tarot-bg); }
+.deckCard { position: relative; display: block; width: 100%; aspect-ratio: 625 / 1024; border: 1px solid var(--tarot-line, var(--border)); border-radius: 7px; overflow: hidden; box-shadow: 0 0 6px var(--tarot-shadow, var(--primary-soft)), 0 8px 25px var(--tarot-shadow, var(--primary-soft)); pointer-events: auto; cursor: pointer; background: var(--tarot-bg, var(--bg)); }
 .deckCard:disabled { cursor: default; }
 .cardImage { object-fit: cover; }
-.cardGlare { position: absolute; inset: 0; opacity: 0; background: var(--tarot-shine); transition: opacity .3s; pointer-events: none; }
+.cardGlare { position: absolute; inset: 0; opacity: 0; background: var(--tarot-shine, var(--primary-soft)); transition: opacity .3s; pointer-events: none; }
 .deckCard:hover:not(:disabled) .cardGlare { opacity: .3; }
 .deckViewport[data-idle="true"] { margin-top: -60px; opacity: .5; filter: blur(3px); pointer-events: none; }
 .deckViewport[data-finished="true"] { height: 0; transition: height .8s; }
@@ -233,4 +233,11 @@
   font-size: clamp(8px, 1.2vw, 13px);
   line-height: 1.15;
   margin-top: 2px;
+}
+
+:global([data-star-draw-stage]) .deckViewport {
+  scrollbar-width: none;
+}
+:global([data-star-draw-stage]) .deckViewport::-webkit-scrollbar {
+  display: none;
 }

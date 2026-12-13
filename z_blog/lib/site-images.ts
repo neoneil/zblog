@@ -63,6 +63,9 @@ export const siteImages = {
   "home-astrology-email": { id: "7d973f7c4583343f1a43818f", width: 1771, height: 888 },
   "home-astrology-voice": { id: "4bc80155e451027f61701961", width: 1771, height: 888 },
   "home-astrology-study": { id: "65654e038e5f226bf101b3d6", width: 1772, height: 888 },
+  "star-message-hero": { id: "960bf6fb845c8325bf135a35", width: 1671, height: 941 },
+  "tonight-hero": { id: "45f316a2a49da7f71b02be55", width: 1774, height: 887 },
+  "star-card-back": { id: "57814c1d519424ee35fb62f8", width: 1065, height: 1477 },
 } as const;
 
 export type SiteImageName = keyof typeof siteImages;

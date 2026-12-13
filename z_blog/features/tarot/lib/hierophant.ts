@@ -2,7 +2,7 @@ import catalogue from "../data/hierophant-doors.json";
 import { situationCatalogs } from "@/lib/tarot/situation-spreads";
 
 export const hierophantTitle = {
-  zh: "STELLARNESTS｜教皇的121道爱情审问",
+  zh: "教皇的121道爱情审问",
   en: "THE HIEROPHANT · 121 QUESTIONS OF LOVE",
 };
 

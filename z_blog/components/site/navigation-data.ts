@@ -1,6 +1,9 @@
+import { astrologyCalculatorEntries, astrologyHomePortals } from "@/features/stella/lib/astrology-portals";
+import { tarotCollections } from "@/features/tarot/lib/entry-catalog";
+import { tarotHomePortals } from "@/features/tarot/lib/home-portals";
 import type { LocalizedCopy } from "./preferences-provider";
 
-export type NavigationLink = { label: LocalizedCopy; href: string; localizedQuery?: boolean };
+export type NavigationLink = { label: LocalizedCopy; href: string; localizedQuery?: boolean; navbarOnly?: boolean; children?: NavigationLink[] };
 export type NavigationEntry = { id: string; label: LocalizedCopy; href?: string; children?: NavigationLink[] };
 
 export const siteNavigation: NavigationEntry[] = [
@@ -15,20 +18,28 @@ export const siteNavigation: NavigationEntry[] = [
     ],
   },
   {
-    id: "tarot", label: { en: "TAROT", zh: "塔罗神谕" }, children: [
-      { label: { en: "RIDER–WAITE READING", zh: "韦特占卜" }, href: "/tarot-ai" },
-      { label: { en: "RIDER–WAITE LIBRARY", zh: "韦特秘典" }, href: "/feishu-docs" },
-      { label: { en: "THOTH TAROT READING", zh: "透特占卜" }, href: "/thoth-tarot/readings", localizedQuery: true },
-      { label: { en: "THOTH TAROT LIBRARY", zh: "透特秘典" }, href: "/thoth-tarot" },
-    ],
+    id: "tarot", label: { en: "TAROT", zh: "塔罗神谕" },
+    children: tarotHomePortals.map(({ id, title, href }) => ({
+      label: title,
+      href,
+      ...(id === "online" && {
+        children: tarotCollections.readings.entries.map((entry) => ({
+          label: entry.title,
+          href: entry.href,
+          localizedQuery: entry.href === "/thoth-tarot/readings",
+        })),
+      }),
+    })),
   },
   {
-    id: "blueprints", label: { en: "COSMIC BLUEPRINTS", zh: "星图与命数" }, children: [
-      { label: { en: "NATAL CHART", zh: "本命星图" }, href: "/astroplate" },
-      { label: { en: "SYNASTRY", zh: "双人合盘" }, href: "/synastry" },
-      { label: { en: "STELLAR BIRTH CHART", zh: "星辰命盘" }, href: "/stella" },
-      { label: { en: "NUMEROLOGY", zh: "生命灵数" }, href: "/stella/numerology" },
-    ],
+    id: "blueprints", label: { en: "COSMIC BLUEPRINTS", zh: "星图与命数" },
+    children: astrologyHomePortals.map(({ title, href }) => ({
+      label: title,
+      href,
+      ...(href === "/astrology-readings" && {
+        children: astrologyCalculatorEntries.map((entry) => ({ label: entry.title, href: entry.href })),
+      }),
+    })),
   },
   {
     id: "celestial", label: { en: "CELESTIAL INSIGHTS", zh: "星象与天机" }, children: [
@@ -45,5 +56,6 @@ export const siteNavigation: NavigationEntry[] = [
     { label: { en: "ABOUT US", zh: "关于我们" }, href: "/aboutus" },
     { label: { en: "SEND A MESSAGE", zh: "星语传讯" }, href: "/contact" },
     { label: { en: "NEWSLETTER", zh: "订阅更新" }, href: "/#home-newsletter" },
+    { label: { en: "My Blog", zh: "我的博客" }, href: "/posts", navbarOnly: true },
   ] },
 ];

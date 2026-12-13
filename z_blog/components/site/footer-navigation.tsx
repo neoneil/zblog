@@ -14,9 +14,14 @@ export default function FooterNavigation({ policies }: { policies: { slug: strin
       <ul className={styles.directLinks}>
         {siteNavigation.filter((entry) => !entry.children).map((entry) => (
           <li key={entry.id}>
-            <Link className={glowStyles.link} href={entry.href!}>{t(entry.label)}</Link>
+            <Link className={glowStyles.link} href={entry.href!}>
+              {t(entry.id === "community" ? { zh: "我的社区", en: "My Community" } : entry.label)}
+            </Link>
           </li>
         ))}
+        <li>
+          <Link className={glowStyles.link} href="/posts">{t({ zh: "我的博客", en: "My Blog" })}</Link>
+        </li>
       </ul>
       <div className={styles.groups}>
         {siteNavigation.filter((entry) => entry.children).map((entry) => (
@@ -25,7 +30,7 @@ export default function FooterNavigation({ policies }: { policies: { slug: strin
               {t(entry.label)}
             </h3>
             <ul className={styles.children}>
-              {entry.children!.map((child) => (
+              {entry.children!.filter((child) => !child.navbarOnly).map((child) => (
                 <li key={child.href}>
                   <Link className={glowStyles.link} href={child.localizedQuery ? `${child.href}?lang=${language}` : child.href}>
                     {t(child.label)}

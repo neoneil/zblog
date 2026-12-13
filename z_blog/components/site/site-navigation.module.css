@@ -47,3 +47,41 @@
 :global(html[lang="en"]) .desktop .item[data-nav-group="archive"] { flex: 0 0 144px; }
 :global(html[lang="en"]) .desktop .item[data-nav-group="archive"] .trigger { max-width: none; }
 @media (prefers-reduced-motion: reduce) { .trigger svg { transition: none; } }
+
+.desktop .panelWithBranches { overflow: visible; }
+.branch { position: relative; }
+.branchRow { display: flex; align-items: stretch; }
+.branchRow > a { flex: 1; min-width: 0; }
+.branchTrigger {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+  color: var(--navigation-ink);
+}
+.branchTrigger:hover,
+.branchTrigger[aria-expanded="true"] { background: var(--navigation-hover); }
+.branchTrigger:focus-visible {
+  outline: 2px solid var(--element-air);
+  outline-offset: 2px;
+}
+.desktop .subpanel {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  z-index: 1;
+  width: 280px;
+  max-height: 65dvh;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+.mobile .subpanel {
+  margin-inline-start: 12px;
+  padding-inline-start: 8px;
+  border-inline-start: 1px solid var(--border-strong);
+}

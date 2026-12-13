@@ -22,7 +22,3 @@ export async function starCardImage(cardId: number, download = false) {
   if (!card) throw new Error("Invalid reflection card");
   return signPng(card.key, download ? `stellarnests-${cardId}.png` : undefined);
 }
-
-export function starCardBackImage() {
-  return signPng("star-message/Stellarnests Golden Celestial Card.png");
-}

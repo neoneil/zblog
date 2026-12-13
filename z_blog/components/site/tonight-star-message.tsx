@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteImage, siteImages } from "@/lib/site-images";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { aboutUsContent } from "@/features/contact/aboutus-content";
 
@@ -10,11 +11,11 @@ export default function TonightStarMessage() {
   return (
     <article className="py-6 sm:py-10" aria-labelledby="star-message-title">
       <Image
-        src="/tonight-community.png"
+        src={siteImage("star-message-hero")}
         data-brand-art
-        alt={t({ zh: "苹果树下，静望星空与湖面的女孩", en: "A girl beneath an apple tree gazing across the lake and stars" })}
-        width={1672}
-        height={941}
+        alt=""
+        width={siteImages["star-message-hero"].width}
+        height={siteImages["star-message-hero"].height}
         sizes="(max-width: 1280px) 100vw, 1280px"
         priority
         className="block h-auto w-full rounded-[var(--radius-md)]"
