@@ -60,14 +60,17 @@ export async function loadOrders(db: Client, userId: string) {
 }
 
 async function starTimeline(db: Client, userId: string) {
-  const [saved, daily] = await Promise.all([
+  const [saved, daily, hidden] = await Promise.all([
     allRows<DrawRow>((from, to) => db.from("star_message_collection").select("draw_id,card_id,draw_day")
       .eq("user_id", userId).order("draw_day", { ascending: false }).order("draw_id").range(from, to)),
     allRows<DrawRow>((from, to) => db.from("star_message_daily_draws").select("draw_id,card_id,draw_day")
       .eq("user_id", userId).order("draw_day", { ascending: false }).order("draw_id").range(from, to)),
+    allRows<{ draw_id: string }>((from, to) => db.from("star_message_hidden_draws").select("draw_id")
+      .eq("user_id", userId).order("draw_id").range(from, to)),
   ]);
   const stored = new Map(daily.records.map((draw) => [draw.draw_id, { ...draw, saved: false }]));
   for (const draw of saved.records) stored.set(draw.draw_id, { ...draw, saved: true });
+  for (const { draw_id } of hidden.records) stored.delete(draw_id);
   const history = [...stored.values()].sort((a, b) => b.draw_day.localeCompare(a.draw_day));
   const images = await Promise.allSettled(history.map(async (row) => {
     const [image, download] = await Promise.all([starCardImage(row.card_id), starCardImage(row.card_id, true)]);
@@ -75,7 +78,7 @@ async function starTimeline(db: Client, userId: string) {
   }));
   return {
     items: images.flatMap((image) => image.status === "fulfilled" ? [image.value] : []),
-    unavailable: Boolean(saved.error || (daily.error && !dailyDrawTableMissing(daily.error)) || images.some((image) => image.status === "rejected")),
+    unavailable: Boolean(saved.error || (hidden.error && !dailyDrawTableMissing(hidden.error)) || (daily.error && !dailyDrawTableMissing(daily.error)) || images.some((image) => image.status === "rejected")),
   };
 }
 

@@ -37,9 +37,10 @@ export default function StellaToolsOverview() {
 
   return (
     <ExploreShell
+      banner={<SiteBanner name="celestial-hero" />}
       title={celestialEntries[0].title}
       description={celestialSectionCopy.description}
-      toolsHeading={{ zh: "13 个探索模块", en: "13 Exploration Modules" }}
+      toolsHeading={{ zh: "13 个探索工具", en: "13 Exploration Modules" }}
       toolsContent={
         <ul className={styles.cards}>
           {stellaTools.map((tool, index) => {
@@ -62,8 +63,6 @@ export default function StellaToolsOverview() {
           })}
         </ul>
       }
-    >
-      <SiteBanner name="celestial-hero" />
-    </ExploreShell>
+    />
   );
 }

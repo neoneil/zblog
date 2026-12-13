@@ -24,7 +24,8 @@
 .world h2 {
   font-size: 26px;
 }
-.world h3 {
+.world h3,
+.disclosure > .profileStoryButton {
   font-size: 20px;
 }
 .world h4 {
@@ -248,6 +249,12 @@
   scroll-margin-top: 120px;
   border-bottom: 1px solid var(--border);
 }
+.celestialOrderIntro {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px 0;
+  text-align: center;
+}
 .sectionHeading {
   margin-bottom: 28px;
   max-width: 900px;
@@ -261,7 +268,7 @@
 .synopsis {
   max-width: 860px;
   margin-inline: auto;
-  text-align: center;
+  text-align: start;
 }
 .synopsisArtwork {
   position: relative;
@@ -407,6 +414,34 @@
   font-size: 16px;
   font-weight: 700;
   padding-block: 18px;
+}
+.disclosure > .profileStoryButton {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 48px;
+  margin-block: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+.profileStoryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+.profileStoryCollapse,
+.disclosure[open] .profileStoryExpand {
+  display: none;
+}
+.disclosure[open] .profileStoryCollapse {
+  display: inline;
+}
+.profileStoryButton:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 .disclosure summary::-webkit-details-marker {
   display: none;
@@ -681,9 +716,12 @@
 .ending .sectionHeading {
   text-align: center;
 }
-.ending .prose > p:first-child {
-  color: var(--subtitle-ink);
-  font-size: 20px;
+.ending > h3,
+.ending > p[lang],
+.ending .prose > p {
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.85;
 }
 .back {
   padding-top: 28px;

@@ -496,17 +496,15 @@ export const acts = actNames.map((name, i) => ({
 }));
 export const appleLore = copy(
   source.apple.join("\n\n"),
-  `Snow White secretly created the Original Forbidden Apple of Judgment, not to kill the gods, but to determine whether they remained worthy of exercising power.
+  `Snow White secretly created the Original Forbidden Apple of Judgment to determine whether the gods remained worthy of exercising their power. It has three original powers: **revealing truth, accepting responsibility, and choosing anew**. It lets a soul see its own actions, motives, and choices, face the consequences for other lives, and decide whether to change course once it knows the full truth. Yet the apple cannot force a soul to accept judgment.
 
-Its three original functions are to reveal truth, bringing a soul before its real actions, motives, and choices; to establish responsibility for the effects of those actions on other lives; and to offer a new choice once the full truth is known.
+Without anyone knowing, the Devil planted her own power inside the apple. She added an eighth force: **desire**. The apple can now reveal a soul's true nature while tempting it to trade freedom for what it wants most. Created to protect free will, the apple could now bind it.
 
-Above all, the apple cannot force a soul to accept judgment.
+Five laws limit its power. It cannot create memories from nothing or treat unverified illusions as facts. It cannot compel sincere repentance. It cannot resurrect a soul that has completely dissolved or erase history. It cannot deliver a permanent final judgment without all seven seals. It cannot place any god's will above the judged soul's genuine choice, even the will of Snow White, who created it.
 
-Unknown to others, the Devil placed her own power inside it. She added no new right of judgment, but an eighth force: desire. The apple could now reveal a soul's truth while tempting it to trade freedom for its deepest wish.
+Higher judgment also carries a price. Beyond the expenditure of magic, the judge must submit to an equal degree of self-examination and face the consequences of their own actions, motives, and choices.
 
-Five limits constrain it. It cannot invent soul memories or present unverified illusions as facts. It cannot compel sincere repentance: recognizing wrongdoing and choosing change are different acts. It cannot resurrect a completely dissolved soul or erase history. It cannot deliver a permanently binding final judgment without all seven seals. It cannot place any god's will, including Snow White's, above the judged person's genuine choice.
-
-Higher judgment also carries a price, not merely an expenditure of magic. Whoever initiates it must accept an equal degree of self-examination. Anyone who would judge another must first consent to the same law.`,
+**Anyone who would judge another must first be willing to accept the same law.**`,
 );
 export const closing = copy(
   source.closing.join("\n\n"),

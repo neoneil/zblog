@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { X } from "lucide-react";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { ButtonLink } from "@/components/ui/button";
+import { useCollectionDelete } from "@/features/account/collection-delete";
 import { getStarCard } from "./cards";
 
 export type SavedStarImage = {
@@ -28,7 +29,8 @@ export function StarMessageCollection({ items, unavailable }: {
     dialog.current?.showModal();
   }
 
-  const ordered = [...items].sort((a, b) => a.drawDay.localeCompare(b.drawDay));
+  const deletion = useCollectionDelete("star");
+  const ordered = items.filter(({ drawId }) => !deletion.hidden.includes(drawId)).sort((a, b) => a.drawDay.localeCompare(b.drawDay));
 
   return (
     <section id="star-messages" aria-labelledby="star-collection-title" className="scroll-mt-24 space-y-5">
@@ -37,6 +39,7 @@ export function StarMessageCollection({ items, unavailable }: {
       {!unavailable && ordered.length === 0 && (
         <p>{t({ zh: "还没有抽卡记录。", en: "You haven’t drawn a card yet." })}</p>
       )}
+      {deletion.toolbar(ordered.map(({ drawId }) => drawId))}
       {ordered.length > 0 && (
         <ol className="flex flex-wrap items-start gap-3 sm:gap-4">
           {ordered.map(({ drawId, cardId, drawDay, image, download, saved }) => {
@@ -61,6 +64,7 @@ export function StarMessageCollection({ items, unavailable }: {
                     {t({ zh: "下载 PNG", en: "Download PNG" })}
                   </ButtonLink>
                   <time dateTime={drawDay} className="block text-xs tabular-nums text-[var(--text-soft)]">{drawDay}</time>
+                  {deletion.controls(drawId, t(card.title))}
                 </div>
               </li>
             );

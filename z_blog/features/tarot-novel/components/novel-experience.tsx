@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteImage, siteImages } from "@/lib/site-images";
 import Link from "next/link";
 import {
   useEffect,
@@ -28,12 +29,10 @@ import type { NovelComment } from "../lib/comments";
 import {
   acts,
   appleLore,
-  closing,
   guardians,
   guardianIntroduction,
   novelTitle,
   protagonists,
-  promotion,
   synopsis,
   trials,
   type NovelCopy,
@@ -47,7 +46,7 @@ function useNovelText() {
   return { language, t, text: (zh: string, en: string) => t({ zh, en }) };
 }
 
-function Paragraphs({ value }: { value: NovelCopy }) {
+function Paragraphs({ value, emphasis = false }: { value: NovelCopy; emphasis?: boolean }) {
   const { t } = useNovelText();
   return (
     <div className={styles.prose}>
@@ -55,7 +54,11 @@ function Paragraphs({ value }: { value: NovelCopy }) {
         .split(/\n\s*\n/)
         .filter(Boolean)
         .map((p, i) => (
-          <p key={i}>{p}</p>
+          <p key={i}>{emphasis
+            ? p.split(/\*\*([^*]+)\*\*/).map((part, index) =>
+                index % 2 ? <strong key={index}>{part}</strong> : part,
+              )
+            : p}</p>
         ))}
     </div>
   );
@@ -308,7 +311,7 @@ export function NovelLanding({
   ];
   const slides = [
     {
-      src: "/stardust-stories-hero.png",
+      src: siteImage("novel-snow-white"),
       alt: text("白雪公主、禁果与死亡的星辰世界", "Snow White, the forbidden apple, and a celestial world of death"),
     },
     {
@@ -409,11 +412,11 @@ export function NovelLanding({
       <section id="synopsis" className={styles.section} data-reveal>
         <div className={styles.synopsisArtwork}>
           <Image
-            src="/home-stellarnests-hero.png"
+            src={siteImage("novel-polaris")}
             data-brand-art
             alt={text("北极星与星辰命运图", "Polaris and the celestial chart of destiny")}
-            width={1774}
-            height={887}
+            width={siteImages["novel-polaris"].width}
+            height={siteImages["novel-polaris"].height}
             sizes="(max-width: 1200px) 100vw, 1152px"
           />
           <div className={styles.synopsisCopy}>
@@ -441,12 +444,21 @@ export function NovelLanding({
           <Paragraphs value={synopsis} />
         </div>
       </section>
+      <div className={styles.celestialOrderIntro}>
+        <Heading
+          title={{ zh: "星辰神权体系", en: "Astrology · The Celestial Order" }}
+          subtitle={{
+            zh: "北极星、七大古典行星与三大外行星，交织成 STELLARNESTS 的星辰世界。",
+            en: "Polaris, seven classical planets, and three outer planets form the celestial world of STELLARNESTS.",
+          }}
+        />
+      </div>
       <section id="characters" className={styles.section}>
         <Heading
           title={{ zh: "四大星辰命运核心人物档案", en: "Four Celestial Destinies · Character Archives" }}
         />
         <div className={styles.protagonists}>
-          {protagonists.map((person, index) => (
+          {protagonists.map((person) => (
             <article
               key={person.name.en}
               className={styles.profile}
@@ -462,21 +474,21 @@ export function NovelLanding({
                 />
               </div>
               <div className={styles.profileCopy}>
-                <span className={styles.eyebrow}>
-                  {String(index + 1).padStart(2, "0")} ·{" "}
-                  {text("人物档案", "CHARACTER ARCHIVE")}
-                </span>
                 <h2>{t(person.name)}</h2>
                 <p className={styles.symbol}>{t(person.symbol)}</p>
                 <details className={styles.disclosure}>
-                  <summary>
-                    {text("人物故事与权能", "Story and powers")}
-                    <ChevronDown size={17} />
+                  <summary className={styles.profileStoryButton}>
+                    <span>{text("人物故事与权能", "Story and powers")}</span>
+                    <span className={styles.profileStoryAction} aria-hidden="true">
+                      <span className={styles.profileStoryExpand}>{text("点击展开", "Click to expand")}</span>
+                      <span className={styles.profileStoryCollapse}>{text("点击收起", "Click to collapse")}</span>
+                      <ChevronDown size={20} />
+                    </span>
                   </summary>
                   <p className={styles.symbol}>
                     {text("小说权能", "Fictional powers")} · {t(person.powers)}
                   </p>
-                  <Paragraphs value={person.content} />
+                  <Paragraphs value={person.content} emphasis />
                 </details>
                 <h3>{text("人物成长弧线", "Character growth arc")}</h3>
                 <ol className={styles.arc}>
@@ -493,13 +505,6 @@ export function NovelLanding({
         </div>
       </section>
       <section id="astrology" className={styles.section} data-reveal>
-        <Heading
-          title={{ zh: "星辰神权体系", en: "Astrology · The Celestial Order" }}
-          subtitle={{
-            zh: "北极星、七大古典行星与三大外行星，交织成 STELLARNESTS 的星辰世界。",
-            en: "Polaris, seven classical planets, and three outer planets form the celestial world of STELLARNESTS.",
-          }}
-        />
         <h3 className={styles.subheading}>
           {text(
             "七个小矮人 · 七大古典行星 · 七星守护者",
@@ -635,7 +640,7 @@ export function NovelLanding({
             sizes="(max-width: 767px) 100vw, 400px"
           />
           <div>
-            <Paragraphs value={appleLore} />
+            <Paragraphs value={appleLore} emphasis />
             <ButtonLink href="/services" variant="secondary">
               {text("探索奥秘商店", "Explore the Arcane Shop")}
               <ArrowRight size={16} />
@@ -647,17 +652,32 @@ export function NovelLanding({
         <Heading
           title={{ zh: "星尘物语", en: "Stardust Stories" }}
         />
-        <Paragraphs value={closing} />
-        <details className={styles.disclosure}>
-          <summary>
-            {text(
-              "四种信仰，一场跨越千年的审判",
-              "Four beliefs. A judgment a millennium in the making.",
-            )}
-            <ChevronDown size={17} />
-          </summary>
-          <Paragraphs value={promotion} />
-        </details>
+        <h3>{text("四种信仰，一颗禁果，一场跨越千年的审判", "Four Beliefs. One Forbidden Apple. A Judgment Across Millennia.")}</h3>
+        {language === "zh" && (
+          <p lang="en"><em>Four Beliefs. One Forbidden Apple. A Judgment Across Millennia.</em></p>
+        )}
+        <div className={styles.prose}>
+          <p>{text(
+            "最后的女神，寻找被遗忘的真相；古老的死神，执行无法违背的契约；深渊的恶魔，以欲望操纵自由；被放逐的叛逆者，誓要打破一切神权。他们曾是敌人、盟友、审判者与背叛者，如今，却因一颗被诅咒的禁果，再次走进同一场命运的棋局。",
+            "The last goddess seeks a forgotten truth. The ancient god of death enforces a pact he cannot break. The Devil of the abyss twists freedom through desire. The exiled rebel vows to tear down all divine authority. Once enemies, allies, judges and betrayers, they find themselves drawn back into the same game of fate by a single cursed apple.",
+          )}</p>
+          <p>{text(
+            "七位星辰守护者即将苏醒，十一场命运试炼等待开启，二十二张古老的塔罗牌，隐藏着一段被遗忘的神界历史。当星辰重新排列，当禁果再次成熟，当诸神审判之门缓缓开启，他们终将发现，那场持续千年的审判，从未真正结束。",
+            "Seven celestial guardians are about to awaken. Eleven trials of fate lie ahead. Twenty-two ancient tarot cards conceal a forgotten chapter in the history of the gods. When the stars realign, the forbidden apple ripens again, and the gates of divine judgment slowly open, they will discover that the judgment begun a thousand years ago never truly ended.",
+          )}</p>
+          <p>{text(
+            "谁才是真正的敌人？谁又是这场千年阴谋的设计者？最后的女神，或许既是终结一切阴谋的希望，也是开启终极审判的最后一把钥匙。而她最终需要决定的，不仅是自己的命运，更是这个世界是否还需要神明。",
+            "Who is the true enemy? Who devised this thousand-year conspiracy? The last goddess may be both the hope of ending it and the final key to the ultimate judgment. She must decide her own fate and whether this world still needs gods.",
+          )}</p>
+          <p><strong>{text(
+            "当命运成为牢笼，当自由成为禁忌，谁敢成为第一个打破规则的人？",
+            "When fate becomes a cage and freedom becomes forbidden, who will dare to be the first to break the rules?",
+          )}</strong></p>
+          <p>{text(
+            "星辰尚未归位，禁果尚未成熟。故事远未结束，而真正的审判，才刚刚开始……",
+            "The stars have yet to return to their places, and the forbidden apple has yet to ripen. The story is far from over, and the true judgment has only just begun…",
+          )}</p>
+        </div>
         <div className={styles.actions}>
           <ButtonLink href="#chapters" variant="secondary">
             {text("打开章节目录", "Open the chapters")}

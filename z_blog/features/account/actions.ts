@@ -5,6 +5,7 @@ import { createBillingAdminClient } from "@/features/billing/lib/billing-db";
 import { requireUser } from "@/lib/auth/require-user";
 import { isRequestId } from "@/features/billing/lib/stardust-config";
 import { loadOrders, loadReading } from "./data";
+import { archivedReadingSkus } from "./reading-archive";
 
 export async function getMyOrders() {
   const { supabase, user } = await requireUser("/account");
@@ -53,4 +54,37 @@ export async function updateMyLoveMirror(id: string, reflection: string | null) 
   revalidatePath("/account");
   revalidatePath("/wallet");
   return true;
+}
+
+export async function deleteCollectionEntries(kind: "reading" | "star", ids: string[]) {
+  if ((kind !== "reading" && kind !== "star") || !Array.isArray(ids) || !ids.length || !ids.every(isRequestId)) {
+    return { removed: [], failed: true };
+  }
+
+  const { supabase, user } = await requireUser("/account");
+  const uniqueIds = [...new Set(ids)];
+  const removed: string[] = [];
+  let failed = false;
+  if (kind === "star") {
+    const { data, error } = await supabase.rpc("hide_my_star_messages", { draw_ids: uniqueIds });
+    failed = Boolean(error);
+    if (!error) removed.push(...(data ?? []).map((row: { draw_id: string }) => row.draw_id));
+  } else {
+    const db = createBillingAdminClient();
+    for (let offset = 0; offset < uniqueIds.length; offset += 100) {
+      const { data, error } = await db.from("stardust_requests").update({ result: null })
+        .eq("user_id", user.id).eq("state", "completed").in("sku", archivedReadingSkus)
+        .in("id", uniqueIds.slice(offset, offset + 100)).select("id");
+      if (error) {
+        failed = true;
+        break;
+      }
+      removed.push(...(data ?? []).map((row) => row.id));
+    }
+  }
+  if (removed.length) {
+    revalidatePath("/account");
+    if (kind === "reading") revalidatePath("/wallet");
+  }
+  return { removed, failed: failed || removed.length !== uniqueIds.length };
 }

@@ -10,7 +10,7 @@ import { siteImage } from "@/lib/site-images";
 import { usePreferences, type LocalizedCopy } from "./preferences-provider";
 import styles from "./home-tarot-portals.module.css";
 
-const entries: { href: string; title: LocalizedCopy; description: LocalizedCopy; image: string | null }[] = [
+const entries: { href: string; title: LocalizedCopy; description: LocalizedCopy; image: string }[] = [
   {
     href: "/astrology-readings",
     title: { zh: "占星在线测算", en: "Online Astrology Tools" },
@@ -21,19 +21,19 @@ const entries: { href: string; title: LocalizedCopy; description: LocalizedCopy;
     href: "/astrology-readings/email",
     title: astrologyCollections.email.title,
     description: astrologyCollections.email.description,
-    image: null,
+    image: siteImage("home-astrology-email"),
   },
   {
     href: "/astrology-readings/voice",
     title: astrologyCollections.voice.title,
     description: astrologyCollections.voice.description,
-    image: null,
+    image: siteImage("home-astrology-voice"),
   },
   {
     href: "/services/astrological-forecasting-with-transits",
     title: { zh: "占星研习", en: "Astrology Courses" },
     description: { zh: "与占星师一对一学习，循序探索星盘、行星与运势。", en: "Study charts, planets and transits one-on-one with an astrologer." },
-    image: siteImage("astrology-study"),
+    image: siteImage("home-astrology-study"),
   },
 ];
 
@@ -51,8 +51,8 @@ export default function HomeAstrologyPortals() {
           <Link key={entry.href} href={entry.href} className={styles.cardLink}>
             <Card className={styles.card}>
               <div className={styles.media}>
-                {entry.image && <Image src={entry.image} alt="" fill className={styles.contained}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />}
+                <Image src={entry.image} alt="" fill className={styles.contained}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
               </div>
               <CardContent className={styles.copy}>
                 <h3 className={styles.title}>{t(entry.title)}</h3>

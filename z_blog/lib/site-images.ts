@@ -53,10 +53,16 @@ export const siteImages = {
   "home-tarot-course": { id: "385c3d2c2647ced39ba6af99", width: 656, height: 329 },
   "explorer-numerology": { id: "352a0fac622aad8a0fe95c7c", width: 1774, height: 887 },
   "explorer-horoscope": { id: "6d5eb869299e1df57cb340a7", width: 1672, height: 941 },
-  "home-tarot-online": { id: "e5fcefd39707e9f0176dab22", width: 654, height: 330 },
-  "home-tarot-email": { id: "df56e3f09dba0fdb7a134b4c", width: 659, height: 325 },
+  "home-tarot-online": { id: "36f23d55dc190e1cde5c2ea5", width: 646, height: 324 },
+  "home-tarot-email": { id: "2f7259bde2ea9ad07b5eda5f", width: 654, height: 320 },
   "home-tarot-voice": { id: "26b05eae7b482e642e2ac7dc", width: 1771, height: 888 },
-  "astrology-online": { id: "086a707ba623ad02e295da03", width: 1672, height: 941 },
+  "astrology-online": { id: "1c6e0225a539bc27c0bc6a41", width: 1771, height: 888 },
+  "novel-snow-white": { id: "e9469e27deb3425d7a6db159", width: 1672, height: 941 },
+  "novel-polaris": { id: "e0b2160b6a160062e2f0c770", width: 2172, height: 724 },
+  "hierophant-hero": { id: "bd0ea75c572cb2986f398ba9", width: 1774, height: 887 },
+  "home-astrology-email": { id: "7d973f7c4583343f1a43818f", width: 1771, height: 888 },
+  "home-astrology-voice": { id: "4bc80155e451027f61701961", width: 1771, height: 888 },
+  "home-astrology-study": { id: "65654e038e5f226bf101b3d6", width: 1772, height: 888 },
 } as const;
 
 export type SiteImageName = keyof typeof siteImages;

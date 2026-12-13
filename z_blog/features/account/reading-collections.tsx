@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { loveDoors } from "@/features/tarot/lib/hierophant";
 import dynamic from "next/dynamic";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { isTarotReadingMode, tarotModes } from "@/lib/tarot/reading-modes";
+import { useCollectionDelete } from "./collection-delete";
 import { getMyReading, updateMyLoveMirror } from "./actions";
 import type { ArchivedReadingSku, ReadingDetail, ReadingSummary } from "./reading-archive";
 
@@ -30,7 +31,6 @@ function ReadingEntry({ record, title, loveMirror = false }: { record: ReadingSu
   const router = useRouter();
   const [reflection, setReflection] = useState("");
   const [notice, setNotice] = useState("");
-  const [deleted, setDeleted] = useState(false);
   const time = record.completed_at ?? record.created_at;
   const date = new Intl.DateTimeFormat(language === "zh" ? "zh-CN" : "en-AU", {
     timeZone: "Australia/Sydney", dateStyle: "medium", timeStyle: "short",
@@ -54,13 +54,12 @@ function ReadingEntry({ record, title, loveMirror = false }: { record: ReadingSu
     });
   }
 
-  function changeMirror(value: string | null) {
+  function changeMirror(value: string) {
     setNotice("");
     startTransition(async () => {
       try {
         if (!(await updateMyLoveMirror(record.id, value))) throw new Error("Update failed");
-        if (value === null) setDeleted(true);
-        else setNotice(t({ zh: "反思已保存。", en: "Reflection saved." }));
+        setNotice(t({ zh: "反思已保存。", en: "Reflection saved." }));
         router.refresh();
       } catch {
         setNotice(t({ zh: "未能保存更改，请重试。", en: "Your changes could not be saved. Try again." }));
@@ -68,10 +67,9 @@ function ReadingEntry({ record, title, loveMirror = false }: { record: ReadingSu
     });
   }
 
-  if (deleted) return null;
   return (
     <details
-      className="group rounded-lg border border-[var(--border)] bg-[var(--card)]"
+      className="group min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--card)]"
       onToggle={(event) => {
         const open = event.currentTarget.open;
         setExpanded(open);
@@ -102,9 +100,7 @@ function ReadingEntry({ record, title, loveMirror = false }: { record: ReadingSu
             </label>
             <div className="flex flex-wrap gap-3">
               <Button size="sm" disabled={pending} onClick={() => changeMirror(reflection)}>{t({ zh: "保存反思", en: "Save reflection" })}</Button>
-              <Button size="sm" variant="danger" disabled={pending} onClick={() => {
-                if (window.confirm(t({ zh: "删除这次解读及私人反思？", en: "Delete this reading and its private reflection?" }))) changeMirror(null);
-              }}>{t({ zh: "删除记录", en: "Delete record" })}</Button>
+
             </div>
             {notice && <p role="status">{notice}</p>}
           </div>
@@ -114,14 +110,39 @@ function ReadingEntry({ record, title, loveMirror = false }: { record: ReadingSu
   );
 }
 
+function ReadingList({ records, loveMirror = false }: { records: ReadingSummary[]; loveMirror?: boolean }) {
+  const { t } = usePreferences();
+  const deletion = useCollectionDelete("reading");
+  const visible = records.filter(({ id }) => !deletion.hidden.includes(id));
+  return (
+    <>
+      {deletion.toolbar(visible.map(({ id }) => id))}
+      {visible.map((record) => {
+        const title = isTarotReadingMode(record.mode) ? t(tarotModes[record.mode].title)
+          : record.sku === "natal" ? t({ zh: "个人星盘解读", en: "Natal chart reading" })
+          : record.sku === "synastry" ? t({ zh: "双人合盘解读", en: "Synastry reading" })
+          : t({ zh: "塔罗解读", en: "Tarot reading" });
+        return (
+          <div key={record.id} className="flex items-start gap-2">
+            <div className="pt-1">{deletion.controls(record.id, title)}</div>
+            <ReadingEntry record={record} title={title} loveMirror={loveMirror} />
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 export function ReadingCollections({
   records,
   unavailable = records === undefined,
   signedIn = false,
+  between,
 }: {
   records?: ReadingSummary[];
   unavailable?: boolean;
   signedIn?: boolean;
+  between?: ReactNode;
 }) {
   const { t } = usePreferences();
   const mirrors = (records ?? []).filter((record) => record.mode?.startsWith("relationship-"));
@@ -144,14 +165,13 @@ export function ReadingCollections({
               {unavailable && <p role="status">{t({ zh: "部分解读记录暂时无法读取。", en: "Some readings are temporarily unavailable." })}</p>}
               <ButtonLink href="/tarot-ai/relationships" size="sm" variant="secondary">{t({ zh: "探索爱情之门", en: "Explore the doors of love" })}</ButtonLink>
             </div>
-            {mirrors.map((record) => (
-              <ReadingEntry key={record.id} record={record} loveMirror title={isTarotReadingMode(record.mode) ? t(tarotModes[record.mode].title) : ""} />
-            ))}
+            <ReadingList records={mirrors} loveMirror />
           </>
         ) : (
           <ButtonLink href="/login?next=%2Faccount%23love-mirrors" variant="secondary">{t({ zh: "登录查看我的爱情之镜", en: "Sign in to view My Mirrors of Love" })}</ButtonLink>
         )}
       </section>
+      {between}
       {groups.map((group) => {
         const entries = (records ?? []).filter((item) => group.skus.some((sku) => sku === item.sku));
         return (
@@ -166,13 +186,7 @@ export function ReadingCollections({
             {!unavailable && !entries.length && <p className="text-sm text-[var(--text-soft)]">
               {t({ zh: "还没有生成过解读。", en: "No readings yet." })}
             </p>}
-            {entries.map((record) => {
-              const title = isTarotReadingMode(record.mode) ? t(tarotModes[record.mode].title)
-                : record.sku === "natal" ? t({ zh: "个人星盘解读", en: "Natal chart reading" })
-                : record.sku === "synastry" ? t({ zh: "双人合盘解读", en: "Synastry reading" })
-                : t({ zh: "塔罗解读", en: "Tarot reading" });
-              return <ReadingEntry key={record.id} record={record} title={title} />;
-            })}
+            {signedIn && <ReadingList records={entries} />}
           </section>
         );
       })}

@@ -116,8 +116,11 @@ export function AccountDashboard({ account, signedIn = true }: { account: Accoun
         {eventRail("booked-salons", t({ zh: "已报名的沙龙", en: "My salon registrations" }), account.booked, account.bookedUnavailable, t({ zh: "暂无报名。", en: "No registrations yet." }))}
         {eventRail("all-salons", t({ zh: "所有沙龙", en: "All salons" }), account.events, account.eventsUnavailable, t({ zh: "暂无已发布的沙龙。", en: "No published salons yet." }))}
       </section>
-      <StarMessageCollection {...account.timeline} />
-      <ReadingCollections {...account.readings} signedIn={signedIn} />
+      <ReadingCollections
+        {...account.readings}
+        signedIn={signedIn}
+        between={<StarMessageCollection {...account.timeline} />}
+      />
     </div>
   );
 }

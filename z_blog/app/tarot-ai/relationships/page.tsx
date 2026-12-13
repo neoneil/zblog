@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { HierophantReminderControl, type ReminderState } from "@/features/tarot/components/hierophant-reminder-control";
 import { loveRemindersEnabled, reminderTable } from "@/features/tarot/lib/hierophant-reminders";
 import Container from "@/components/site/container";
+import { SiteBanner } from "@/components/site/site-banner";
 import { PageShell } from "@/components/site/page-shell";
 import { HierophantExperience } from "@/features/tarot/components/hierophant-experience";
 import { dailyLoveQuestion, hierophantTitle } from "@/features/tarot/lib/hierophant";
@@ -24,6 +25,7 @@ export default async function RelationshipCatalogPage() {
   return (
     <PageShell>
       <Container>
+        <SiteBanner name="hierophant-hero" className="mt-6" />
         <HierophantExperience daily={dailyLoveQuestion(new Date())} analyticsEnabled={Boolean(process.env.HIEROPHANT_GA4_ID && process.env.HIEROPHANT_GA4_SECRET)}>
           {reminder && <HierophantReminderControl state={reminder} />}
         </HierophantExperience>

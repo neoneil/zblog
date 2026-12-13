@@ -44,6 +44,7 @@ export function ExploreShell({
   title,
   description,
   subtitle,
+  banner,
   children,
   signs,
   tools = stellaTools,
@@ -53,6 +54,7 @@ export function ExploreShell({
   title: Copy;
   description: Copy;
   subtitle?: Copy;
+  banner?: React.ReactNode;
   children?: React.ReactNode;
   signs?: number[];
   tools?: readonly (typeof stellaTools)[number][];
@@ -63,7 +65,8 @@ export function ExploreShell({
   return (
     <main className={styles.root}>
       <div className={styles.inner}>
-        <header className={styles.header}>
+        {banner}
+        <header className={banner ? `${styles.header} ${styles.bannerHeader}` : styles.header}>
           <h1>{t(title)}</h1>
           {subtitle ? <p>{t(subtitle)}</p> : null}
           {signs?.length ? (
