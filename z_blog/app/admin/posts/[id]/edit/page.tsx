@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import EditPostForm from "@/components/admin/edit-post-form";
+import CreatePostForm from "@/components/admin/create-post-form";
 import { requireRole } from "@/lib/auth/require-user";
 
 type PageProps = {
@@ -24,7 +24,7 @@ export default async function EditPostPage({ params }: PageProps) {
     <main className="mx-auto max-w-4xl px-6 py-12">
       <h1 className="mb-6 text-3xl font-bold">编辑文章</h1>
 
-      <EditPostForm post={post} />
+      <CreatePostForm post={post} />
     </main>
   );
 }

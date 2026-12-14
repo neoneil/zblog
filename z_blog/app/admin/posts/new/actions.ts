@@ -4,6 +4,8 @@ import { randomUUID } from "node:crypto";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/require-user";
+import { postCategories } from "@/lib/post-categories";
+import { postMediaFields, postMediaFilename, postMediaLimit } from "@/lib/post-media";
 import { postImageStorage, postImageTypes } from "@/lib/post-image-storage";
 
 function imageExtension(bytes: Buffer): keyof typeof postImageTypes | undefined {
@@ -13,49 +15,87 @@ function imageExtension(bytes: Buffer): keyof typeof postImageTypes | undefined 
   if (["GIF87a", "GIF89a"].includes(bytes.toString("ascii", 0, 6))) return "gif";
 }
 
-export async function createPost(form: FormData) {
-  const { supabase, user } = await requireRole(["admin", "editor"], "/", "/admin/posts/new");
-  const title = String(form.get("title") ?? "").trim();
-  const excerpt = String(form.get("excerpt") ?? "");
-  const content = String(form.get("content") ?? "");
-  const status = form.get("status");
-  const slug = title.toLowerCase().replace(/\s+/g, "-")
-    .replace(/[^\w\u4e00-\u9fa5-]+/g, "").replace(/--+/g, "-");
-  if (!slug) return { error: "标题无法生成链接标识" };
-  if (status !== "draft" && status !== "published") return { error: "文章状态无效" };
-
-  let coverUrl: string | null = null;
-  const cover = form.get("cover");
-  if (cover instanceof File && cover.size > 0) {
-    if (cover.size > 5 * 1024 * 1024) return { error: "封面图片不能超过 5 MB。" };
-    const Body = Buffer.from(await cover.arrayBuffer());
-    const extension = imageExtension(Body);
-    if (!extension) return { error: "请上传 PNG、JPEG、WebP 或 GIF 图片。" };
-
-    const filename = `${randomUUID()}.${extension}`;
-    try {
-      const { client, bucket } = await postImageStorage();
-      await client.send(new PutObjectCommand({
-        Bucket: bucket,
-        Key: `post-images/${filename}`,
-        Body,
-        ContentType: postImageTypes[extension],
-        IfNoneMatch: "*",
-      }));
-      coverUrl = `/api/post-images/${filename}`;
-    } catch {
-      return { error: "封面上传到 R2 失败，请重试。" };
-    }
+export async function uploadPostMedia(form: FormData) {
+  await requireRole(["admin", "editor"]);
+  const file = form.get("file");
+  if (!(file instanceof File) || !file.size || file.size > postMediaLimit) {
+    return { error: "请选择最多 4 MB 的文件。" };
   }
 
-  const { error } = await supabase.from("posts").insert({
-    title, slug, excerpt: excerpt || null, content, status, author_id: user.id,
-    cover_image: coverUrl,
-    published_at: status === "published" ? new Date().toISOString() : null,
-  });
+  const body = Buffer.from(await file.arrayBuffer());
+  const audio = form.get("kind") === "audio";
+  const hasMp3Header = body.length >= 4 && (
+    body.toString("ascii", 0, 3) === "ID3" ||
+    (body[0] === 0xff && (body[1] & 0xe6) === 0xe2)
+  );
+  const image = audio ? undefined : imageExtension(body);
+  if (audio ? !hasMp3Header || !/\.mp3$/i.test(file.name) : !image) {
+    return { error: audio ? "请上传 MP3 文件。" : "请上传 PNG、JPEG、WebP 或 GIF 图片。" };
+  }
+
+  const filename = `${randomUUID()}.${audio ? "mp3" : image}`;
+  try {
+    const { client, bucket } = await postImageStorage();
+    await client.send(new PutObjectCommand({
+      Bucket: bucket,
+      Key: `${audio ? "post-audio" : "post-images"}/${filename}`,
+      Body: body,
+      ContentType: image ? postImageTypes[image] : "audio/mpeg",
+      IfNoneMatch: "*",
+    }));
+    return { url: `/api/post-images/${filename}` };
+  } catch {
+    return { error: "上传到 R2 失败，请重试。" };
+  }
+}
+
+export async function savePost(form: FormData, id?: string) {
+  const { supabase, user } = await requireRole(["admin", "editor"]);
+  const title = String(form.get("title") ?? "").trim();
+  const excerpt = String(form.get("excerpt") ?? "").trim();
+  const category = postCategories.find(({ id }) => String(id) === form.get("blog_category_id"));
+  const status = form.get("status");
+  if (!title) return { error: "请填写标题。" };
+  if (!category) return { error: "请选择一个博客专栏。" };
+  if (status !== "draft" && status !== "published") return { error: "文章状态无效。" };
+
+  const existing = id
+    ? await supabase.from("posts").select("*").eq("id", id).single()
+    : null;
+  if (existing && (existing.error || !existing.data)) {
+    return { error: existing.error?.message ?? "找不到文章。" };
+  }
+  const previous = existing?.data;
+  const slug = previous?.slug ?? title.toLowerCase().replace(/\s+/g, "-")
+    .replace(/[^\w\u4e00-\u9fa5-]+/g, "").replace(/--+/g, "-");
+  if (!slug) return { error: "标题无法生成链接标识。" };
+
+  const media: Record<string, string | null> = {};
+  for (const { name, kind } of postMediaFields) {
+    const value = String(form.get(name) ?? "");
+    const filename = value.slice("/api/post-images/".length);
+    if (value && value !== previous?.[name] && (
+      !value.startsWith("/api/post-images/") || !postMediaFilename.test(filename) ||
+      filename.endsWith(".mp3") !== (kind === "audio")
+    )) return { error: "文章媒体地址无效。" };
+    media[name] = value || null;
+  }
+
+  const now = new Date().toISOString();
+  const payload = {
+    ...media,
+    title, excerpt: excerpt || null, status, blog_category_id: category.id,
+    content: String(form.get("content") ?? ""),
+    content_after_image: String(form.get("content_after_image") ?? "") || null,
+    published_at: status === "published" ? previous?.published_at ?? now : null,
+  };
+  const { error } = id
+    ? await supabase.from("posts").update({ ...payload, updated_at: now }).eq("id", id).select("id").single()
+    : await supabase.from("posts").insert({ ...payload, slug, author_id: user.id });
   if (error) return { error: error.message };
 
   revalidatePath("/posts");
   revalidatePath("/admin/posts");
+  revalidatePath(`/posts/${slug}`);
   return { error: null };
 }

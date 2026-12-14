@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { postCategories } from "@/lib/post-categories";
 import DeletePostButton from "@/components/admin/delete-post-button";
 import { requireRole } from "@/lib/auth/require-user";
 // import SubscribeAuthorized from "../subscribe-authorized/subscribe-authorized-client"
@@ -7,7 +8,7 @@ export default async function AdminPostsPage() {
 
     const { data: posts, error } = await supabase
         .from("posts")
-        .select("id, title, slug, status, published_at, created_at")
+        .select("id, title, slug, status, published_at, created_at, blog_category_id")
         .order("created_at", { ascending: false });
 
     return (
@@ -47,7 +48,7 @@ export default async function AdminPostsPage() {
                                         slug: {post.slug}
                                     </p>
                                     <p className="mt-1 text-sm text-[var(--text)]">
-                                        status: {post.status}
+                                        {post.status === "published" ? "已发布" : "草稿"} · {postCategories.find(({ id }) => id === post.blog_category_id)?.zh ?? "未分类"}
                                     </p>
                                     <p className="mt-1 text-sm text-[var(--text)]">
                                         {post.published_at

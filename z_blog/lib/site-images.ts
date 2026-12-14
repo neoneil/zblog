@@ -66,6 +66,17 @@ export const siteImages = {
   "star-message-hero": { id: "960bf6fb845c8325bf135a35", width: 1671, height: 941 },
   "tonight-hero": { id: "45f316a2a49da7f71b02be55", width: 1774, height: 887 },
   "star-card-back": { id: "57814c1d519424ee35fb62f8", width: 1065, height: 1477 },
+  "tarot-column": { id: "f7384bac21be2ffce066c8d4", width: 1596, height: 533 },
+  "blog-category-1": { id: "1938e9b2f7320109576a8f5f", width: 1200, height: 800 },
+  "blog-category-2": { id: "10b2d32b9bf89ccca5cf6a7b", width: 1536, height: 1024 },
+  "blog-category-3": { id: "c81331ae0ace1f5dea429bca", width: 1536, height: 1024 },
+  "blog-category-4": { id: "db420a6f1c97604ec900184e", width: 1536, height: 1024 },
+  "blog-category-5": { id: "9b5438bb4e4794103c177989", width: 1200, height: 800 },
+  "blog-category-6": { id: "dc78ca0cba944b4cc21cd72d", width: 1536, height: 1024 },
+  "blog-category-7": { id: "c9bd146c59bd0657eb4f121e", width: 1200, height: 800 },
+  "blog-category-8": { id: "87cb49db4e0b9cb539d539e4", width: 1536, height: 1024 },
+  "blog-category-9": { id: "f85eed87c10f87a99b63ba4e", width: 1200, height: 800 },
+  "blog-category-10": { id: "aeb7fc9c5b4b424679623fb2", width: 1200, height: 800 },
 } as const;
 
 export type SiteImageName = keyof typeof siteImages;

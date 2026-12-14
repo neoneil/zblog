@@ -1,105 +1,147 @@
 "use client";
 
-import { useState } from "react";
-import { createPost } from "@/app/admin/posts/new/actions";
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { savePost, uploadPostMedia } from "@/app/admin/posts/new/actions";
+import { Button } from "@/components/ui/button";
+import { postCategories } from "@/lib/post-categories";
+import { postMediaFields, postMediaLimit, type PostMediaField } from "@/lib/post-media";
 
-export default function CreatePostForm() {
-  const [title, setTitle] = useState("");
-  const [excerpt, setExcerpt] = useState("");
-  const [content, setContent] = useState("");
-  const [status, setStatus] = useState<"draft" | "published">("draft");
+type EditablePost = {
+  id: string;
+  title: string;
+  excerpt: string | null;
+  content: string;
+  status: string;
+  blog_category_id?: number | null;
+  content_after_image?: string | null;
+} & Partial<Record<PostMediaField, string | null>>;
+
+const fieldClass = "block w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[var(--text)]";
+
+export default function CreatePostForm({ post }: { post?: EditablePost }) {
+  const router = useRouter();
+  const uploads = useRef(new Map<File, string>());
+  const [removed, setRemoved] = useState<Partial<Record<PostMediaField, boolean>>>({});
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
     setLoading(true);
     setMessage("");
 
-    const form = e.currentTarget;
     try {
-      const { error } = await createPost(new FormData(form));
-      if (error) {
-        setMessage(error);
-        return;
+      const oversized = postMediaFields.find(({ name }) => {
+        const file = data.get(name);
+        return file instanceof File && file.size > postMediaLimit;
+      });
+      if (oversized) throw new Error(`${oversized.label}不能超过 4 MB。`);
+
+      for (const { name, kind, label } of postMediaFields) {
+        const file = data.get(name);
+        let url = removed[name] ? "" : post?.[name] ?? "";
+        if (file instanceof File && file.size) {
+          const cached = uploads.current.get(file);
+          if (cached) {
+            url = cached;
+          } else {
+            const media = new FormData();
+            media.set("file", file);
+            media.set("kind", kind);
+            const result = await uploadPostMedia(media);
+            if (!result.url) throw new Error(`${label}：${result.error}`);
+            url = result.url;
+            uploads.current.set(file, url);
+          }
+        }
+        data.set(name, url);
       }
-      form.reset();
-      setMessage("文章创建成功");
-      setTitle("");
-      setExcerpt("");
-      setContent("");
-      setStatus("draft");
-    } catch {
-      setMessage("无法创建文章，请重试。");
-    } finally {
+
+      const { error } = await savePost(data, post?.id);
+      if (error) throw new Error(error);
+      router.push("/admin/posts");
+      router.refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "保存失败，请重试。");
       setLoading(false);
     }
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
-      <input
-        className="w-full rounded border px-3 py-2"
-        name="title"
-        placeholder="标题"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-
-      <textarea
-        className="w-full rounded border px-3 py-2"
-        name="excerpt"
-        placeholder="摘要"
-        value={excerpt}
-        onChange={(e) => setExcerpt(e.target.value)}
-        rows={3}
-      />
-
-      <textarea
-        className="w-full rounded border px-3 py-2"
-        name="content"
-        placeholder={`# 标题
-
-        ## 副标题
-
-        在这里编写 Markdown 内容...
-
-        - 条目 1
-        - 条目 2
-
-        **加粗文字**
-        `}
-        value={content}
-        onChange={(e) => setContent(e.target.value)}
-        rows={12}
-      />
-
-      <input
-        type="file"
-        name="cover"
-        aria-label="封面图片（最多 5 MB）"
-        accept="image/png,image/jpeg,image/webp,image/gif"
-      />
-      <select
-        className="rounded border px-3 py-2"
-        name="status"
-        value={status}
-        onChange={(e) => setStatus(e.target.value as "draft" | "published")}
-      >
-        <option value="draft">草稿</option>
-        <option value="published">已发布</option>
-      </select>
-
-      <div>
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded border px-4 py-2"
-        >
-          {loading ? "保存中..." : "创建文章"}
-        </button>
+  function mediaField(index: number) {
+    const { name, label, kind } = postMediaFields[index];
+    const existing = post?.[name];
+    return (
+      <div className="space-y-2 rounded-lg border border-[var(--border)] p-4">
+        <label className="block space-y-2">
+          <span className="font-medium">{label}（可选，最多 4 MB）</span>
+          <input
+            type="file"
+            name={name}
+            accept={kind === "audio" ? ".mp3,audio/mpeg" : "image/png,image/jpeg,image/webp,image/gif"}
+            className={fieldClass}
+          />
+        </label>
+        {existing && (
+          <label className="flex flex-wrap items-center gap-2 text-sm">
+            <a className="underline" href={existing} target="_blank" rel="noreferrer">查看当前文件</a>
+            <input type="checkbox" checked={Boolean(removed[name])}
+              onChange={(event) => setRemoved({ ...removed, [name]: event.target.checked })} />
+            移除当前文件
+          </label>
+        )}
       </div>
+    );
+  }
 
-      {message && <p>{message}</p>}
+  return (
+    <form onSubmit={handleSubmit}>
+      <fieldset disabled={loading} className="min-w-0 space-y-5">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="space-y-2">
+            <span>文章标题</span>
+            <input required name="title" defaultValue={post?.title} className={fieldClass} />
+          </label>
+          <label className="space-y-2">
+            <span>博客专栏</span>
+            <select required name="blog_category_id" defaultValue={post?.blog_category_id ?? ""} className={fieldClass}>
+              <option value="" disabled>请选择一个专栏</option>
+              {postCategories.map(({ id, zh, en }) => (
+                <option key={id} value={id}>{zh} · {en}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        {mediaField(0)}
+        {mediaField(3)}
+        <label className="block space-y-2">
+          <span>摘要</span>
+          <textarea name="excerpt" defaultValue={post?.excerpt ?? ""} rows={3} className={fieldClass} />
+        </label>
+        <label className="block space-y-2">
+          <span>正文前半段（Markdown）</span>
+          <textarea name="content" defaultValue={post?.content} rows={10} className={fieldClass} />
+        </label>
+        {mediaField(1)}
+        <label className="block space-y-2">
+          <span>正文后半段（Markdown）</span>
+          <textarea name="content_after_image" defaultValue={post?.content_after_image ?? ""} rows={10} className={fieldClass} />
+        </label>
+        {mediaField(2)}
+        <div className="flex flex-wrap items-end gap-4">
+          <label className="space-y-2">
+            <span>文章状态</span>
+            <select name="status" defaultValue={post?.status ?? "draft"} className={fieldClass}>
+              <option value="draft">草稿</option>
+              <option value="published">已发布</option>
+            </select>
+          </label>
+          <Button type="submit" variant="primary">{loading ? "保存中…" : post ? "更新文章" : "创建文章"}</Button>
+        </div>
+      </fieldset>
+      {message && <p role="alert" className="mt-4 text-[var(--danger)]">{message}</p>}
     </form>
   );
 }
