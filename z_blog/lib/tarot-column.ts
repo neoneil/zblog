@@ -14,6 +14,7 @@ export type TarotSection = {
 export type TarotArticle = {
   id: string;
   title: string;
+  importance?: number;
   status: "draft" | "published";
   sections: TarotSection[];
   text_formats?: TextFormats;

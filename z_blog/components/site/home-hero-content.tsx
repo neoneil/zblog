@@ -1,7 +1,8 @@
 "use client";
 
 import { usePreferences } from "@/components/site/preferences-provider";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
+import { bearRoomPath } from "@/features/bear-room/playlist";
 import styles from "./home-hero-entry.module.css";
 
 export default function HomeHeroContent() {
@@ -25,9 +26,9 @@ export default function HomeHeroContent() {
         <ButtonLink href="/tonight/star-message" variant="secondary">
           {t({ zh: "星星的告白", en: "Confession of the Stars" })}
         </ButtonLink>
-        <Button type="button" variant="secondary" disabled>
-          {t({ zh: "小熊情绪疗愈室", en: "Curing room of ..." })}
-        </Button>
+        <ButtonLink href={bearRoomPath} variant="secondary">
+          {t({ zh: "小熊情绪疗愈室", en: "Little Bear’s Feelings Room" })}
+        </ButtonLink>
       </div>
     </div>
   );

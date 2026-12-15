@@ -556,3 +556,21 @@ body main header > :is(h1, h2, h3) + p:not(.text-xs):not(:has(time)) {
 .btn-primary:hover, .topic-btn:hover { box-shadow: 0 0 18px var(--button-glow); }
 .card { background: var(--card); }
 .card:hover { border-color: var(--border-strong); box-shadow: 0 0 20px var(--primary-soft); }
+
+/* Match article Markdown to the editor's theme colors. */
+.prose.editorial-prose {
+  --tw-prose-body: var(--text);
+  --tw-prose-headings: var(--heading);
+  --tw-prose-lead: var(--text);
+  --tw-prose-links: var(--heading);
+  --tw-prose-bold: var(--text);
+  --tw-prose-counters: var(--text);
+  --tw-prose-bullets: var(--text);
+  --tw-prose-quotes: var(--text);
+  --tw-prose-captions: var(--text);
+  --tw-prose-code: var(--text);
+  --tw-prose-quote-borders: var(--border);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--border);
+  --tw-prose-td-borders: var(--border);
+}

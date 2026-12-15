@@ -1,5 +1,6 @@
 "use client";
 
+import { BlogImportanceField } from "@/components/admin/blog-importance-field";
 import { EditorialTextEditor } from "@/components/editorial/text-editor";
 import { type TextFormats } from "@/lib/editorial-format";
 
@@ -16,6 +17,7 @@ type EditablePost = {
   excerpt: string | null;
   content: string;
   status: string;
+  importance?: number;
   text_formats?: TextFormats;
   blog_category_id?: number | null;
   content_after_image?: string | null;
@@ -134,6 +136,7 @@ export default function CreatePostForm({ post }: { post?: EditablePost }) {
               <option value="published">已发布</option>
             </select>
           </label>
+          <BlogImportanceField value={post?.importance} className={fieldClass} />
           <Button type="submit" variant="primary">{loading ? "保存中…" : post ? "更新文章" : "创建文章"}</Button>
         </div>
       </fieldset>

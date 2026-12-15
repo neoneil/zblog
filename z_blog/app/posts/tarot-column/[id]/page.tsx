@@ -39,7 +39,7 @@ export default async function TarotArticlePage({ params }: { params: Promise<{ i
                 </audio>
               )}
               {text?.trim() && (
-                <div className="prose prose-lg max-w-none">
+                <div className="prose prose-lg editorial-prose max-w-none">
                   <EditorialMarkdown content={text} ranges={article.text_formats?.[`text-${number}`]} />
                 </div>
               )}

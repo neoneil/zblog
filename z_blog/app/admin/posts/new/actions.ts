@@ -1,5 +1,6 @@
 "use server";
 
+import { isMissingBlogImportance, readBlogImportance } from "@/lib/blog-importance";
 import { readTextFormats } from "@/lib/editorial-format";
 
 import { randomUUID } from "node:crypto";
@@ -57,6 +58,8 @@ export async function savePost(form: FormData, id?: string) {
   const excerpt = String(form.get("excerpt") ?? "").trim();
   const category = postCategories.find(({ id }) => String(id) === form.get("blog_category_id"));
   const status = form.get("status");
+  const importance = readBlogImportance(form);
+  if (importance === null) return { error: "重要程度必须是有效的非负整数。" };
   if (!title) return { error: "请填写标题。" };
   if (!category) return { error: "请选择一个博客专栏。" };
   if (status !== "draft" && status !== "published") return { error: "文章状态无效。" };
@@ -93,10 +96,16 @@ export async function savePost(form: FormData, id?: string) {
     content, content_after_image: contentAfter,
     published_at: status === "published" ? previous?.published_at ?? now : null,
   };
-  const { error } = id
-    ? await supabase.from("posts").update({ ...payload, updated_at: now }).eq("id", id).select("id").single()
-    : await supabase.from("posts").insert({ ...payload, slug, author_id: user.id });
-  if (error) return { error: error.message };
+  const save = (includeImportance: boolean) => {
+    const fields = includeImportance ? { ...payload, importance } : payload;
+    return id
+      ? supabase.from("posts").update({ ...fields, updated_at: now }).eq("id", id).select("id").single()
+      : supabase.from("posts").insert({ ...fields, slug, author_id: user.id });
+  };
+  let result = await save(true);
+  if (importance === 0 && isMissingBlogImportance(result.error)) result = await save(false);
+  if (isMissingBlogImportance(result.error)) return { error: "请先在 Supabase 添加文章重要程度字段。" };
+  if (result.error) return { error: result.error.message };
 
   revalidatePath("/posts");
   revalidatePath("/admin/posts");

@@ -1,5 +1,6 @@
 "use client";
 
+import { BlogImportanceField } from "@/components/admin/blog-importance-field";
 import { EditorialTextEditor } from "@/components/editorial/text-editor";
 
 import { useRef, useState } from "react";
@@ -108,6 +109,7 @@ export function TarotColumnForm({ article }: { article?: TarotArticle }) {
               <option value="published">已发布</option>
             </select>
           </label>
+          <BlogImportanceField value={article?.importance} className={fieldClass} />
           <Button type="submit" variant="primary">{busy ? "保存中…" : "保存文章"}</Button>
           <ButtonLink href={tarotColumnAdminPath}>返回管理</ButtonLink>
         </div>

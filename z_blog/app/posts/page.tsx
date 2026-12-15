@@ -1,12 +1,9 @@
-import { readWithTextFormats } from "@/lib/read-text-formats";
 import Image from "next/image";
 import { siteImage, siteImages } from "@/lib/site-images";
 import { BlogCategoryGrid } from "@/components/blog/blog-category-grid";
-import { PostList, postSummaryFields, type PostSummary } from "@/components/blog/post-list";
-import { PageHero, PageSection, PageShell } from "@/components/site/page-shell";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { createClient } from "@/lib/supabase/server";
+import { BlogHomeTools } from "@/components/blog/blog-home-tools";
+import { PageSection, PageShell } from "@/components/site/page-shell";
+import { ButtonLink } from "@/components/ui/button";
 
 type PostsPageProps = {
   searchParams: Promise<{
@@ -16,20 +13,7 @@ type PostsPageProps = {
 
 export default async function PostsPage({ searchParams }: PostsPageProps) {
   const { q } = await searchParams;
-  const keyword = q?.trim() ?? "";
-
-  const supabase = await createClient();
-
-  const { data: posts, error } = await readWithTextFormats((includeFormats) => {
-    const query = supabase.from("posts")
-      .select(includeFormats ? `${postSummaryFields}, text_formats` : postSummaryFields)
-      .eq("status", "published")
-      .order("published_at", { ascending: false });
-
-    return (keyword
-      ? query.or(`title.ilike.%${keyword}%,excerpt.ilike.%${keyword}%,content.ilike.%${keyword}%`)
-      : query).overrideTypes<PostSummary[], { merge: false }>();
-  });
+  const keyword = typeof q === "string" ? q.trim().slice(0, 160) : "";
 
   return (
     <PageShell>
@@ -44,39 +28,13 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
           preload
         />
       </PageSection>
-      <PageHero
-        title="星辰之巢博客"
-        description="在塔罗、占星与故事之间，探索情感、命运与自我的无限可能。"
-      >
-        <form action="/posts" className="flex flex-col gap-3 sm:flex-row">
-          <Input
-            type="text"
-            name="q"
-            defaultValue={keyword}
-            placeholder="搜索文章..."
-            className="bg-[var(--card)]"
-          />
-          <Button type="submit" variant="primary" className="sm:w-28">
-            搜索
-          </Button>
-        </form>
-      </PageHero>
+      <PageSection>
+        <BlogHomeTools keyword={keyword} />
+      </PageSection>
 
       <PageSection className="pt-0">
         <TarotColumn />
         <BlogCategoryGrid />
-      </PageSection>
-
-      <PageSection className="pt-0">
-        <div id="blog-articles" className="scroll-mt-24" />
-        {keyword ? (
-          <p className="mb-6 text-sm text-[var(--text-soft)]">
-            搜索结果：
-            <span className="font-medium text-[var(--text)]">{keyword}</span>
-          </p>
-        ) : null}
-
-        <PostList posts={posts} error={error} emptyMessage="没有找到文章。" />
       </PageSection>
     </PageShell>
   );

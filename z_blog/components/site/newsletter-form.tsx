@@ -4,7 +4,7 @@ import { usePreferences } from "./preferences-provider";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-export default function NewsletterForm() {
+export default function NewsletterForm({ compact = false }: { compact?: boolean }) {
   const { t, language } = usePreferences();
   const [busy, setBusy] = useState(false), [status, setStatus] = useState("");
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -22,10 +22,10 @@ export default function NewsletterForm() {
     } catch { setStatus(t({ zh: "暂时无法订阅，请稍后重试。", en: "Could not subscribe. Please try again later." })); }
     finally { setBusy(false); }
   }
-  return <form onSubmit={submit} className="grid gap-3">
-    <label><span className="sr-only">{t({ zh: "邮箱地址", en: "Email address" })}</span><Input name="email" type="email" required maxLength={254} autoComplete="email" disabled={busy} placeholder={t({ zh: "你的邮箱", en: "Your email" })} /></label>
+  return <form onSubmit={submit} className={compact ? "flex flex-wrap items-center gap-x-2" : "grid gap-3"}>
+    <label className={compact ? "min-w-0 flex-1" : undefined}><span className="sr-only">{t({ zh: "邮箱地址", en: "Email address" })}</span><Input name="email" type="email" required maxLength={254} autoComplete="email" disabled={busy} placeholder={t({ zh: "你的邮箱", en: "Your email" })} /></label>
     <div hidden aria-hidden="true"><Input name="website" tabIndex={-1} autoComplete="off" /></div>
-    <Button type="submit" disabled={busy}>{t({ zh: busy ? "提交中…" : "订阅", en: busy ? "Submitting…" : "Subscribe" })}</Button>
-    <p role="status" aria-live="polite">{status}</p>
+    <Button type="submit" className={compact ? "shrink-0" : undefined} disabled={busy}>{t({ zh: busy ? "提交中…" : "订阅", en: busy ? "Submitting…" : "Subscribe" })}</Button>
+    <p role="status" aria-live="polite" className={compact ? "basis-full text-sm [&:not(:empty)]:mt-2" : undefined}>{status}</p>
   </form>;
 }
