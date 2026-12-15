@@ -6,6 +6,12 @@ import { requireRole } from "@/lib/auth/require-user";
 
 const adminCards = [
   {
+    title: "王牌专栏管理",
+    description: "编辑与发布 78 张塔罗的人性主题文章，上传分段图片和 MP3。",
+    href: "/admin/tarot-column",
+    badge: "Content",
+  },
+  {
     title: "文章管理",
     description: "上传、编辑和发布站内博客文章，统一维护内容库。",
     href: "/admin/posts",

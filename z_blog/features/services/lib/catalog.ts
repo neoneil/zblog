@@ -4,6 +4,8 @@ import { siteImage } from "@/lib/site-images";
 import type { LocalizedCopy as Copy } from "@/components/site/preferences-provider";
 import { serviceGuideImages } from "./service-guide-assets";
 
+import type { TextFormats } from "@/lib/editorial-format";
+
 export type Product = {
   id: string;
   slug: string;
@@ -19,6 +21,7 @@ export type Product = {
   date: string;
   intro: Copy;
   subtitle?: Copy;
+  textFormats?: TextFormats;
   description?: Copy;
   sections: { title: Copy; paragraphs?: Copy[]; bullets?: Copy[] }[];
 };

@@ -2,16 +2,19 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { deleteTarotArticle } from "@/app/admin/tarot-column/actions";
 import { deletePost } from "@/app/admin/posts/actions";
 
 type DeletePostButtonProps = {
   postId: string;
   postTitle: string;
+  tarotColumn?: boolean;
 };
 
 export default function DeletePostButton({
   postId,
   postTitle,
+  tarotColumn = false,
 }: DeletePostButtonProps) {
   const router = useRouter();
 
@@ -25,7 +28,7 @@ export default function DeletePostButton({
     setMessage("");
 
     try {
-      const { error } = await deletePost(postId);
+      const { error } = await (tarotColumn ? deleteTarotArticle : deletePost)(postId);
       if (error) {
         setMessage(error);
         return;

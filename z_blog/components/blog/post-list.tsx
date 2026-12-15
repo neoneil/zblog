@@ -1,9 +1,11 @@
+import { FormattedText } from "@/components/editorial/formatted-text";
+import type { TextFormats } from "@/lib/editorial-format";
 import { PostCoverPlaceholder } from "./post-cover-placeholder";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
-type PostSummary = {
+export type PostSummary = {
   id: string;
   title: string;
   slug: string;
@@ -11,6 +13,7 @@ type PostSummary = {
   cover_image: string | null;
   published_at: string | null;
   created_at: string;
+  text_formats?: TextFormats;
 };
 
 type PostListProps = {
@@ -59,11 +62,11 @@ export function PostList({ posts, error, emptyMessage }: PostListProps) {
                       : new Date(post.created_at).toLocaleDateString()}
                   </Badge>
                   <h2 className="mt-4 text-xl font-semibold text-[var(--text)] transition group-hover:text-[var(--primary)]">
-                    {post.title}
+                    <FormattedText text={post.title} ranges={post.text_formats?.title} />
                   </h2>
                   {post.excerpt ? (
                     <p className="mt-3 text-sm leading-6 text-[var(--text-soft)]">
-                      {post.excerpt}
+                      <FormattedText text={post.excerpt} ranges={post.text_formats?.excerpt} />
                     </p>
                   ) : null}
                   <p className="mt-5 text-sm font-semibold text-[var(--primary)]">

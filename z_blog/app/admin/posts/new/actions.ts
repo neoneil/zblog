@@ -1,5 +1,7 @@
 "use server";
 
+import { readTextFormats } from "@/lib/editorial-format";
+
 import { randomUUID } from "node:crypto";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { revalidatePath } from "next/cache";
@@ -82,11 +84,13 @@ export async function savePost(form: FormData, id?: string) {
   }
 
   const now = new Date().toISOString();
+  const content = String(form.get("content") ?? "");
+  const contentAfter = String(form.get("content_after_image") ?? "") || null;
   const payload = {
+    text_formats: readTextFormats(form, { title, excerpt, content, content_after_image: contentAfter }),
     ...media,
     title, excerpt: excerpt || null, status, blog_category_id: category.id,
-    content: String(form.get("content") ?? ""),
-    content_after_image: String(form.get("content_after_image") ?? "") || null,
+    content, content_after_image: contentAfter,
     published_at: status === "published" ? previous?.published_at ?? now : null,
   };
   const { error } = id

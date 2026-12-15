@@ -1,4 +1,6 @@
 import "server-only";
+import type { TextFormats } from "@/lib/editorial-format";
+
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { products, type Product } from "./catalog";
@@ -25,6 +27,7 @@ export type PhysicalProduct = {
   updated_at: string;
   archived: boolean;
   birth_form?: boolean;
+  text_formats?: TextFormats;
 };
 
 const managedPhysical = new Set(["stellar-soul-sigil", "celestial-jewelry", "mystic-fragrances", "arcane-creations"]);
@@ -48,6 +51,7 @@ function asProduct(row: PhysicalProduct, original: Product | undefined, digital:
     date: row.created_at.slice(0, 10),
     intro: subtitle,
     subtitle,
+    textFormats: row.text_formats,
     description: { zh: row.description_zh ?? "", en: row.description_en ?? "" },
     birthForm: digital && (row.birth_form ?? original?.birthForm ?? false),
     sections: digital ? (original ?? (row.birth_form ? products.find((item) => item.id === "natal-masterclass") : undefined))?.sections ?? [] : [],

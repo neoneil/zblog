@@ -1,5 +1,7 @@
 "use client";
 
+import { FormattedText } from "@/components/editorial/formatted-text";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
@@ -36,8 +38,8 @@ export function ProductCard({ product, layout = "grid" }: { product: Product; la
           />
         </div>
         <div className={styles.cardContent}>
-          <h2>{t(product.title)}</h2>
-          {(product.category !== "physical" || layout === "list") && <div className={styles.cardDescription}>{t(product.intro)}</div>}
+          <h2><FormattedText text={t(product.title)} ranges={product.textFormats?.[`title_${language}`]} /></h2>
+          {(product.category !== "physical" || layout === "list") && <div className={styles.cardDescription}><FormattedText text={t(product.intro)} ranges={product.textFormats?.[`subtitle_${language}`]} /></div>}
           <p>{formatProductPrice(product, language)}</p>
         </div>
       </Link>

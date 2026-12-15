@@ -15,6 +15,7 @@
   --archive-heading: var(--title-ink);
   --archive-text: var(--reading-ink);
   --novel-gold: #e6bd62;
+  --editorial-gold: #7a5f1a;
   --novel-hero-scrim: rgba(0, 0, 0, .92);
   --hero-brand-ink: #ecdca9;
   --hero-brand-muted: #c5b89d;
@@ -166,6 +167,7 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
+  --editorial-gold: var(--novel-gold);
   --home-explore-ink: var(--primary);
   --home-explore-muted: color-mix(in srgb, var(--primary) 75%, var(--text) 25%);
   --title-ink: var(--title-ink-dark);

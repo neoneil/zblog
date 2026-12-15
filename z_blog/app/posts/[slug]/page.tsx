@@ -1,10 +1,9 @@
+import { FormattedText } from "@/components/editorial/formatted-text";
+import { EditorialMarkdown } from "@/components/editorial/editorial-markdown";
 import { PostCoverPlaceholder } from "@/components/blog/post-cover-placeholder";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import rehypeRaw from "rehype-raw";
 import { postCategories } from "@/lib/post-categories";
 import Container from "@/components/site/container";
 
@@ -84,7 +83,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
         <article className="mx-auto max-w-3xl space-y-8">
           <header className="rounded-3xl border border-[var(--border)] bg-[var(--card-muted)] p-6 sm:p-8">
             {category && <p className="mb-3 text-sm font-semibold text-[var(--primary)]">{category.zh}</p>}
-            <h1 className="mb-4 text-3xl font-bold sm:text-4xl">{post.title}</h1>
+            <h1 className="mb-4 text-3xl font-bold sm:text-4xl"><FormattedText text={post.title} ranges={post.text_formats?.title} /></h1>
             <p className="text-sm text-[var(--text-soft)]">
               {new Date(post.published_at ?? post.created_at).toLocaleDateString()}
             </p>
@@ -100,24 +99,14 @@ export default async function PostDetailPage({ params }: PostPageProps) {
               </audio>
             </section>
           )}
-          {post.excerpt && <p className="text-lg leading-relaxed text-[var(--text-soft)]">{post.excerpt}</p>}
-          {post.content && <PostMarkdown content={post.content} />}
+          {post.excerpt && <p className="text-lg leading-relaxed text-[var(--text-soft)]"><FormattedText text={post.excerpt} ranges={post.text_formats?.excerpt} /></p>}
+          {post.content && <div className="prose prose-lg max-w-none"><EditorialMarkdown content={post.content} ranges={post.text_formats?.content} allowLegacyHtml /></div>}
           {post.middle_image && <PostImage src={post.middle_image} />}
-          {post.content_after_image && <PostMarkdown content={post.content_after_image} />}
+          {post.content_after_image && <div className="prose prose-lg max-w-none"><EditorialMarkdown content={post.content_after_image} ranges={post.text_formats?.content_after_image} allowLegacyHtml /></div>}
           {post.end_image && <PostImage src={post.end_image} />}
         </article>
       </Container>
     </main>
-  );
-}
-
-function PostMarkdown({ content }: { content: string }) {
-  return (
-    <div className="prose prose-lg max-w-none">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
-        {content}
-      </ReactMarkdown>
-    </div>
   );
 }
 

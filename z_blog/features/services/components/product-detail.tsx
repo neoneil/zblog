@@ -1,5 +1,7 @@
 "use client";
 
+import { FormattedText } from "@/components/editorial/formatted-text";
+
 import { defaultEmailPackagePrices, emailPackageLabel, emailPackageSize, EMAIL_READING_PRODUCT_ID } from "../lib/email-reading-order";
 import { TAROT_READING_ID, tarotDuration, tarotDurationLabel, tarotDurations } from "../lib/tarot-reading-options";
 import { tarotConsultationDraft } from "../lib/tarot-consultation-draft";
@@ -52,7 +54,7 @@ export default function ProductDetail({ product, catalog = products }: { product
     <div className={`${styles.copy} border-t border-[var(--border)] py-5`}>
       <section>
         <h2>{t({ zh: "产品介绍", en: "Product description" })}</h2>
-        {product.description && <p className="whitespace-pre-wrap break-words">{t(product.description)}</p>}
+        {product.description && <p className="whitespace-pre-wrap break-words"><FormattedText text={t(product.description)} ranges={product.textFormats?.[`description_${language}`]} /></p>}
       </section>
       <Link href="/contact" className="text-[var(--primary)]">
         {t({ en: "Contact us", zh: "联系我们" })}
@@ -76,8 +78,8 @@ export default function ProductDetail({ product, catalog = products }: { product
           sizes="(min-width: 1168px) 532px, (min-width: 900px) calc((100vw - 104px) / 2), calc(100vw - 48px)"
         />
         <div className={styles.productInfo}>
-          <h1>{t(product.title)}</h1>
-          {subtitle && <p className={styles.productSubtitle}>{subtitle}</p>}
+          <h1><FormattedText text={t(product.title)} ranges={product.textFormats?.[`title_${language}`]} /></h1>
+          {subtitle && <p className={styles.productSubtitle}><FormattedText text={subtitle} ranges={product.textFormats?.[`subtitle_${language}`]} /></p>}
           {!liveTarot && <p className={styles.price}>
             {formatProductPrice(product, language)}
             {emailReading && <span className={styles.minor}> · {t(emailPackageLabel(1))}</span>}

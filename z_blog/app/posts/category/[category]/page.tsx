@@ -1,6 +1,7 @@
+import { readWithTextFormats } from "@/lib/read-text-formats";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostList, postSummaryFields } from "@/components/blog/post-list";
+import { PostList, postSummaryFields, type PostSummary } from "@/components/blog/post-list";
 import { PageHero, PageSection, PageShell } from "@/components/site/page-shell";
 import { ButtonLink } from "@/components/ui/button";
 import { postCategories } from "@/lib/post-categories";
@@ -20,13 +21,14 @@ export default async function BlogCategoryPage({ params }: CategoryPageProps) {
   if (!column) notFound();
 
   const supabase = await createClient();
-  const { data: posts, error } = await supabase
+  const { data: posts, error } = await readWithTextFormats((includeFormats) => supabase
     .from("posts")
-    .select(postSummaryFields)
+    .select(includeFormats ? `${postSummaryFields}, text_formats` : postSummaryFields)
     .eq("status", "published")
     .eq("blog_category_id", column.id)
     .order("published_at", { ascending: false, nullsFirst: false })
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false })
+    .overrideTypes<PostSummary[], { merge: false }>());
 
   return (
     <PageShell>

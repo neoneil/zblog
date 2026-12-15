@@ -1,5 +1,7 @@
 "use client";
 
+import { EditorialTextEditor } from "@/components/editorial/text-editor";
+
 import { useState, useTransition, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -59,19 +61,15 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
       </>}
       <div className="grid gap-3 sm:grid-cols-2">
         {fields.map(({ name, label, limit }) => (
-          <label key={name} className="space-y-1 text-sm">
-            <span>{label}</span>
-            <input name={name} required maxLength={limit} defaultValue={product?.[name]} className={inputClass} />
-          </label>
+          <EditorialTextEditor key={name} name={name} label={label} required maxLength={limit}
+            defaultValue={product?.[name]} ranges={product?.text_formats?.[name]} className={inputClass} />
         ))}
         {([
           { name: "description_zh", label: "中文产品介绍（可选）" },
           { name: "description_en", label: "英文产品介绍（可选）" },
         ] as const).map(({ name, label }) => (
-          <label key={name} className="space-y-1 text-sm">
-            <span>{label}</span>
-            <textarea name={name} rows={5} maxLength={5000} defaultValue={product?.[name] ?? ""} className={inputClass} />
-          </label>
+          <EditorialTextEditor key={name} name={name} label={label} rows={5} maxLength={5000}
+            defaultValue={product?.[name]} ranges={product?.text_formats?.[name]} className={inputClass} />
         ))}
         {kind === "digital" && product?.slug === "personal-tarot-reading-by-email" ? (
           <Link href="/admin/email-tarot" className="self-center text-sm underline">管理邮件塔罗的 1、3、6 题套餐价格</Link>

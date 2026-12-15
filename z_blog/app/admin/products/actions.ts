@@ -1,5 +1,7 @@
 "use server";
 
+import { readTextFormats } from "@/lib/editorial-format";
+
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
@@ -43,13 +45,13 @@ export async function saveShopProduct(form: FormData, kind: ShopProductKind): Pr
   if (descriptionZh.length > 5000 || descriptionEn.length > 5000) {
     return { ok: false, message: "每种语言的产品介绍最多 5000 字符。" };
   }
-  const values = {
+  const textValues = {
     title_zh: read("title_zh"), title_en: read("title_en"),
     subtitle_zh: read("subtitle_zh"), subtitle_en: read("subtitle_en"),
-    ...(!tieredPrice && { price_stars: priceCents }),
     ...(form.has("description_zh") && { description_zh: descriptionZh }),
     ...(form.has("description_en") && { description_en: descriptionEn }),
   };
+  const values = { ...textValues, ...(!tieredPrice && { price_stars: priceCents }), text_formats: readTextFormats(form, textValues) };
   if (![values.title_zh, values.title_en].every((value) => value && value.length <= 120) ||
       ![values.subtitle_zh, values.subtitle_en].every((value) => value && value.length <= 500) ||
       (!tieredPrice && (!Number.isSafeInteger(priceCents) || priceCents < 1 || priceCents > 100000000))) {
@@ -85,6 +87,9 @@ export async function saveShopProduct(form: FormData, kind: ShopProductKind): Pr
       ? await table.update(row).eq("slug", slug).eq("updated_at", version).eq("archived", false).select("slug").maybeSingle()
       : await table.insert({ ...row, slug, image }).select("slug").single();
     // A lost response may follow a committed write. Keep the image if the outcome is uncertain.
+    if (result.error?.code === "PGRST204" && result.error.message.includes("text_formats")) {
+      return fail("请先执行文字格式 SQL，再保存商品。");
+    }
     if (result.error?.code === "PGRST204" && /description_(zh|en)/.test(result.error.message)) {
       return fail("请先执行产品介绍 SQL，再保存商品。");
     }

@@ -1,5 +1,8 @@
 "use client";
 
+import { EditorialTextEditor } from "@/components/editorial/text-editor";
+import { type TextFormats } from "@/lib/editorial-format";
+
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { savePost, uploadPostMedia } from "@/app/admin/posts/new/actions";
@@ -13,6 +16,7 @@ type EditablePost = {
   excerpt: string | null;
   content: string;
   status: string;
+  text_formats?: TextFormats;
   blog_category_id?: number | null;
   content_after_image?: string | null;
 } & Partial<Record<PostMediaField, string | null>>;
@@ -100,10 +104,8 @@ export default function CreatePostForm({ post }: { post?: EditablePost }) {
     <form onSubmit={handleSubmit}>
       <fieldset disabled={loading} className="min-w-0 space-y-5">
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="space-y-2">
-            <span>文章标题</span>
-            <input required name="title" defaultValue={post?.title} className={fieldClass} />
-          </label>
+          <EditorialTextEditor required name="title" label="文章标题" defaultValue={post?.title}
+            ranges={post?.text_formats?.title} className={fieldClass} />
           <label className="space-y-2">
             <span>博客专栏</span>
             <select required name="blog_category_id" defaultValue={post?.blog_category_id ?? ""} className={fieldClass}>
@@ -116,19 +118,13 @@ export default function CreatePostForm({ post }: { post?: EditablePost }) {
         </div>
         {mediaField(0)}
         {mediaField(3)}
-        <label className="block space-y-2">
-          <span>摘要</span>
-          <textarea name="excerpt" defaultValue={post?.excerpt ?? ""} rows={3} className={fieldClass} />
-        </label>
-        <label className="block space-y-2">
-          <span>正文前半段（Markdown）</span>
-          <textarea name="content" defaultValue={post?.content} rows={10} className={fieldClass} />
-        </label>
+        <EditorialTextEditor name="excerpt" label="摘要" rows={3} defaultValue={post?.excerpt}
+          ranges={post?.text_formats?.excerpt} className={fieldClass} />
+        <EditorialTextEditor name="content" label="正文前半段（Markdown）" rows={10} defaultValue={post?.content}
+          ranges={post?.text_formats?.content} className={fieldClass} />
         {mediaField(1)}
-        <label className="block space-y-2">
-          <span>正文后半段（Markdown）</span>
-          <textarea name="content_after_image" defaultValue={post?.content_after_image ?? ""} rows={10} className={fieldClass} />
-        </label>
+        <EditorialTextEditor name="content_after_image" label="正文后半段（Markdown）" rows={10} defaultValue={post?.content_after_image}
+          ranges={post?.text_formats?.content_after_image} className={fieldClass} />
         {mediaField(2)}
         <div className="flex flex-wrap items-end gap-4">
           <label className="space-y-2">

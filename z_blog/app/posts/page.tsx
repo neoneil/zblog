@@ -1,7 +1,8 @@
+import { readWithTextFormats } from "@/lib/read-text-formats";
 import Image from "next/image";
 import { siteImage, siteImages } from "@/lib/site-images";
 import { BlogCategoryGrid } from "@/components/blog/blog-category-grid";
-import { PostList, postSummaryFields } from "@/components/blog/post-list";
+import { PostList, postSummaryFields, type PostSummary } from "@/components/blog/post-list";
 import { PageHero, PageSection, PageShell } from "@/components/site/page-shell";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,19 +20,16 @@ export default async function PostsPage({ searchParams }: PostsPageProps) {
 
   const supabase = await createClient();
 
-  let query = supabase
-    .from("posts")
-    .select(postSummaryFields)
-    .eq("status", "published")
-    .order("published_at", { ascending: false });
+  const { data: posts, error } = await readWithTextFormats((includeFormats) => {
+    const query = supabase.from("posts")
+      .select(includeFormats ? `${postSummaryFields}, text_formats` : postSummaryFields)
+      .eq("status", "published")
+      .order("published_at", { ascending: false });
 
-  if (keyword) {
-    query = query.or(
-      `title.ilike.%${keyword}%,excerpt.ilike.%${keyword}%,content.ilike.%${keyword}%`
-    );
-  }
-
-  const { data: posts, error } = await query;
+    return (keyword
+      ? query.or(`title.ilike.%${keyword}%,excerpt.ilike.%${keyword}%,content.ilike.%${keyword}%`)
+      : query).overrideTypes<PostSummary[], { merge: false }>();
+  });
 
   return (
     <PageShell>
@@ -105,7 +103,7 @@ function TarotColumn() {
           <br />
           在象征与故事中，遇见更真实的自己。
         </p>
-        <ButtonLink href="#blog-categories" variant="primary">
+        <ButtonLink href="/posts/tarot-column" variant="primary">
           进入专栏
         </ButtonLink>
       </div>
