@@ -1,0 +1,18 @@
+import { PageSection, PageShell } from "@/components/site/page-shell";
+import { ButtonLink } from "@/components/ui/button";
+import Weather from "@/features/weather/weather";
+
+export const metadata = { title: "Weather · 小熊的78种心灵天气" };
+
+export default function WeatherPage() {
+  return (
+    <PageShell>
+      <PageSection>
+        <div className="mx-auto max-w-5xl">
+          <ButtonLink href="/" variant="ghost">返回首页</ButtonLink>
+        </div>
+        <Weather />
+      </PageSection>
+    </PageShell>
+  );
+}

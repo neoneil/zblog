@@ -12,29 +12,6 @@
     #251b2e;
 }
 
-.header {
-  padding: 1.2rem clamp(1rem, 4vw, 3rem) 1.8rem;
-  text-align: center;
-}
-
-.header > a {
-  display: flex;
-  width: max-content;
-  margin-bottom: 0.8rem;
-  color: var(--gold);
-}
-
-.room .header h1 {
-  color: var(--ink) !important;
-  font-size: clamp(1.9rem, 5vw, 3.65rem);
-  line-height: 1.14;
-}
-
-.room .header > p {
-  color: var(--muted) !important;
-  margin-top: 0.75rem;
-}
-
 .directory {
   border-block: 1px solid #ecc69333;
   background: radial-gradient(ellipse at 50% 75%, #a9747d38, transparent 60%), #1c14255c;

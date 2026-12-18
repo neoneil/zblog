@@ -44,8 +44,8 @@ export default function AstrologyVideoHub() {
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-soft)]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <header className="mb-10 max-w-2xl">
-          <h1 className="text-3xl font-semibold leading-tight text-[var(--archive-heading)] sm:text-4xl">{t({ zh: "星学影苑", en: "LEARNING VIDEOS" })}</h1>
-          <p className={`${archiveStyles.subtitle} mt-3`}>{t({ zh: "探索塔罗与占星课程，沉浸于星尘原创故事，在精彩影像中开启神秘学智慧之旅。", en: "Explore Tarot and Astrology Courses, Immerse Yourself in Stardust Stories, and Discover Ancient Wisdom Through Inspiring Videos." })}</p>
+          <h1 className="text-3xl font-semibold leading-tight text-[var(--archive-heading)] sm:text-4xl">{t({ zh: "星学影院", en: "LEARNING VIDEOS" })}</h1>
+          <p className={`${archiveStyles.subtitle} mt-3`}>{t({ zh: "探索星辰，读懂自己。", en: "Explore the Stars. Discover Yourself." })}</p>
         </header>
         <div className="divide-y divide-[var(--border)]">
           {modules.map((item, index) => {

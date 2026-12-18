@@ -6,7 +6,7 @@ import Container from "@/components/site/container";
 import { SiteBanner } from "@/components/site/site-banner";
 import { PageShell } from "@/components/site/page-shell";
 import { HierophantExperience } from "@/features/tarot/components/hierophant-experience";
-import { dailyLoveQuestion, hierophantTitle } from "@/features/tarot/lib/hierophant";
+import { hierophantTitle } from "@/features/tarot/lib/hierophant";
 
 export const metadata = { title: hierophantTitle.zh + " · " + hierophantTitle.en };
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ export default async function RelationshipCatalogPage() {
     <PageShell>
       <Container>
         <SiteBanner name="hierophant-hero" className="mt-6" />
-        <HierophantExperience daily={dailyLoveQuestion(new Date())} analyticsEnabled={Boolean(process.env.HIEROPHANT_GA4_ID && process.env.HIEROPHANT_GA4_SECRET)}>
+        <HierophantExperience analyticsEnabled={Boolean(process.env.HIEROPHANT_GA4_ID && process.env.HIEROPHANT_GA4_SECRET)}>
           {reminder && <HierophantReminderControl state={reminder} />}
         </HierophantExperience>
       </Container>

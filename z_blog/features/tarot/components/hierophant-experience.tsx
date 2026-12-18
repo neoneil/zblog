@@ -9,7 +9,7 @@ import { ArrowRight, BookHeart, Sparkles } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { LanguageToggle } from "@/components/site/preference-controls";
 import { usePreferences } from "@/components/site/preferences-provider";
-import { hierophantTitle, loveDoors, relationshipStages, type LoveQuestion } from "../lib/hierophant";
+import { hierophantTitle, loveDoors, relationshipStages } from "../lib/hierophant";
 import { HierophantAnalyticsConsent, recordLoveSpreadOpen } from "./hierophant-analytics";
 
 const prompts = [
@@ -24,7 +24,7 @@ function doorImage(door: string) {
   return { src: siteImage(name), width, height };
 }
 
-export function HierophantExperience({ daily, analyticsEnabled, children }: { daily: LoveQuestion; analyticsEnabled: boolean; children?: ReactNode }) {
+export function HierophantExperience({ analyticsEnabled, children }: { analyticsEnabled: boolean; children?: ReactNode }) {
   const { t } = usePreferences();
   const reducedMotion = useReducedMotion();
   const [step, setStep] = useState<number | null>(null);
@@ -90,10 +90,14 @@ export function HierophantExperience({ daily, analyticsEnabled, children }: { da
           <p className="font-semibold text-[var(--heading)]">{t({ zh: "你渴望看清爱情，但你敢看清自己吗？", en: "You long to see love clearly, but do you dare to see yourself clearly?" })}</p>
         </div>
         <h2 className="mt-7 text-xl font-semibold">{t({ zh: "此刻，你想从哪里看清爱情？", en: "Where would you like to begin exploring love?" })}</h2>
-        <p lang="en" className="mt-3 text-sm font-semibold tracking-widest text-[var(--primary)]">STELLARNESTS · THE HIEROPHANT'S 121 QUESTIONS OF LOVE</p>
+        <p lang="en" className="mt-3 text-sm font-semibold tracking-widest text-[var(--primary)]">STELLARNESTS · THE HIEROPHANT&apos;S 121 QUESTIONS OF LOVE</p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Button onClick={begin}><Sparkles className="mr-2 size-4" aria-hidden="true" />{t({ zh: "请教皇帮我选", en: "Ask the Hierophant to choose" })}</Button>
           <Button variant="secondary" onClick={() => explore()}>{t({ zh: "自由探索 11 扇门", en: "Explore the 11 doors" })}</Button>
+          <ButtonLink href="/account#love-mirrors" variant="secondary">
+            <BookHeart className="mr-2 size-4" aria-hidden="true" />
+            {t({ zh: "打开我的爱情之镜", en: "Open my love mirrors" })}
+          </ButtonLink>
         </div>
       </header>
 
@@ -144,10 +148,14 @@ export function HierophantExperience({ daily, analyticsEnabled, children }: { da
       </section>
 
       <section ref={doors} tabIndex={-1} className="scroll-mt-24 space-y-5 focus:outline-none" aria-labelledby="love-doors-title">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="love-doors-title" className="text-2xl font-semibold text-[var(--heading)]">{t(current?.title ?? { zh: "11 扇爱情之门", en: "The 11 doors of love" })}</h2>
-          {current && <Button variant="secondary" onClick={() => explore()}>{t({ zh: "返回全部 11 扇门", en: "Back to all 11 doors" })}</Button>}
-        </div>
+        {current ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="love-doors-title" className="text-2xl font-semibold text-[var(--heading)]">{t(current.title)}</h2>
+            <Button variant="secondary" onClick={() => explore()}>{t({ zh: "返回全部 11 扇门", en: "Back to all 11 doors" })}</Button>
+          </div>
+        ) : (
+          <h2 id="love-doors-title" className="sr-only">{t({ zh: "11 扇爱情之门", en: "The 11 doors of love" })}</h2>
+        )}
         {current ? (
           <>
             <p className="text-sm text-[var(--text-soft)]">{t({ zh: "游客可浏览和翻牌。AI 解读需登录，优先使用可用次数；用 STARS 前会请你确认金额。", en: "Guests can browse and reveal cards. Sign in for AI readings. Available credits are used first, and STARS payments require confirmation." })}</p>
@@ -174,7 +182,7 @@ export function HierophantExperience({ daily, analyticsEnabled, children }: { da
                   <Image {...doorImage(door.id)} alt=""
                     sizes="(min-width: 800px) 224px, (min-width: 640px) 29vw, (min-width: 500px) 224px, 45vw"
                     className="block h-auto w-full" />
-                  <span className="w-full p-3 font-semibold text-[var(--heading)]">{t(door.title)}</span>
+                  <span className="w-full p-3 text-center font-semibold text-[var(--heading)]">{t(door.title)}</span>
                 </button>
               </li>
             ))}
@@ -182,18 +190,6 @@ export function HierophantExperience({ daily, analyticsEnabled, children }: { da
         )}
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
-          <h2 className="text-xl font-semibold">{t({ zh: "每日教皇一问", en: "The Hierophant’s daily question" })}</h2>
-          <p className="leading-7 text-[var(--text-soft)]">{t(daily.title)}</p>
-          <ButtonLink href={daily.href} variant="secondary" onClick={() => recordOpen(daily.id)}>{t({ zh: "探索今日问题", en: "Explore today’s question" })}</ButtonLink>
-        </div>
-        <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5">
-          <h2 className="flex items-center gap-2 text-xl font-semibold"><BookHeart className="size-5" aria-hidden="true" />{t({ zh: "我的 121 面爱情之镜", en: "My 121 Mirrors of Love" })}</h2>
-          <p className="leading-7 text-[var(--text-soft)]">{t({ zh: "每一次探索，都可以成为更了解自己的一次机会。", en: "Each question is an opportunity to understand yourself a little better." })}</p>
-          <ButtonLink href="/account#love-mirrors" variant="secondary">{t({ zh: "打开我的爱情之镜", en: "Open my love mirrors" })}</ButtonLink>
-        </div>
-      </section>
       {children}
       {analyticsEnabled && <HierophantAnalyticsConsent />}
     </div>

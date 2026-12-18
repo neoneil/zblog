@@ -100,9 +100,9 @@ export default async function PostDetailPage({ params }: PostPageProps) {
             </section>
           )}
           {post.excerpt && <p className="text-lg leading-relaxed text-[var(--text-soft)]"><FormattedText text={post.excerpt} ranges={post.text_formats?.excerpt} /></p>}
-          {post.content && <div className="prose prose-lg editorial-prose max-w-none"><EditorialMarkdown content={post.content} ranges={post.text_formats?.content} allowLegacyHtml /></div>}
+          {post.content && <div className="prose prose-lg editorial-prose max-w-none [&_p]:whitespace-pre-line"><EditorialMarkdown content={post.content} ranges={post.text_formats?.content} allowLegacyHtml /></div>}
           {post.middle_image && <PostImage src={post.middle_image} />}
-          {post.content_after_image && <div className="prose prose-lg editorial-prose max-w-none"><EditorialMarkdown content={post.content_after_image} ranges={post.text_formats?.content_after_image} allowLegacyHtml /></div>}
+          {post.content_after_image && <div className="prose prose-lg editorial-prose max-w-none [&_p]:whitespace-pre-line"><EditorialMarkdown content={post.content_after_image} ranges={post.text_formats?.content_after_image} allowLegacyHtml /></div>}
           {post.end_image && <PostImage src={post.end_image} />}
         </article>
       </Container>

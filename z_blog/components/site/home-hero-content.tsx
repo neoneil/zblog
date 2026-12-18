@@ -2,7 +2,6 @@
 
 import { usePreferences } from "@/components/site/preferences-provider";
 import { ButtonLink } from "@/components/ui/button";
-import { bearRoomPath } from "@/features/bear-room/playlist";
 import styles from "./home-hero-entry.module.css";
 
 export default function HomeHeroContent() {
@@ -26,8 +25,11 @@ export default function HomeHeroContent() {
         <ButtonLink href="/tonight/star-message" variant="secondary">
           {t({ zh: "星星的告白", en: "Confession of the Stars" })}
         </ButtonLink>
-        <ButtonLink href={bearRoomPath} variant="secondary">
+        <ButtonLink href="/emotion#bear-room" variant="secondary">
           {t({ zh: "小熊情绪疗愈室", en: "Little Bear’s Feelings Room" })}
+        </ButtonLink>
+        <ButtonLink href="/weather" variant="secondary" className="col-span-2">
+          Weather
         </ButtonLink>
       </div>
     </div>

@@ -224,8 +224,8 @@ export function EditorialTextEditor({ name, label, defaultValue, ranges, classNa
         onPaste={(event) => { event.preventDefault(); insertText(event.clipboardData.getData("text/plain")); }}
         onDrop={(event) => event.preventDefault()}
       />
-      <input ref={textInput} type="hidden" name={name} defaultValue={defaultValue ?? ""} />
-      <input ref={formatInput} type="hidden" name={`format:${name}`} defaultValue={JSON.stringify(ranges ?? [])} />
+      <input ref={textInput} type="hidden" name={name} />
+      <input ref={formatInput} type="hidden" name={`format:${name}`} />
       {selection && createPortal(
         <div ref={toolbar} role="toolbar" aria-label="文字格式"
           className="fixed z-[100] flex max-w-[calc(100vw-16px)] flex-wrap items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1.5 text-sm text-[var(--text)] shadow-lg"

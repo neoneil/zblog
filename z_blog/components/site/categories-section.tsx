@@ -8,7 +8,7 @@ import styles from "./categories.module.css";
 import archiveStyles from "@/features/thoth/components/knowledge-entries.module.css";
 import { Card, CardContent } from "@/components/ui/card";
 
-import { celestialEntries as celestialCopy } from '@/features/stella/lib/celestial-entries';
+import { celestialEntries as celestialCopy, celestialSectionCopy } from '@/features/stella/lib/celestial-entries';
 
 export function CategoryCard({ category }: { category: CategoryItem }) {
   const { language, t } = usePreferences();
@@ -74,7 +74,7 @@ export default function CategoriesSection({
     <section id="home-astrology" className="mb-14 sm:mb-16">
       <header className="mb-6">
         <h2 className="text-2xl font-semibold text-[var(--heading)]">{t({ en: "CELESTIAL INSIGHTS", zh: "星象与天机" })}</h2>
-        <p className={`${archiveStyles.subtitle} mt-3`}>{t({ en: "Follow the celestial rhythms and explore the language of the sky.", zh: "仰望星辰流转，探索宇宙的节律与启示。" })}</p>
+        <p className={`${archiveStyles.subtitle} mt-3`}>{t(celestialSectionCopy.description)}</p>
       </header>
       <div className={archiveStyles.grid}>
         {entries.map((entry, index) => {

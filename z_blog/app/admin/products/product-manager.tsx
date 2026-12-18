@@ -10,6 +10,18 @@ import { formatPrice } from "@/features/services/lib/catalog";
 import type { PhysicalProduct } from "@/features/services/lib/physical-products";
 import { archiveShopProduct, saveShopProduct, type ProductActionResult, type ShopProductKind } from "./actions";
 
+type BrowserTranslator = {
+  create(options: {
+    sourceLanguage: string;
+    targetLanguage: string;
+    signal: AbortSignal;
+    monitor: (target: Pick<EventTarget, "addEventListener">) => void;
+  }): Promise<{
+    translate(text: string, options: { signal: AbortSignal }): Promise<string>;
+    destroy(): void;
+  }>;
+};
+
 const initial: ProductActionResult = { ok: false, message: "" };
 const fields = [
   { name: "title_zh", label: "中文标题", limit: 120 },
@@ -22,16 +34,93 @@ const inputClass = "w-full rounded-md border border-[var(--border)] bg-[var(--bg
 function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProductKind }) {
   const [result, setResult] = useState(initial);
   const [pending, startTransition] = useTransition();
+  const [translating, setTranslating] = useState(false);
+  const [translationMessage, setTranslationMessage] = useState("");
+  const [translated, setTranslated] = useState<{ text: string; revision: number }>();
+
+  async function translate(form: HTMLFormElement | null) {
+    if (!form || translating || pending) return;
+    const snapshot = new FormData(form);
+    const chinese = String(snapshot.get("description_zh") ?? "");
+    const english = String(snapshot.get("description_en") ?? "");
+    if (!chinese.trim() || chinese.length > 5000) {
+      setTranslationMessage("请先填写中文产品介绍，最多 5000 个字符。");
+      return;
+    }
+
+    const api = (window as Window & { Translator?: BrowserTranslator }).Translator;
+    if (!api) {
+      setTranslationMessage("当前浏览器不支持设备端翻译，请使用支持此功能的桌面版 Chrome。");
+      return;
+    }
+    if (english.trim() && !window.confirm("用新译文替换当前的英文产品介绍？")) return;
+
+    setTranslating(true);
+    setTranslationMessage("正在准备语言包…");
+    const signal = AbortSignal.timeout(45000);
+    try {
+      const translator = await api.create({
+        sourceLanguage: "zh",
+        targetLanguage: "en",
+        signal,
+        monitor(target) {
+          target.addEventListener("downloadprogress", (event) => {
+            const { loaded, total } = event as ProgressEvent;
+            if (total > 0) setTranslationMessage(`正在下载语言包 ${Math.round(100 * loaded / total)}%`);
+          });
+        },
+      });
+      setTranslationMessage("正在翻译中文产品介绍…");
+      let text: string;
+      try {
+        // Preserve the author's paragraph and line breaks.
+        const parts = chinese.trim().split(/(\r?\n+)/);
+        for (let index = 0; index < parts.length; index += 2) {
+          if (parts[index].trim()) parts[index] = await translator.translate(parts[index], { signal });
+        }
+        text = parts.join("").trim();
+      } finally {
+        translator.destroy();
+      }
+      if (!text || text.length > 5000) {
+        setTranslationMessage(text ? "译文超过 5000 字符，请缩短中文介绍后重试。" : "没有收到译文，请重试。");
+        return;
+      }
+      const current = new FormData(form);
+      if (current.get("description_zh") !== chinese || current.get("description_en") !== english) {
+        setTranslationMessage("产品介绍已修改，请重新点击自动翻译。");
+        return;
+      }
+      setTranslated((previous) => ({ text, revision: (previous?.revision ?? 0) + 1 }));
+      setTranslationMessage("译文已填入英文产品介绍。");
+    } catch (error) {
+      if (signal.aborted) {
+        setTranslationMessage("翻译等待超时，请检查网络，再点一次自动翻译。");
+      } else if (error instanceof DOMException && error.name === "NotSupportedError") {
+        setTranslationMessage("此浏览器无法加载中英语言包，请检查浏览器设置或换用支持设备端翻译的 Chrome。");
+      } else {
+        setTranslationMessage("无法准备语言包或完成翻译，请重试。");
+      }
+    } finally {
+      setTranslating(false);
+    }
+  }
+
 
   function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (translating) return;
     const element = event.currentTarget;
     const form = new FormData(element);
     startTransition(async () => {
       try {
         const response = await saveShopProduct(form, kind);
         setResult(response);
-        if (response.ok && !product) element.reset();
+        if (response.ok && !product) {
+          element.reset();
+          setTranslated(undefined);
+          setTranslationMessage("");
+        }
       } catch {
         setResult({ ok: false, message: "保存失败，请稍后重试。" });
       }
@@ -64,13 +153,20 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
           <EditorialTextEditor key={name} name={name} label={label} required maxLength={limit}
             defaultValue={product?.[name]} ranges={product?.text_formats?.[name]} className={inputClass} />
         ))}
-        {([
-          { name: "description_zh", label: "中文产品介绍（可选）" },
-          { name: "description_en", label: "英文产品介绍（可选）" },
-        ] as const).map(({ name, label }) => (
-          <EditorialTextEditor key={name} name={name} label={label} rows={5} maxLength={5000}
-            defaultValue={product?.[name]} ranges={product?.text_formats?.[name]} className={inputClass} />
-        ))}
+        <div className="grid items-start gap-3 sm:col-span-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <EditorialTextEditor name="description_zh" label="中文产品介绍（可选）" rows={5} maxLength={5000}
+            defaultValue={product?.description_zh} ranges={product?.text_formats?.description_zh} className={inputClass} />
+          <div className="grid justify-items-center gap-2 self-center">
+            <Button type="button" variant="secondary" disabled={pending || translating}
+              onClick={(event) => void translate(event.currentTarget.form)}>
+              {translating ? "翻译中…" : "自动翻译 →"}
+            </Button>
+            <p role="status" className="max-w-40 text-center text-xs text-[var(--text-soft)]">{translationMessage}</p>
+          </div>
+          <EditorialTextEditor key={translated?.revision ?? 0} name="description_en" label="英文产品介绍（可选）" rows={5} maxLength={5000}
+            defaultValue={translated?.text ?? product?.description_en}
+            ranges={translated ? undefined : product?.text_formats?.description_en} className={inputClass} />
+        </div>
         {kind === "digital" && product?.slug === "personal-tarot-reading-by-email" ? (
           <Link href="/admin/email-tarot" className="self-center text-sm underline">管理邮件塔罗的 1、3、6 题套餐价格</Link>
         ) : kind === "digital" && product?.slug === "tarot-reading" ? (
@@ -87,8 +183,8 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
         </label>
       </div>
       <div className="flex flex-wrap gap-3">
-        <Button type="submit" disabled={pending}>{pending ? "处理中…" : "保存商品"}</Button>
-        {product && <Button type="button" variant="danger" disabled={pending} onClick={remove}>删除商品</Button>}
+        <Button type="submit" disabled={pending || translating}>{pending ? "处理中…" : "保存商品"}</Button>
+        {product && <Button type="button" variant="danger" disabled={pending || translating} onClick={remove}>删除商品</Button>}
       </div>
       {result.message && <p role="status">{result.message}</p>}
     </form>

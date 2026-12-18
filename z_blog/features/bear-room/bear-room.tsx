@@ -1,13 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { ArrowLeft, ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { usePreferences } from "@/components/site/preferences-provider";
-import { ButtonLink } from "@/components/ui/button";
 import { bearPlaylistUrl, type BearEpisode } from "./playlist";
 import styles from "./bear-room.module.css";
 
 type Direction = -1 | 1;
+
+export function BearRoomHeading() {
+  const { t } = usePreferences();
+  return (
+    <div className="max-w-md">
+      <h1 className="text-2xl font-semibold !text-[#fff2dd] sm:text-4xl lg:text-5xl">
+        {t({ zh: "小熊情绪疗愈室", en: "Little Bear’s Feelings Room" })}
+      </h1>
+      <p className="mt-3 text-sm !text-[#f9eadb] sm:text-lg">
+        {t({ zh: "挑一个故事，给自己的感受留一点空间。", en: "Pick a story and make a little room for how you feel." })}
+      </p>
+    </div>
+  );
+}
 
 export default function BearRoom({ episodes }: { episodes: BearEpisode[] }) {
   const { t } = usePreferences();
@@ -100,14 +113,6 @@ export default function BearRoom({ episodes }: { episodes: BearEpisode[] }) {
   const viewedCenter = center + (dragOffset ?? 0);
   return (
     <div className={styles.room}>
-      <header className={styles.header}>
-        <ButtonLink href="/" variant="ghost" size="sm">
-          <ArrowLeft size={16} aria-hidden />
-          {t({ zh: "返回首页", en: "Home" })}
-        </ButtonLink>
-        <h1>{t({ zh: "小熊情绪疗愈室", en: "Little Bear’s Feelings Room" })}</h1>
-        <p>{t({ zh: "挑一个故事，给自己的感受留一点空间。", en: "Pick a story and make a little room for how you feel." })}</p>
-      </header>
 
       <section aria-labelledby="bear-episodes" className={styles.directory}>
         <div className={styles.directoryHeading}>

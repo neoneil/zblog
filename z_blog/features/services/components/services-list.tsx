@@ -21,9 +21,8 @@ import { ProductCard, ShopShell, styles } from "./shop-shared";
 import archiveStyles from "@/features/thoth/components/knowledge-entries.module.css";
 
 const featuredRows = [
-  ["transits-course", "natal-masterclass", "tarot-course"],
-  ["personal-tarot-email", "tarot-reading"],
-  ["mystic-salons", "stellar-soul-sigil"],
+  ["transits-course", "stellar-soul-sigil", "tarot-course", "mystic-salons"],
+  ["personal-tarot-email", "tarot-reading", "natal-masterclass"],
 ];
 
 export default function ServicesList({
@@ -191,10 +190,10 @@ export default function ServicesList({
         </div>
       ) : (
         <>
-          {showFeaturedRows && featuredRows.map((ids, index) => {
+          {showFeaturedRows && featuredRows.map((ids) => {
             const row = ids.flatMap((id) => selected.filter((product) => product.id === id));
             return row.length > 0 && (
-              <div key={ids[0]} className={`${styles.featuredRow} ${index === 0 ? styles.featuredFirstRow : ""}`}>
+              <div key={ids[0]} className={`${styles.featuredRow} ${ids.length === 4 ? styles.featuredFourColumns : styles.featuredThreeColumns}`}>
                 {row.map((product) => <ProductCard key={product.id} product={product} />)}
               </div>
             );

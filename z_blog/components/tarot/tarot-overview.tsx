@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/site/container";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { tarotModeOrder, tarotModes } from "@/lib/tarot/reading-modes";
+import { TarotNavButton } from "./tarot-nav-button";
 import styles from "./tarot-overview.module.css";
+
 
 export default function TarotOverview() {
   const { t, language, setLanguage } = usePreferences();
@@ -16,8 +18,8 @@ export default function TarotOverview() {
     <Container>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
         <nav aria-label={t({ zh: "韦特塔罗导航", en: "Rider–Waite navigation" })} className="flex flex-wrap gap-2">
-          <ButtonLink href="/feishu-docs" variant="ghost" size="sm">{t({ zh: "牌义目录", en: "Card Meanings" })}</ButtonLink>
-          <ButtonLink href="/parentinglab/asktarotmom" variant="primary" size="sm" aria-current="page">{t({ zh: "抽牌解读", en: "Readings" })}</ButtonLink>
+          <TarotNavButton href="/feishu-docs" kind="catalog">{t({ zh: "牌义目录", en: "Card Meanings" })}</TarotNavButton>
+          <TarotNavButton href="/parentinglab/asktarotmom" kind="reading" current>{t({ zh: "抽牌解读", en: "Readings" })}</TarotNavButton>
         </nav>
         <div role="group" aria-label={t({ zh: "语言", en: "Language" })} className="flex gap-1">
           <Button size="sm" lang="zh-CN" variant={language === "zh" ? "primary" : "secondary"} aria-pressed={language === "zh"} onClick={() => setLanguage("zh")}>中文</Button>

@@ -50,6 +50,7 @@ export default function ProductDetail({ product, catalog = products }: { product
       quantity <=
       MAX_QUANTITY;
   const subtitle = t(product.subtitle ?? product.intro);
+  const wideDescription = product.id !== "stellar-soul-sigil";
   const descriptionAndContact = (
     <div className={`${styles.copy} border-t border-[var(--border)] py-5`}>
       <section>
@@ -59,6 +60,31 @@ export default function ProductDetail({ product, catalog = products }: { product
       <Link href="/contact" className="text-[var(--primary)]">
         {t({ en: "Contact us", zh: "联系我们" })}
       </Link>
+    </div>
+  );
+  const additionalCopy = (
+    <div className={styles.copy}>
+      {guide && product.category !== "physical" && !product.description ? (
+        <p className={styles.serviceTagline}>{t(guide.tagline)}</p>
+      ) : (
+        <>
+          {product.sections.map((section) => (
+            <section key={section.title.en}>
+              <h2>{t(section.title)}</h2>
+              {section.paragraphs?.filter((paragraph) => t(paragraph) !== subtitle).map((paragraph) => (
+                <p key={paragraph.en}>{t(paragraph)}</p>
+              ))}
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((item) => (
+                    <li key={item.en}>{t(item)}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </>
+      )}
     </div>
   );
   return (
@@ -84,7 +110,7 @@ export default function ProductDetail({ product, catalog = products }: { product
             {formatProductPrice(product, language)}
             {emailReading && <span className={styles.minor}> · {t(emailPackageLabel(1))}</span>}
           </p>}
-          {product.availabilityNote && (
+          {!wideDescription && product.availabilityNote && (
             <p className={styles.availabilityNote} role="status">
               {t(product.availabilityNote)}
             </p>
@@ -121,31 +147,9 @@ export default function ProductDetail({ product, catalog = products }: { product
               </Button>
             </div>
           ) : null}
-          {!product.birthForm && !emailReading && !liveTarot && descriptionAndContact}
-          {!product.birthForm && <div className={styles.copy}>
-            {guide && product.category !== "physical" && !product.description ? (
-              <p className={styles.serviceTagline}>{t(guide.tagline)}</p>
-            ) : (
-              <>
-                {product.sections.map((section) => (
-                  <section key={section.title.en}>
-                    <h2>{t(section.title)}</h2>
-                    {section.paragraphs?.filter((paragraph) => t(paragraph) !== subtitle).map((paragraph) => (
-                      <p key={paragraph.en}>{t(paragraph)}</p>
-                    ))}
-                    {section.bullets && (
-                      <ul>
-                        {section.bullets.map((item) => (
-                          <li key={item.en}>{t(item)}</li>
-                        ))}
-                      </ul>
-                    )}
-                  </section>
-                ))}
-              </>
-            )}
-          </div>}
-          {!product.birthForm && <nav
+          {!product.birthForm && !emailReading && !liveTarot && !wideDescription && descriptionAndContact}
+          {!product.birthForm && !wideDescription && additionalCopy}
+          {!wideDescription && !product.birthForm && <nav
             className={styles.social}
             aria-label={t({ en: "Social links", zh: "社交链接" })}
           >
@@ -206,7 +210,7 @@ export default function ProductDetail({ product, catalog = products }: { product
               {t({ en: "Add to cart", zh: "加入购物车" })}
             </Button>
           </form>
-          {descriptionAndContact}
+          {!wideDescription && descriptionAndContact}
         </section>
       )}
       {emailReading && (
@@ -220,7 +224,7 @@ export default function ProductDetail({ product, catalog = products }: { product
                 setOpen(true);
               }}
             />
-          {descriptionAndContact}
+          {!wideDescription && descriptionAndContact}
         </section>
       )}
       {product.birthForm && (
@@ -229,11 +233,11 @@ export default function ProductDetail({ product, catalog = products }: { product
             cart.setQuantity(product.id, 1);
             setOpen(true);
           }} />
-          {descriptionAndContact}
+          {!wideDescription && descriptionAndContact}
         </section>
       )}
-      {guide && <ServiceGuideContent guide={guide} />}
-      {product.gallery?.map((image) => (
+      {!wideDescription && guide && <ServiceGuideContent guide={guide} />}
+      {!wideDescription && product.gallery?.map((image) => (
         <figure key={image.src} className={styles.productGallery}>
           <Image
             src={image.src}
@@ -245,7 +249,7 @@ export default function ProductDetail({ product, catalog = products }: { product
           <figcaption>{t(image.alt)}</figcaption>
         </figure>
       ))}
-      {emailReading && (
+      {!wideDescription && emailReading && (
         <ButtonLink href="#email-reading-order" variant="secondary">
           {t({
             zh: "立即购买私人塔罗占卜",
@@ -253,16 +257,23 @@ export default function ProductDetail({ product, catalog = products }: { product
           })}
         </ButtonLink>
       )}
-      <section className={styles.recommend}>
-        <h2>{t({ en: "You May Also Like", zh: "你可能也喜欢" })}</h2>
-        <div className={styles.grid}>
-          {catalog
-            .filter((item) => item.id !== product.id)
-            .map((item) => (
-              <ProductCard key={item.id} product={item} />
-            ))}
+      {wideDescription && (
+        <div id="product-description" className="mt-8 space-y-5">
+          {descriptionAndContact}
         </div>
-      </section>
+      )}
+      {!wideDescription && (
+        <section className={styles.recommend}>
+          <h2>{t({ en: "You May Also Like", zh: "你可能也喜欢" })}</h2>
+          <div className={styles.grid}>
+            {catalog
+              .filter((item) => item.id !== product.id)
+              .map((item) => (
+                <ProductCard key={item.id} product={item} />
+              ))}
+          </div>
+        </section>
+      )}
       <AddedToCart
         product={product}
         quantity={quantity}

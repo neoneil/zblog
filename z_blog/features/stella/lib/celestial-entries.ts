@@ -25,7 +25,7 @@ export const celestialEntries = [
     backgroundImage: "/knowledge/xingchenyunshi.png",
   },
   {
-    title: { en: "LEARNING VIDEOS", zh: "星学影苑" },
+    title: { en: "LEARNING VIDEOS", zh: "星学影院" },
     description: {
       en: "Explore Tarot and Astrology Courses, Immerse Yourself in Stardust Stories, and Discover Ancient Wisdom Through Inspiring Videos.",
       zh: "探索塔罗与占星课程，沉浸于星尘原创故事，在精彩影像中开启神秘学智慧之旅。",
@@ -37,7 +37,7 @@ export const celestialEntries = [
 export const celestialSectionCopy = {
   title: { en: "CELESTIAL INSIGHTS", zh: "星象与天机" },
   description: {
-    en: "Follow the celestial rhythms and explore the language of the sky.",
-    zh: "仰望星辰流转，探索宇宙的节律与启示。",
+    en: "Explore the Stars. Discover Cosmic Rhythms.",
+    zh: "观星辰流转，探宇宙节律。",
   },
 };

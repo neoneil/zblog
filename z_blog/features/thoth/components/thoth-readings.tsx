@@ -8,6 +8,7 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { usePreferences } from '@/components/site/preferences-provider';
+import { TarotNavButton } from "@/components/tarot/tarot-nav-button";
 import TarotReadingNotice from '@/components/tarot/tarot-reading-notice';
 import { readingSpreads } from '../data/reading-spreads';
 import { cardNameZh } from '../data/card-translations';
@@ -82,8 +83,8 @@ export function ThothReadings({spreadId}:{spreadId?:string}) {
     <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
         <nav aria-label={text('透特导航','Thoth navigation')} className="flex flex-wrap gap-2">
-          <ButtonLink href={`/thoth-tarot?lang=${language}`} variant="ghost" size="sm">{text('牌义目录','Card Meanings')}</ButtonLink>
-          <ButtonLink href={href()} variant="primary" size="sm" aria-current={!spread?'page':undefined}>{text('抽牌解读','Readings')}</ButtonLink>
+          <TarotNavButton href={`/thoth-tarot?lang=${language}`} kind="catalog">{text('牌义目录','Card Meanings')}</TarotNavButton>
+          <TarotNavButton href={href()} kind="reading" current={!spread}>{text('抽牌解读','Readings')}</TarotNavButton>
         </nav>
         <div role="group" aria-label={text('语言','Language')} className="flex gap-1"><Button size="sm" variant={zh?'primary':'secondary'} aria-pressed={zh} onClick={()=>changeLanguage('zh')}>中文</Button><Button size="sm" variant={!zh?'primary':'secondary'} aria-pressed={!zh} onClick={()=>changeLanguage('en')}>English</Button></div>
       </div>

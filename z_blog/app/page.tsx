@@ -28,7 +28,7 @@ export default async function HomePage() {
                   sizes="(max-width: 1280px) 100vw, 1280px"
                   priority
                   data-brand-art
-                  className="block h-auto min-h-[172px] w-full object-cover sm:min-h-0"
+                  className="block h-auto min-h-[220px] w-full object-cover sm:min-h-0"
                 />
                 <HomeHeroContent />
             </div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Sparkle } from "lucide-react";
+import { celestialSectionCopy } from "@/features/stella/lib/celestial-entries";
 import { siteImage } from "@/lib/site-images";
 import { usePreferences } from "./preferences-provider";
 import styles from "./home-explore-strip.module.css";
@@ -18,18 +19,15 @@ const entries = [
     id: "celestial",
     href: "/categories/understanding-children",
     title: { zh: "星象与天机", en: "Celestial Insights" },
-    subtitle: {
-      zh: "行星流转 · 宇宙节律",
-      en: "Planetary paths · Cosmic rhythms",
-    },
+    subtitle: celestialSectionCopy.description,
   },
   {
     id: "cinema",
     href: "/parentinglab/healingdaily/videos?category=general",
     title: { zh: "星学影院", en: "Stellar Cinema" },
     subtitle: {
-      zh: "神秘影像 · 系统教学",
-      en: "Mystic films · Guided learning",
+      zh: "探索星辰，读懂自己。",
+      en: "Explore the Stars. Discover Yourself.",
     },
   },
   {
