@@ -19,7 +19,7 @@ type Entry = {
   guide?: string;
   image?: string;
 };
-import { tarotCollections, tarotSectionCopy } from '@/features/tarot/lib/entry-catalog';
+import { tarotCollections } from '@/features/tarot/lib/entry-catalog';
 function EntryCard({ entry }: { entry: Entry }) {
   const { t } = usePreferences(),
     Icon = entry.icon;
@@ -50,7 +50,6 @@ export function TarotCollection({ kind }: { kind: keyof typeof tarotCollections 
     <section className={styles.section} id={`tarot-${kind}-collection`}>
       <header>
         <h1 className={styles.goldHeading}>{t(collection.title)}</h1>
-        <div className={`${archiveStyles.subtitle} mt-3`}>{t(tarotSectionCopy.description)}</div>
       </header>
       <div className={`${archiveStyles.grid} ${styles.collectionGrid}`}>
         {collection.entries.map((entry) => <Link key={entry.href} href={entry.href === "/thoth-tarot/readings" ? `${entry.href}?lang=${language}` : entry.href} className="group block h-full" data-tarot-entry={entry.href}>

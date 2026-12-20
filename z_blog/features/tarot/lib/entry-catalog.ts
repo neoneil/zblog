@@ -49,8 +49,6 @@ export const tarotEntries: readonly TarotEntry[] = [
 
 export const tarotSectionCopy = {
   title: { en: "TAROT ORACLES", zh: "塔罗神谕" },
-  description: {
-  },
 };
 
 const relationshipEntry: TarotEntry = {

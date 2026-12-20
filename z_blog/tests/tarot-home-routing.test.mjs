@@ -137,11 +137,6 @@ try {
         await collection.locator("h1").textContent(),
         tarotCollections[kind].title[language],
       );
-      assert.ok(
-        (await collection.innerText()).includes(
-          tarotSectionCopy.description[language],
-        ),
-      );
       for (let index = 0; index < indices.length; index++) {
         const original = tarotEntries[indices[index]];
         const card = cards.nth(index);

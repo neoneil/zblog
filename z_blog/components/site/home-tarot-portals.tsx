@@ -9,7 +9,6 @@ import { usePreferences } from "./preferences-provider";
 import type { Product } from "@/features/services/lib/catalog";
 import { tarotHomePortals } from "@/features/tarot/lib/home-portals";
 import { tarotSectionCopy } from "@/features/tarot/lib/entry-catalog";
-import archiveStyles from "@/features/thoth/components/knowledge-entries.module.css";
 import styles from "./home-tarot-portals.module.css";
 
 type ProductPreview = Pick<Product, "id" | "title" | "intro">;
@@ -32,9 +31,6 @@ export default function HomeTarotPortals({ servicePreviews }: { servicePreviews:
         <h2 id="home-tarot-heading" className="text-2xl font-semibold">
           {t(tarotSectionCopy.title)}
         </h2>
-        <p className={`${archiveStyles.subtitle} mt-3`}>
-          {t(tarotSectionCopy.description)}
-        </p>
       </header>
       <div className={styles.grid}>
         {entries.map((entry) => (
