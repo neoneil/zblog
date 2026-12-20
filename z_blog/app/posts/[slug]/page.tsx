@@ -1,3 +1,4 @@
+import { BlogComments } from "@/features/blog-comments/comments";
 import { FormattedText } from "@/components/editorial/formatted-text";
 import { EditorialMarkdown } from "@/components/editorial/editorial-markdown";
 import { PostCoverPlaceholder } from "@/components/blog/post-cover-placeholder";
@@ -105,6 +106,7 @@ export default async function PostDetailPage({ params }: PostPageProps) {
           {post.content_after_image && <div className="prose prose-lg editorial-prose max-w-none [&_p]:whitespace-pre-line"><EditorialMarkdown content={post.content_after_image} ranges={post.text_formats?.content_after_image} allowLegacyHtml /></div>}
           {post.end_image && <PostImage src={post.end_image} />}
         </article>
+        <BlogComments target={{ kind: "post", id: post.id, path: `/posts/${encodeURIComponent(post.slug)}` }} />
       </Container>
     </main>
   );

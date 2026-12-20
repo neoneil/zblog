@@ -1,0 +1,1732 @@
+[
+  {
+    "id": "P01_S01",
+    "planet_id": "P01",
+    "sign_id": "S01",
+    "states": [
+      "EXALTATION"
+    ],
+    "states_cn": "擢升",
+    "score": 4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S02",
+    "planet_id": "P01",
+    "sign_id": "S02",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S03",
+    "planet_id": "P01",
+    "sign_id": "S03",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S04",
+    "planet_id": "P01",
+    "sign_id": "S04",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S05",
+    "planet_id": "P01",
+    "sign_id": "S05",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S06",
+    "planet_id": "P01",
+    "sign_id": "S06",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S07",
+    "planet_id": "P01",
+    "sign_id": "S07",
+    "states": [
+      "FALL"
+    ],
+    "states_cn": "落陷",
+    "score": -4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S08",
+    "planet_id": "P01",
+    "sign_id": "S08",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S09",
+    "planet_id": "P01",
+    "sign_id": "S09",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S10",
+    "planet_id": "P01",
+    "sign_id": "S10",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S11",
+    "planet_id": "P01",
+    "sign_id": "S11",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P01_S12",
+    "planet_id": "P01",
+    "sign_id": "S12",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S01",
+    "planet_id": "P02",
+    "sign_id": "S01",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S02",
+    "planet_id": "P02",
+    "sign_id": "S02",
+    "states": [
+      "EXALTATION"
+    ],
+    "states_cn": "擢升",
+    "score": 4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S03",
+    "planet_id": "P02",
+    "sign_id": "S03",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S04",
+    "planet_id": "P02",
+    "sign_id": "S04",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S05",
+    "planet_id": "P02",
+    "sign_id": "S05",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S06",
+    "planet_id": "P02",
+    "sign_id": "S06",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S07",
+    "planet_id": "P02",
+    "sign_id": "S07",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S08",
+    "planet_id": "P02",
+    "sign_id": "S08",
+    "states": [
+      "FALL"
+    ],
+    "states_cn": "落陷",
+    "score": -4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S09",
+    "planet_id": "P02",
+    "sign_id": "S09",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S10",
+    "planet_id": "P02",
+    "sign_id": "S10",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S11",
+    "planet_id": "P02",
+    "sign_id": "S11",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P02_S12",
+    "planet_id": "P02",
+    "sign_id": "S12",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S01",
+    "planet_id": "P03",
+    "sign_id": "S01",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S02",
+    "planet_id": "P03",
+    "sign_id": "S02",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S03",
+    "planet_id": "P03",
+    "sign_id": "S03",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S04",
+    "planet_id": "P03",
+    "sign_id": "S04",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S05",
+    "planet_id": "P03",
+    "sign_id": "S05",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S06",
+    "planet_id": "P03",
+    "sign_id": "S06",
+    "states": [
+      "DOMICILE",
+      "EXALTATION"
+    ],
+    "states_cn": "入庙、擢升",
+    "score": 9,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S07",
+    "planet_id": "P03",
+    "sign_id": "S07",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S08",
+    "planet_id": "P03",
+    "sign_id": "S08",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S09",
+    "planet_id": "P03",
+    "sign_id": "S09",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S10",
+    "planet_id": "P03",
+    "sign_id": "S10",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S11",
+    "planet_id": "P03",
+    "sign_id": "S11",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P03_S12",
+    "planet_id": "P03",
+    "sign_id": "S12",
+    "states": [
+      "DETRIMENT",
+      "FALL"
+    ],
+    "states_cn": "失势、落陷",
+    "score": -9,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S01",
+    "planet_id": "P04",
+    "sign_id": "S01",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S02",
+    "planet_id": "P04",
+    "sign_id": "S02",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S03",
+    "planet_id": "P04",
+    "sign_id": "S03",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S04",
+    "planet_id": "P04",
+    "sign_id": "S04",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S05",
+    "planet_id": "P04",
+    "sign_id": "S05",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S06",
+    "planet_id": "P04",
+    "sign_id": "S06",
+    "states": [
+      "FALL"
+    ],
+    "states_cn": "落陷",
+    "score": -4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S07",
+    "planet_id": "P04",
+    "sign_id": "S07",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S08",
+    "planet_id": "P04",
+    "sign_id": "S08",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S09",
+    "planet_id": "P04",
+    "sign_id": "S09",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S10",
+    "planet_id": "P04",
+    "sign_id": "S10",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S11",
+    "planet_id": "P04",
+    "sign_id": "S11",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P04_S12",
+    "planet_id": "P04",
+    "sign_id": "S12",
+    "states": [
+      "EXALTATION"
+    ],
+    "states_cn": "擢升",
+    "score": 4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S01",
+    "planet_id": "P05",
+    "sign_id": "S01",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S02",
+    "planet_id": "P05",
+    "sign_id": "S02",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S03",
+    "planet_id": "P05",
+    "sign_id": "S03",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S04",
+    "planet_id": "P05",
+    "sign_id": "S04",
+    "states": [
+      "FALL"
+    ],
+    "states_cn": "落陷",
+    "score": -4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S05",
+    "planet_id": "P05",
+    "sign_id": "S05",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S06",
+    "planet_id": "P05",
+    "sign_id": "S06",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S07",
+    "planet_id": "P05",
+    "sign_id": "S07",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S08",
+    "planet_id": "P05",
+    "sign_id": "S08",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S09",
+    "planet_id": "P05",
+    "sign_id": "S09",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S10",
+    "planet_id": "P05",
+    "sign_id": "S10",
+    "states": [
+      "EXALTATION"
+    ],
+    "states_cn": "擢升",
+    "score": 4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S11",
+    "planet_id": "P05",
+    "sign_id": "S11",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P05_S12",
+    "planet_id": "P05",
+    "sign_id": "S12",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S01",
+    "planet_id": "P06",
+    "sign_id": "S01",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S02",
+    "planet_id": "P06",
+    "sign_id": "S02",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S03",
+    "planet_id": "P06",
+    "sign_id": "S03",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S04",
+    "planet_id": "P06",
+    "sign_id": "S04",
+    "states": [
+      "EXALTATION"
+    ],
+    "states_cn": "擢升",
+    "score": 4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S05",
+    "planet_id": "P06",
+    "sign_id": "S05",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S06",
+    "planet_id": "P06",
+    "sign_id": "S06",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S07",
+    "planet_id": "P06",
+    "sign_id": "S07",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S08",
+    "planet_id": "P06",
+    "sign_id": "S08",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S09",
+    "planet_id": "P06",
+    "sign_id": "S09",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S10",
+    "planet_id": "P06",
+    "sign_id": "S10",
+    "states": [
+      "FALL"
+    ],
+    "states_cn": "落陷",
+    "score": -4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S11",
+    "planet_id": "P06",
+    "sign_id": "S11",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P06_S12",
+    "planet_id": "P06",
+    "sign_id": "S12",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S01",
+    "planet_id": "P07",
+    "sign_id": "S01",
+    "states": [
+      "FALL"
+    ],
+    "states_cn": "落陷",
+    "score": -4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S02",
+    "planet_id": "P07",
+    "sign_id": "S02",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S03",
+    "planet_id": "P07",
+    "sign_id": "S03",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S04",
+    "planet_id": "P07",
+    "sign_id": "S04",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S05",
+    "planet_id": "P07",
+    "sign_id": "S05",
+    "states": [
+      "DETRIMENT"
+    ],
+    "states_cn": "失势",
+    "score": -5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S06",
+    "planet_id": "P07",
+    "sign_id": "S06",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S07",
+    "planet_id": "P07",
+    "sign_id": "S07",
+    "states": [
+      "EXALTATION"
+    ],
+    "states_cn": "擢升",
+    "score": 4,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S08",
+    "planet_id": "P07",
+    "sign_id": "S08",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S09",
+    "planet_id": "P07",
+    "sign_id": "S09",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S10",
+    "planet_id": "P07",
+    "sign_id": "S10",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S11",
+    "planet_id": "P07",
+    "sign_id": "S11",
+    "states": [
+      "DOMICILE"
+    ],
+    "states_cn": "入庙",
+    "score": 5,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P07_S12",
+    "planet_id": "P07",
+    "sign_id": "S12",
+    "states": [
+      "NONE"
+    ],
+    "states_cn": "无四项状态",
+    "score": 0,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S01",
+    "planet_id": "P08",
+    "sign_id": "S01",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S02",
+    "planet_id": "P08",
+    "sign_id": "S02",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S03",
+    "planet_id": "P08",
+    "sign_id": "S03",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S04",
+    "planet_id": "P08",
+    "sign_id": "S04",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S05",
+    "planet_id": "P08",
+    "sign_id": "S05",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S06",
+    "planet_id": "P08",
+    "sign_id": "S06",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S07",
+    "planet_id": "P08",
+    "sign_id": "S07",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S08",
+    "planet_id": "P08",
+    "sign_id": "S08",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S09",
+    "planet_id": "P08",
+    "sign_id": "S09",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S10",
+    "planet_id": "P08",
+    "sign_id": "S10",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S11",
+    "planet_id": "P08",
+    "sign_id": "S11",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P08_S12",
+    "planet_id": "P08",
+    "sign_id": "S12",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S01",
+    "planet_id": "P09",
+    "sign_id": "S01",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S02",
+    "planet_id": "P09",
+    "sign_id": "S02",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S03",
+    "planet_id": "P09",
+    "sign_id": "S03",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S04",
+    "planet_id": "P09",
+    "sign_id": "S04",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S05",
+    "planet_id": "P09",
+    "sign_id": "S05",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S06",
+    "planet_id": "P09",
+    "sign_id": "S06",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S07",
+    "planet_id": "P09",
+    "sign_id": "S07",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S08",
+    "planet_id": "P09",
+    "sign_id": "S08",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S09",
+    "planet_id": "P09",
+    "sign_id": "S09",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S10",
+    "planet_id": "P09",
+    "sign_id": "S10",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S11",
+    "planet_id": "P09",
+    "sign_id": "S11",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P09_S12",
+    "planet_id": "P09",
+    "sign_id": "S12",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S01",
+    "planet_id": "P10",
+    "sign_id": "S01",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S02",
+    "planet_id": "P10",
+    "sign_id": "S02",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S03",
+    "planet_id": "P10",
+    "sign_id": "S03",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S04",
+    "planet_id": "P10",
+    "sign_id": "S04",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S05",
+    "planet_id": "P10",
+    "sign_id": "S05",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S06",
+    "planet_id": "P10",
+    "sign_id": "S06",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S07",
+    "planet_id": "P10",
+    "sign_id": "S07",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S08",
+    "planet_id": "P10",
+    "sign_id": "S08",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S09",
+    "planet_id": "P10",
+    "sign_id": "S09",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S10",
+    "planet_id": "P10",
+    "sign_id": "S10",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S11",
+    "planet_id": "P10",
+    "sign_id": "S11",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P10_S12",
+    "planet_id": "P10",
+    "sign_id": "S12",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S01",
+    "planet_id": "P11",
+    "sign_id": "S01",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S02",
+    "planet_id": "P11",
+    "sign_id": "S02",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S03",
+    "planet_id": "P11",
+    "sign_id": "S03",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S04",
+    "planet_id": "P11",
+    "sign_id": "S04",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S05",
+    "planet_id": "P11",
+    "sign_id": "S05",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S06",
+    "planet_id": "P11",
+    "sign_id": "S06",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S07",
+    "planet_id": "P11",
+    "sign_id": "S07",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S08",
+    "planet_id": "P11",
+    "sign_id": "S08",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S09",
+    "planet_id": "P11",
+    "sign_id": "S09",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S10",
+    "planet_id": "P11",
+    "sign_id": "S10",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S11",
+    "planet_id": "P11",
+    "sign_id": "S11",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P11_S12",
+    "planet_id": "P11",
+    "sign_id": "S12",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S01",
+    "planet_id": "P12",
+    "sign_id": "S01",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S02",
+    "planet_id": "P12",
+    "sign_id": "S02",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S03",
+    "planet_id": "P12",
+    "sign_id": "S03",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S04",
+    "planet_id": "P12",
+    "sign_id": "S04",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S05",
+    "planet_id": "P12",
+    "sign_id": "S05",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S06",
+    "planet_id": "P12",
+    "sign_id": "S06",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S07",
+    "planet_id": "P12",
+    "sign_id": "S07",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S08",
+    "planet_id": "P12",
+    "sign_id": "S08",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S09",
+    "planet_id": "P12",
+    "sign_id": "S09",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S10",
+    "planet_id": "P12",
+    "sign_id": "S10",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S11",
+    "planet_id": "P12",
+    "sign_id": "S11",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  },
+  {
+    "id": "P12_S12",
+    "planet_id": "P12",
+    "sign_id": "S12",
+    "states": [
+      "NOT_APPLICABLE"
+    ],
+    "states_cn": "不适用",
+    "score": null,
+    "source": "RULE-01",
+    "score_policy": "internal_only"
+  }
+]

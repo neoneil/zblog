@@ -420,17 +420,20 @@
   gap: 8px 16px;
   min-height: 48px;
   margin-block: 12px;
-  padding: 12px 18px;
+  padding: 12px 0;
+  text-align: start;
   border-radius: var(--radius-sm);
   background: transparent;
 }
+.goldAction {
+  --primary: var(--brand-gold);
+  --text-inverse: var(--brand-space);
+}
 .profileStoryAction {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   margin-inline-start: auto;
-  font-size: 13px;
-  color: var(--text-soft);
+}
+.profileStoryButton:hover .profileStoryAction {
+  box-shadow: 0 0 18px var(--button-glow);
 }
 .profileStoryCollapse,
 .disclosure[open] .profileStoryExpand {

@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import Container from "@/components/site/container";
 import { usePreferences } from "@/components/site/preferences-provider";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import type { NovelChapter } from "../lib/chapters";
 import type { NovelComment } from "../lib/comments";
@@ -40,6 +40,7 @@ import {
 } from "../lib/novel-world";
 import ReaderComments from "./reader-comments";
 import styles from "./novel-world.module.css";
+import homeCardStyles from "@/components/site/home-tarot-portals.module.css";
 
 function useNovelText() {
   const { language, t } = usePreferences();
@@ -479,10 +480,10 @@ export function NovelLanding({
                 <details className={styles.disclosure}>
                   <summary className={styles.profileStoryButton}>
                     <span>{text("人物故事与权能", "Story and powers")}</span>
-                    <span className={styles.profileStoryAction} aria-hidden="true">
+                    <span className={`${buttonVariants({ variant: "primary", size: "sm" })} ${homeCardStyles.action} ${styles.goldAction} ${styles.profileStoryAction}`} aria-hidden="true">
                       <span className={styles.profileStoryExpand}>{text("点击展开", "Click to expand")}</span>
                       <span className={styles.profileStoryCollapse}>{text("点击收起", "Click to collapse")}</span>
-                      <ChevronDown size={20} />
+                      <ChevronDown size={16} />
                     </span>
                   </summary>
                   <p className={styles.symbol}>
@@ -505,12 +506,10 @@ export function NovelLanding({
         </div>
       </section>
       <section id="astrology" className={styles.section} data-reveal>
-        <h3 className={styles.subheading}>
-          {text(
-            "七个小矮人 · 七大古典行星 · 七星守护者",
-            "The Seven Dwarfs · Seven Classical Planets · Seven Guardians",
-          )}
-        </h3>
+        <Heading title={{
+          zh: "七个小矮人 · 七大古典行星 · 七星守护者",
+          en: "The Seven Dwarfs · Seven Classical Planets · Seven Guardians",
+        }} />
         <p className={styles.intro}>{t(guardianIntroduction)}</p>
         <div className={styles.guardianGrid}>
           {guardians.map((person) => (
@@ -536,9 +535,9 @@ export function NovelLanding({
             </Card>
           ))}
         </div>
-        <ButtonLink href="/stella" variant="secondary">
+        <ButtonLink href="/astrology-readings" variant="primary" size="sm" className={`${homeCardStyles.action} ${styles.goldAction}`}>
           {text("探索星辰命盘", "Explore your birth chart")}
-          <ArrowRight size={16} />
+          <ChevronRight size={16} aria-hidden />
         </ButtonLink>
       </section>
       <section id="trials" className={styles.section} data-reveal>
@@ -616,9 +615,9 @@ export function NovelLanding({
             </Link>
           ))}
         </div>
-        <ButtonLink href={tarotHref} variant="secondary">
+        <ButtonLink href={tarotHref} variant="primary" size="sm" className={`${homeCardStyles.action} ${styles.goldAction} mt-6`}>
           {text("探索透特塔罗原型", "Explore Thoth Tarot archetypes")}
-          <ArrowRight size={16} />
+          <ChevronRight size={16} aria-hidden />
         </ButtonLink>
       </section>
       <section id="forbidden-apple" className={styles.section} data-reveal>
@@ -641,9 +640,9 @@ export function NovelLanding({
           />
           <div>
             <Paragraphs value={appleLore} emphasis />
-            <ButtonLink href="/services" variant="secondary">
+            <ButtonLink href="/services" variant="primary" size="sm" className={`${homeCardStyles.action} ${styles.goldAction}`}>
               {text("探索奥秘商店", "Explore the Arcane Shop")}
-              <ArrowRight size={16} />
+              <ChevronRight size={16} aria-hidden />
             </ButtonLink>
           </div>
         </div>

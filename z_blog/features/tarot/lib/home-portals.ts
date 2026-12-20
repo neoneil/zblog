@@ -15,7 +15,7 @@ export const tarotHomePortals = [
     id: "online",
     title: tarotCollections.readings.title,
     description: {
-      zh: "即时解读 · 快速指引",
+      zh: "七十八张命运之镜，映照心灵深处的答案，即时解读，快速指引。",
       en: "Instant insight · Clear guidance",
     },
     image: siteImage("home-tarot-online"),

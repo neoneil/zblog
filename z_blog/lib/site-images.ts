@@ -79,6 +79,7 @@ export const siteImages = {
   "blog-category-10": { id: "aeb7fc9c5b4b424679623fb2", width: 1200, height: 800 },
   "emotion-hero": { id: "16c16db2b574ccf9a25bf2b8", width: 1672, height: 941 },
   "star-message-portrait": { id: "990ab5b27647a187eede25c2", width: 293, height: 293 },
+  "home-novel-banner": { id: "23000bfe07bd1a8ac69e5cc8", width: 2170, height: 725 },
 } as const;
 
 export type SiteImageName = keyof typeof siteImages;

@@ -207,20 +207,22 @@ export const products: Product[] = offerings.map((item, index) => ({
   sections: [{ title: { en: "Details & Arrangements", zh: "详情与安排" }, paragraphs: [item.intro, { en: "This is a product preview with an example AUD price. Checkout is not available yet. Contact us for availability, booking or delivery details.", zh: "目前为商品预览，AUD 价格仅为示例，尚未开放结算。课程预约、供货与配送安排请联系我们确认。" }] }],
 }));
 
+export const videoCourseSlugs = ["waite-course", "thoth-course", "astrology-course"] as const;
+
 export const videoCourses: Product[] = [
   {
-    id: "waite-course", image: siteImage("cinema-waite"),
+    id: videoCourseSlugs[0], image: siteImage("cinema-waite"),
     title: { zh: "韦特塔罗课程", en: "Rider–Waite Tarot Course" },
     intro: { zh: "探索韦特塔罗牌面、象征与解读方法。", en: "Explore Rider–Waite tarot imagery, symbolism and reading methods." },
   },
   {
-    id: "thoth-course", image: siteImage("cinema-thoth"),
-    title: { zh: "托特塔罗课程", en: "Thoth Tarot Course" },
+    id: videoCourseSlugs[1], image: siteImage("cinema-thoth"),
+    title: { zh: "透特塔罗课程", en: "Thoth Tarot Course" },
     intro: { zh: "探索透特塔罗的牌义、生命之树与秘学象征。", en: "Explore Thoth tarot meanings, the Tree of Life and esoteric symbolism." },
   },
   {
-    id: "astrology-course", image: siteImage("cinema-astrology"),
-    title: { zh: "摘星树课程", en: "Star-Picking Tree Course" },
+    id: videoCourseSlugs[2], image: siteImage("cinema-astrology"),
+    title: { zh: "占星术课程", en: "Astrology Course" },
     intro: { zh: "从星座、行星与宫位出发，学习本命盘与行运的解读。", en: "Study signs, planets and houses, and explore natal charts and transits." },
   },
 ].map((course) => ({

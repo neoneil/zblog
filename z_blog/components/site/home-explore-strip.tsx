@@ -26,8 +26,8 @@ const entries = [
     href: "/parentinglab/healingdaily/videos?category=general",
     title: { zh: "星学影院", en: "Stellar Cinema" },
     subtitle: {
-      zh: "探索星辰，读懂自己。",
-      en: "Explore the Stars. Discover Yourself.",
+      zh: "看见星辰的奥秘，读懂内心的宇宙。",
+      en: "Discover the mysteries of the stars. Understand the universe within.",
     },
   },
   {

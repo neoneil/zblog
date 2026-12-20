@@ -38,7 +38,7 @@ try {
     assert.ok(Math.abs(firstButton.y - secondButton.y) < 1);
     assert.ok(secondButton.x + secondButton.width <= homeBounds.x + homeBounds.width / 2 + 1);
     const heading = await page.locator("#home-novel h1").textContent();
-    assert.equal(heading.trim(), language === "zh" ? "星辰之巢" : "STELLARNESTC");
+    assert.equal(heading.trim(), language === "zh" ? "星辰之巢" : "STELLARNESTS");
     await appleButton.click();
     await page.waitForURL("**/apple-tree");
     const appleImage = page.locator('section[aria-labelledby="apple-tree-title"] img');

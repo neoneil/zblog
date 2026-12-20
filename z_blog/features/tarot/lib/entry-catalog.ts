@@ -50,8 +50,6 @@ export const tarotEntries: readonly TarotEntry[] = [
 export const tarotSectionCopy = {
   title: { en: "TAROT ORACLES", zh: "塔罗神谕" },
   description: {
-    en: "Seventy-eight mirrors of insight, revealing the unseen within.",
-    zh: "七十八张命运之镜，映照心灵深处的答案。",
   },
 };
 

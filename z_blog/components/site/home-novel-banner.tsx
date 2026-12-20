@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { siteImage, siteImages } from "@/lib/site-images";
 import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { usePreferences } from "./preferences-provider";
@@ -8,14 +9,15 @@ import styles from "./home-novel-banner.module.css";
 
 export default function HomeNovelBanner() {
   const { t } = usePreferences();
+  const { width, height } = siteImages["home-novel-banner"];
   return (
     <section id="home-novel-banner" className={styles.section} aria-labelledby="home-novel-banner-title">
       <div className={styles.artwork}>
         <Image
-          src="/novel/forbidden-apple-banner-champagne.png"
+          src={siteImage("home-novel-banner")}
           alt={t({ zh: "白雪公主与银发男子之间，一颗禁果映照命运", en: "Snow White and a silver-haired man face a forbidden apple" })}
-          width={2170}
-          height={725}
+          width={width}
+          height={height}
           sizes="(max-width: 1440px) 100vw, 1312px"
           className={styles.image}
         />

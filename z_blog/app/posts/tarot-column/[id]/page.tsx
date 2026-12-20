@@ -1,3 +1,4 @@
+import { BlogComments } from "@/features/blog-comments/comments";
 import { readWithTextFormats } from "@/lib/read-text-formats";
 import { FormattedText } from "@/components/editorial/formatted-text";
 import { EditorialMarkdown } from "@/components/editorial/editorial-markdown";
@@ -46,6 +47,7 @@ export default async function TarotArticlePage({ params }: { params: Promise<{ i
             </section>
           ))}
         </article>
+        <BlogComments target={{ kind: "tarot", id, path: `${tarotColumnPath}/${id}` }} />
       </PageSection>
     </PageShell>
   );

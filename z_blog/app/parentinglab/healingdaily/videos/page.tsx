@@ -1,3 +1,5 @@
+import { shopProducts } from "@/features/services/lib/physical-products";
+import { videoCourseSlugs } from "@/features/services/lib/catalog";
 import AstrologyVideoHub from "@/features/video/components/astrology-video-hub";
 
 export const metadata = {
@@ -5,6 +7,8 @@ export const metadata = {
   description: "Stellarnests 频道、小说影像与原创占星视频。",
 };
 
-export default function HealingDailyVideosPage() {
-  return <AstrologyVideoHub />;
+export default async function HealingDailyVideosPage() {
+  const catalog = await shopProducts();
+  const courses = videoCourseSlugs.flatMap((slug) => catalog.filter((product) => product.slug === slug));
+  return <AstrologyVideoHub courses={courses} />;
 }

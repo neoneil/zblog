@@ -6,12 +6,6 @@
   --brand-midnight: #1c3554;
   --brand-gold-ink: color-mix(in srgb, var(--brand-gold) 35%, var(--brand-space));
   --brand-art-filter: saturate(.82) brightness(.98);
-  --brand-page-gradient: linear-gradient(
-    180deg,
-    var(--brand-space) 0%,
-    var(--brand-space) max(0px, calc(100% - 560px)),
-    var(--brand-moon) 100%
-  );
   --title-ink-light: var(--brand-space);
   --title-ink-dark: var(--brand-gold);
   --subtitle-ink-light: color-mix(in srgb, var(--brand-space) 85%, var(--brand-midnight));
@@ -41,8 +35,7 @@
 }
 
 :root,
-html[data-theme="light"],
-.brand-home-lower {
+html[data-theme="light"] {
   --bg: color-mix(in srgb, var(--brand-moon) 88%, var(--text-white));
   --bg-soft: var(--brand-moon);
   --bg-muted: color-mix(in srgb, var(--brand-moon) 90%, var(--brand-space));
@@ -74,9 +67,26 @@ html[data-theme="light"],
 }
 
 .brand-home {
-  background: var(--brand-moon);
+  background: var(--brand-space);
 }
-.brand-home-upper {
+.brand-home-card {
+  --card: color-mix(in srgb, var(--brand-space) 90%, var(--brand-midnight));
+  --title-ink: var(--brand-gold);
+  --archive-heading: var(--brand-gold);
+  --subtitle-ink: var(--brand-moon);
+  --text: var(--brand-moon);
+  --text-soft: var(--brand-moon);
+  --home-explore-muted: var(--brand-moon);
+  --primary: var(--brand-gold);
+  --text-inverse: var(--brand-space);
+  color: var(--text);
+}
+.brand-home-card .home-card-action {
+  color: var(--text-inverse);
+}
+
+.brand-home-upper,
+.brand-home-lower {
   color-scheme: dark;
   --bg: var(--brand-space);
   --bg-soft: color-mix(in srgb, var(--brand-space) 92%, var(--brand-moon));
@@ -100,24 +110,8 @@ html[data-theme="light"],
   --border: color-mix(in srgb, var(--brand-gold) 22%, var(--brand-space));
   --border-strong: color-mix(in srgb, var(--brand-gold) 52%, var(--brand-space));
   display: flow-root;
-  background: var(--brand-page-gradient);
+  background: var(--brand-space);
   color: var(--text);
-}
-.brand-home-lower {
-  color-scheme: light;
-  --bg: var(--brand-moon);
-  --title-ink: var(--brand-space);
-  --subtitle-ink: var(--brand-space);
-  --reading-ink: var(--brand-space);
-  --archive-heading: var(--brand-space);
-  --archive-text: var(--brand-space);
-  --heading: var(--brand-space);
-  --text: var(--brand-space);
-  --muted: var(--text-soft);
-  --home-explore-ink: var(--brand-space);
-  --home-explore-muted: var(--brand-space);
-  color: var(--text);
-  background: var(--brand-moon);
 }
 
 html[data-theme="dark"] {

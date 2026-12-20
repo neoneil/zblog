@@ -2,8 +2,9 @@ import "server-only";
 import type { TextFormats } from "@/lib/editorial-format";
 
 import { cache } from "react";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import { products, type Product } from "./catalog";
+import { products, videoCourses, videoCourseSlugs, type Product } from "./catalog";
 import { readEmailTarotPrices } from "./email-tarot-prices";
 import { readTarotReadingPrices } from "./tarot-reading-prices";
 import { defaultTarotReadingPrices, TAROT_READING_ID } from "./tarot-reading-options";
@@ -72,7 +73,7 @@ export const shopProducts = cache(async (): Promise<Product[]> => {
   const digital = digitalWithBirth.error?.code === "42703" || digitalWithBirth.error?.code === "PGRST204"
     ? await digitalProducts(productFields) : digitalWithBirth;
   const tarotReadingPrices = tarotPrices ?? defaultTarotReadingPrices;
-  const catalog = products.map((product) => {
+  const catalog = [...products, ...videoCourses].map((product) => {
     if (product.id === TAROT_READING_ID) {
       return { ...product, priceCents: tarotReadingPrices[30], tarotReadingPrices };
     }
@@ -87,7 +88,24 @@ export const shopProducts = cache(async (): Promise<Product[]> => {
   const publishedDigital = ((digital.data ?? []) as unknown as PhysicalProduct[])
     .map((row) => asProduct(row, originals.get(row.slug), true));
   const replacements = new Map([...publishedPhysical, ...publishedDigital].map((item) => [item.slug, item]));
+  // Before seeding, the existing course entries remain available. An archived row
+  // must stay hidden even though the public digital-product policy filters it out.
+  const missingCourses = videoCourseSlugs.filter((slug) => !replacements.has(slug));
+  const archivedCourses = new Set<string>();
+  if (missingCourses.length) {
+    try {
+      const { data } = await createAdminClient().from("digital_products").select("slug")
+        .in("slug", missingCourses).eq("archived", true);
+      for (const { slug } of data ?? []) archivedCourses.add(slug);
+    } catch {
+      // Keep the built-in course catalog available when admin credentials are absent.
+    }
+  }
   const existing = catalog.flatMap((item) => {
+    if (videoCourseSlugs.some((slug) => slug === item.slug)) {
+      if (archivedCourses.has(item.slug)) return [];
+      return [replacements.get(item.slug) ?? item];
+    }
     const managed = (managedPhysical.has(item.slug) && !physical.error) ||
       (managedDigital.has(item.slug) && !digital.error &&
         (item.id !== "natal-masterclass" || !digitalWithBirth.error));

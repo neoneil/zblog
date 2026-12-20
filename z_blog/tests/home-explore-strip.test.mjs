@@ -14,7 +14,7 @@ const browser = await chromium.launch({
   args: ["--no-sandbox"],
 });
 const labels = {
-  zh: ["秘学之源", "星象与天机", "星学影院", "星魂社区", "奥秘商店"],
+  zh: ["秘学之源", "星象与天机", "星学影院", "星辰社区", "奥秘商店"],
   en: [
     "Esoteric Archive",
     "Celestial Insights",

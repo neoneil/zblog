@@ -10,10 +10,10 @@ export default function HomeHeroContent() {
   return (
     <div className={styles.content}>
       <h1 className={styles.title}>
-        {t({ en: "STELLARNESTC", zh: "星辰之巢" })}
+        {t({ en: "STELLARNESTS", zh: "星辰之巢" })}
       </h1>
       <p className={styles.motto}>
-        {t({ en: "AMIDST CHAOS, ALWAYS CENTERED", zh: "在混沌之中，始终回归中心" })}
+        {t({ en: "AMIDST CHAOS, ALWAYS CENTERED", zh: "身处混沌，始终自有中心" })}
       </p>
       <div className={styles.actions}>
         <ButtonLink href="/tonight" variant="secondary">

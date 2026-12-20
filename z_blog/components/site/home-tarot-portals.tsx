@@ -52,7 +52,7 @@ export default function HomeTarotPortals({ servicePreviews }: { servicePreviews:
                   alt=""
                   fill
                   sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
-                  className={styles.contained}
+                  className={styles.cover}
                 />
               </div>
               <CardContent className={styles.copy}>

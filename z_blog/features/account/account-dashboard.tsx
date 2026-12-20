@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { usePreferences } from "@/components/site/preferences-provider";
@@ -17,7 +18,7 @@ type RailEvent = Pick<Account["events"][number], "slug" | "title_zh" | "title_en
   status?: Account["booked"][number]["status"];
 };
 
-export function AccountDashboard({ account, signedIn = true }: { account: Account; signedIn?: boolean }) {
+export function AccountDashboard({ account, signedIn = true, diceHistory }: { account: Account; signedIn?: boolean; diceHistory?: ReactNode }) {
   const { language, t } = usePreferences();
   const locale = language === "zh" ? "zh-CN" : "en-AU";
   const shortDate = new Intl.DateTimeFormat(locale, { timeZone: "Australia/Sydney", dateStyle: "medium" });
@@ -107,7 +108,7 @@ export function AccountDashboard({ account, signedIn = true }: { account: Accoun
                 ))}
               </ul>
             )}
-            <ButtonLink href="/apple-tree#write-apple-message" variant="secondary">{t({ zh: "写下我的心声", en: "Write a message" })}</ButtonLink>
+            <ButtonLink href="/apple-tree#astrology-dice" variant="secondary">{t({ zh: "掷占星骰子", en: "Roll astrology dice" })}</ButtonLink>
           </CardContent>
         </Card>
       </div>
@@ -116,6 +117,7 @@ export function AccountDashboard({ account, signedIn = true }: { account: Accoun
         {eventRail("booked-salons", t({ zh: "已报名的沙龙", en: "My salon registrations" }), account.booked, account.bookedUnavailable, t({ zh: "暂无报名。", en: "No registrations yet." }))}
         {eventRail("all-salons", t({ zh: "所有沙龙", en: "All salons" }), account.events, account.eventsUnavailable, t({ zh: "暂无已发布的沙龙。", en: "No published salons yet." }))}
       </section>
+      {diceHistory}
       <ReadingCollections
         {...account.readings}
         signedIn={signedIn}

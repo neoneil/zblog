@@ -2,29 +2,33 @@ import { astrologyCollections } from "@/features/services/lib/astrology-collecti
 import { siteImage } from "@/lib/site-images";
 import type { LocalizedCopy } from "@/components/site/preferences-provider";
 
-export const astrologyHomePortals: { href: string; title: LocalizedCopy; description: LocalizedCopy; image: string }[] = [
+export const astrologyHomePortals: { href: string; title: LocalizedCopy; description: LocalizedCopy; action: LocalizedCopy; image: string }[] = [
   {
     href: "/astrology-readings",
     title: { zh: "占星在线测算", en: "Online Astrology Tools" },
     description: { zh: "本命星图、双人合盘、星辰命盘与生命灵数。", en: "Natal charts, synastry, stellar birth charts and numerology." },
+    action: { zh: "立即测算", en: "Calculate now" },
     image: siteImage("astrology-online"),
   },
   {
     href: "/astrology-readings/email",
     title: astrologyCollections.email.title,
     description: astrologyCollections.email.description,
+    action: { zh: "邮件咨询", en: "Request an email reading" },
     image: siteImage("home-astrology-email"),
   },
   {
     href: "/astrology-readings/voice",
     title: astrologyCollections.voice.title,
     description: astrologyCollections.voice.description,
+    action: { zh: "立即预约", en: "Book a consultation" },
     image: siteImage("home-astrology-voice"),
   },
   {
     href: "/services/astrological-forecasting-with-transits",
     title: { zh: "占星研习", en: "Astrology Courses" },
     description: { zh: "与占星师一对一学习，循序探索星盘、行星与运势。", en: "Study charts, planets and transits one-on-one with an astrologer." },
+    action: { zh: "查看课程", en: "View courses" },
     image: siteImage("home-astrology-study"),
   },
 ];

@@ -660,7 +660,7 @@ RIDER–WAITE TAROT COURSE（RECORDED SELF-STUDY）
 
 **P124**
 
-星学影苑的韦特塔罗录播课程
+星学影院的韦特塔罗录播课程
 
 **P125**
 
@@ -688,7 +688,7 @@ THOTH TAROT COURSE（RECORDED SELF-STUDY）
 
 **P133**
 
-星学影苑的透特塔罗录播课程
+星学影院的透特塔罗录播课程
 
 **P134**
 
@@ -704,7 +704,7 @@ ASTROLOGY COURSE（RECORDED SELF-STUDY）
 
 **P137**
 
-星学影苑的占星术录播课程
+星学影院的占星术录播课程
 
 **P138**
 
@@ -832,7 +832,7 @@ LIVE ASTROLOGY CONSULTATION（实时星盘咨询）· 奥秘商店
 
 **P177**
 
-RIDER–WAITE TAROT COURSE（RECORDED SELF-STUDY）· 星学影苑
+RIDER–WAITE TAROT COURSE（RECORDED SELF-STUDY）· 星学影院
 
 **P179**
 
@@ -840,7 +840,7 @@ RIDER–WAITE TAROT COURSE（RECORDED SELF-STUDY）· 星学影苑
 
 **P180**
 
-THOTH TAROT COURSE（RECORDED SELF-STUDY）· 星学影苑
+THOTH TAROT COURSE（RECORDED SELF-STUDY）· 星学影院
 
 **P182**
 
@@ -848,7 +848,7 @@ THOTH TAROT COURSE（RECORDED SELF-STUDY）· 星学影苑
 
 **P183**
 
-ASTROLOGY COURSE（RECORDED SELF-STUDY）· 星学影苑
+ASTROLOGY COURSE（RECORDED SELF-STUDY）· 星学影院
 
 **P185**
 
@@ -876,7 +876,7 @@ ADVANCED ASTROLOGY/TAROT COURSE:RECORDED SELF-STUDY+20HOURS OF ONE-TO-ONE ONLINE
 
 **P195**
 
-客户可以使用积分购买课程（星学影苑里对应的录制课程+一对一20小时在线指导）.也可以加入年度会员只享受星学影苑里的对应的录制课程。
+客户可以使用积分购买课程（星学影院里对应的录制课程+一对一20小时在线指导）.也可以加入年度会员只享受星学影院里的对应的录制课程。
 
 **P196**
 
@@ -1988,7 +1988,7 @@ ANNUAL MEMBER 年度会员1580刀
 
 **P494**
 
-享受星学影苑里三个录制课程：韦特录制播课程，透特录制播课程，占星术录制播课程，以及一次星盘在线测算，一次合盘在线测算，一次生命密码在线测算，36次塔罗在线测算，3次塔罗私人占卜通过邮件，3次60分钟实时咨询，还有有资格参加讲座/沙龙。服务有效期从注册年度会员成功的当天算起12个月。
+享受星学影院里三个录制课程：韦特录制播课程，透特录制播课程，占星术录制播课程，以及一次星盘在线测算，一次合盘在线测算，一次生命密码在线测算，36次塔罗在线测算，3次塔罗私人占卜通过邮件，3次60分钟实时咨询，还有有资格参加讲座/沙龙。服务有效期从注册年度会员成功的当天算起12个月。
 
 **P495**
 

@@ -1,6 +1,6 @@
 import type { TextFormats } from "@/lib/editorial-format";
 
-export const tarotSectionNumbers = [1, 2, 3, 4, 5] as const;
+export const tarotSectionNumbers = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 export const tarotColumnPath = "/posts/tarot-column";
 export const tarotColumnAdminPath = "/admin/tarot-column";
 export const tarotArticleId = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;

@@ -1,6 +1,6 @@
 import { shopProducts } from "@/features/services/lib/physical-products";
 import Image from "next/image";
-import { ParentingNewsletter } from "@/components/ParentingLabSection";
+import NewsletterEntry from "@/components/site/newsletter-entry";
 import HomeAstrologyPortals from "@/components/site/home-astrology-portals";
 import HomeTarotPortals from "@/components/site/home-tarot-portals";
 import ContactEntry, { CommunityEntry, ShopEntry } from "@/features/contact/components/contact-entry";
@@ -52,7 +52,7 @@ export default async function HomePage() {
               id="home-newsletter"
               className="flex w-full min-w-0 flex-col py-8 sm:py-10"
             >
-              <ParentingNewsletter />
+              <NewsletterEntry homeCard />
             </section>
           </div>
         </Container>

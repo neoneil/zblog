@@ -29,8 +29,8 @@
 
 .card {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
   height: 100%;
   overflow: hidden;
   border-color: var(--border-strong);
@@ -52,13 +52,12 @@
 
 .media {
   position: relative;
-  flex: none;
-  aspect-ratio: 2 / 1;
+  min-height: 0;
   background: var(--card-soft);
 }
 
-.contained {
-  object-fit: contain;
+.cover {
+  object-fit: cover;
 }
 
 .copy {

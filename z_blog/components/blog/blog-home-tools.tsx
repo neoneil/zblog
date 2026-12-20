@@ -13,7 +13,7 @@ const createdDate = new Intl.DateTimeFormat("zh-CN", {
 type ArticleList = { entries: BlogHomeEntry[]; error: boolean };
 
 function Links({ entries, error, showCover = false, empty }: ArticleList & { showCover?: boolean; empty: string }) {
-  const coverClass = "aspect-[10/7] w-32 shrink-0 rounded-md sm:w-44 xl:w-48";
+  const coverClass = "aspect-[10/7] w-36 max-w-[48%] shrink-0 rounded-md sm:w-52 xl:w-60";
 
   return (
     <>
@@ -29,7 +29,7 @@ function Links({ entries, error, showCover = false, empty }: ArticleList & { sho
                 {showCover && (
                   entry.cover ? (
                     // eslint-disable-next-line @next/next/no-img-element -- Existing article covers may use external image URLs.
-                    <img src={entry.cover} alt="" loading="lazy" className={`${coverClass} object-cover`} />
+                    <img src={entry.cover} alt="" loading="lazy" className={`${coverClass} bg-[var(--card-muted)] object-contain`} />
                   ) : <PostCoverPlaceholder className={`${coverClass} text-xs`} />
                 )}
                 <span className="min-w-0 break-words">

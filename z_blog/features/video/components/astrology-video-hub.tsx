@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowRight, ExternalLink, Film, Play } from "lucide-react";
-import { productHref, videoCourses } from "@/features/services/lib/catalog";
+import { productHref, type Product } from "@/features/services/lib/catalog";
 import { ButtonLink } from "@/components/ui/button";
 import { usePreferences } from "@/components/site/preferences-provider";
 import archiveStyles from "@/features/thoth/components/knowledge-entries.module.css";
@@ -22,33 +22,33 @@ const modules = [
     alt: { zh: "让我们再死一次小说影像", en: "Let Us Die Once More story videos" },
     category: "ASTROLOGY STORIES",
     title: { zh: "星尘物语", en: "STARDUST STORIES" },
-    description: { zh: "从星象与塔罗的象征出发，进入小说影像，让故事成为理解命运与自我的另一种视角。", en: "Explore novel videos inspired by astrology and tarot symbolism, where stories offer another perspective on fate and the self." },
+    description: { zh: "循着星象与塔罗的象征，走进一个关于命运、情感与成长的幻想世界。愿你在别人的故事里，看见自己的影子，在命运的迷雾中，找到属于自己的方向。，进入小说影像，让故事成为理解命运与自我的另一种视角。", en: "Explore novel videos inspired by astrology and tarot symbolism, where stories offer another perspective on fate and the self." },
     action: { zh: "探索小说视频", en: "Explore Novel Videos" },
     href: "/tarot-novel", external: false,
   },
-  ...videoCourses.map((course) => ({
+] as const;
+
+export default function AstrologyVideoHub({ courses }: { courses: Product[] }) {
+  const { t } = usePreferences();
+  const entries = [...modules, ...courses.map((course) => ({
     id: course.id,
     image: course.image,
     alt: course.title,
     title: course.title,
-    description: course.intro,
+    description: course.subtitle ?? course.intro,
     action: { zh: "查看课程", en: "View course" },
     href: productHref(course),
     external: false,
-  })),
-] as const;
-
-export default function AstrologyVideoHub() {
-  const { t } = usePreferences();
+  }))];
   return (
     <main className="min-h-screen bg-[var(--bg)] text-[var(--text-soft)]">
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <header className="mb-10 max-w-2xl">
           <h1 className="text-3xl font-semibold leading-tight text-[var(--archive-heading)] sm:text-4xl">{t({ zh: "星学影院", en: "LEARNING VIDEOS" })}</h1>
-          <p className={`${archiveStyles.subtitle} mt-3`}>{t({ zh: "探索星辰，读懂自己。", en: "Explore the Stars. Discover Yourself." })}</p>
+          <p className={`${archiveStyles.subtitle} mt-3`}>{t({ zh: "看见星辰的奥秘，读懂内心的宇宙。", en: "Discover the mysteries of the stars. Understand the universe within." })}</p>
         </header>
         <div className="divide-y divide-[var(--border)]">
-          {modules.map((item, index) => {
+          {entries.map((item, index) => {
             return (
               <section key={item.id} aria-labelledby={item.id} className="grid gap-6 py-8 first:pt-0 sm:py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-center md:gap-12">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--card)]">

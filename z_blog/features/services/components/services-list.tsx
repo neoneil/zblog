@@ -12,6 +12,7 @@ import { usePreferences } from "@/components/site/preferences-provider";
 import { Select } from "@/components/ui/select";
 import {
   selectProducts,
+  videoCourseSlugs,
   products,
   type Product,
   type ProductFilter,
@@ -81,6 +82,14 @@ export default function ServicesList({
   const remaining = showFeaturedRows
     ? selected.filter(({ id }) => !featuredRows.some((row) => row.includes(id)))
     : selected;
+  const online = remaining.filter((product) => product.category !== "physical");
+  if (showFeaturedRows) {
+    const courses = videoCourseSlugs.flatMap((slug) => online.filter((product) => product.slug === slug));
+    const ordinary = online.filter((product) => !courses.includes(product));
+    const creativeVoice = ordinary.findIndex(({ id }) => id === "digital-00000000-0000-4000-8001-000000000015");
+    const insertAt = creativeVoice < 0 ? ordinary.length : creativeVoice + 1;
+    online.splice(0, online.length, ...ordinary.slice(0, insertAt), ...courses, ...ordinary.slice(insertAt));
+  }
   const content = (
     <>
       <SiteBanner name="shop-hero" className="mb-6" />
@@ -199,9 +208,7 @@ export default function ServicesList({
             );
           })}
           <div className={styles.onlineGrid}>
-            {remaining
-              .filter((product) => product.category !== "physical")
-              .map((product) => (
+            {online.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
           </div>
