@@ -12,7 +12,7 @@ export function PlantSeed({ rollId, report, plantedId }: { rollId: string; repor
   const [planted, setPlanted] = useState(plantedId);
   const [failed, setFailed] = useState(false);
   if (!readGardenReport(report)) return null;
-  if (planted) return <ButtonLink href={`#stellar-apple-${planted}`}>{t({ zh: "已种下 · 查看我的苹果", en: "Planted · See my apple" })}</ButtonLink>;
+  if (planted) return <ButtonLink href={`/apple-tree#stellar-apple-${planted}`}>{t({ zh: "已种下 · 查看我的苹果", en: "Planted · See my apple" })}</ButtonLink>;
   return (
     <div>
       <Button disabled={pending} onClick={() => start(async () => {

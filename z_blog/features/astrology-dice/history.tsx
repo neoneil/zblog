@@ -37,7 +37,7 @@ export function DiceHistory({ records, unavailable }: { records: DiceRecord[]; u
     <section id="astrology-dice-history" aria-labelledby="dice-history-title" className="scroll-mt-24 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="dice-history-title" className="text-2xl font-semibold">{t({ zh: "占星骰子记录", en: "Astrology dice history" })}</h2>
-        <ButtonLink href="/apple-tree#astrology-dice" variant="secondary">{t({ zh: "掷占星骰子", en: "Roll astrology dice" })}</ButtonLink>
+        <ButtonLink href="/heart-dice#astrology-dice" variant="secondary">{t({ zh: "掷占星骰子", en: "Roll astrology dice" })}</ButtonLink>
       </div>
       {unavailable && <p role="status">{t({ zh: "暂时无法读取占星骰子记录。", en: "Astrology dice history is temporarily unavailable." })}</p>}
       {error && <p role="alert" className="text-[var(--danger)]">{t({ zh: "删除失败，请稍后重试。", en: "Could not delete this record. Try again later." })}</p>}

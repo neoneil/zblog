@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import cardEffects from "@/features/stella/components/card-effects.module.css";
 import groups from "./data.json";
 
 const icons = ["🌧️", "⛈️", "☁️", "🔥", "🌫️", "🌷", "☀️", "🌅", "🌙"];
@@ -17,10 +18,9 @@ export default function Weather() {
 
   return (
     <div id="weather" className="mx-auto max-w-5xl scroll-mt-24">
-      <header className="mt-4 rounded-3xl border border-white/15 bg-[radial-gradient(ellipse_at_top,#65455f,#261c38_72%)] px-6 py-14 text-center text-[#f9eadb] sm:py-20">
-        <p className="mb-3 text-sm tracking-wide text-[#efcb98]">Little Bear’s 78 Inner Skies</p>
+      <header className="mt-4 px-2 py-5 text-center sm:py-8">
         <h2 className="text-3xl font-bold !text-[#fff2dd] sm:text-5xl">小熊的78种心灵天气</h2>
-        <p className="mt-4 !text-[#f9eadb]">心有阴晴，皆有星光。</p>
+        <p className="mt-4 !text-[#f9eadb]">每一种情绪，都有属于自己的天空。</p>
       </header>
       <section className="mt-8" aria-labelledby="weather-categories">
         <h2 id="weather-categories" className="mb-4 text-xl font-semibold">今天，你的心情更接近哪一类？</h2>
@@ -28,7 +28,7 @@ export default function Weather() {
           {groups.map(({ zh, en, items }, index) => (
             <button key={zh} type="button" aria-pressed={category === index}
               onClick={() => { setCategory(index); setMood(null); }}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-left transition hover:border-[var(--primary)] aria-pressed:border-[var(--primary)] aria-pressed:bg-[var(--bg-soft)] sm:p-5">
+              className={`${cardEffects.glow} rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-left aria-pressed:border-[var(--primary)] aria-pressed:bg-[var(--bg-soft)] sm:p-5`}>
               <span aria-hidden="true" className="mb-2 block text-xl">{icons[index]}</span>
               <span className="block font-semibold">{zh}</span>
               <span className="mt-1 block text-xs text-[var(--text-soft)]">{en} · {items.length} 种感受</span>
@@ -41,7 +41,7 @@ export default function Weather() {
           <h2 id="weather-moods" className="mb-4 text-xl font-semibold">选择最贴近你的感受</h2>
           <div className="flex flex-wrap gap-2">
             {group.items.map((item) => (
-              <Button key={item.id} type="button" variant="secondary" aria-haspopup="dialog"
+              <Button key={item.id} type="button" variant="secondary" className={cardEffects.glow} aria-haspopup="dialog"
                 onClick={() => { setMood(item.id); dialog.current?.showModal(); }}>
                 {item.mood}
               </Button>
@@ -59,7 +59,7 @@ export default function Weather() {
                 <h2 id="weather-result" className="text-2xl font-bold">{result.icon} {result.weather}</h2>
                 <p className="mt-1 text-sm text-[var(--text-soft)]">{result.english}</p>
               </div>
-              <form method="dialog"><Button type="submit" variant="ghost">关闭</Button></form>
+              <form method="dialog"><Button type="submit" variant="ghost" className={`${cardEffects.glow} border border-transparent`}>关闭</Button></form>
             </div>
             <h3 className="mb-2 font-semibold">今日内心天气预报</h3>
             <p className="leading-8">{result.forecast}</p>

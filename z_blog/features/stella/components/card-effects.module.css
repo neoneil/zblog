@@ -3,7 +3,7 @@
 }
 .glow:hover,
 .glow:focus-visible {
-  border-color: var(--explore-accent);
+  border-color: var(--explore-accent, var(--primary));
   box-shadow: 0 0 20px var(--button-glow);
 }
 @media (prefers-reduced-motion: reduce) {

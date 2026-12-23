@@ -107,13 +107,13 @@ export default function DiceExperience({ signedIn, initial, dignity, planted }: 
   return (
     <section id="astrology-dice" className="scroll-mt-24 overflow-hidden rounded-3xl border border-[#b8915d]/45 bg-[#281c37] p-5 text-[#f7e6cf] sm:p-9" aria-labelledby="astrology-dice-title">
       <header className="text-center">
-        <h1 id="astrology-dice-title" className="text-3xl font-semibold !text-[#edc891] sm:text-4xl">{t({ zh: "占星骰子", en: "Astrology Dice" })}</h1>
-        <p className="mt-3 !text-[#f7e6cf]">{t({ zh: "带着一个问题，掷出星体、星座和宫位。", en: "Bring a question and roll a planet, a sign and a house." })}</p>
+        <h1 id="astrology-dice-title" className="text-3xl font-semibold !text-[#edc891] sm:text-4xl">{t({ zh: "心骰寻答案", en: "Heart Dice" })}</h1>
+        <p className="mt-3 !text-[#f7e6cf]">{t({ zh: "三颗星骰，万千可能。", en: "Three Cosmic Dice, Endless Possibilities." })}</p>
       </header>
       <DieScene values={values} rolling={busy === "roll"} />
       {!signedIn ? (
         <div className="text-center">
-          <ButtonLink href="/login?next=%2Fapple-tree%23astrology-dice"
+          <ButtonLink href="/login?next=%2Fheart-dice%23astrology-dice"
             className="bg-[#e7c49b] text-[#30203f]">{t({ zh: "登录后掷骰", en: "Sign in to roll" })}</ButtonLink>
           {status === "unavailable" && <p role="status" className="mt-3">{t(statusCopy.unavailable)}</p>}
         </div>

@@ -19,6 +19,7 @@ export async function plantStellarSeed(rollId: string): Promise<{ ok: boolean; i
   const { data, error } = await createAdminClient().rpc("plant_stellar_seed", { p_user: user.id, p_roll: rollId });
   if (error || typeof data !== "string") return { ok: false };
   refresh();
+  revalidatePath("/heart-dice");
   return { ok: true, id: data };
 }
 

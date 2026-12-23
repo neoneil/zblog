@@ -1,38 +1,39 @@
 .content {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 50%;
-  padding: 8px;
+  padding: 16px 12px 18px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
 }
 .content h1.title {
   margin: 0;
-  font-size: 16px;
+  font-size: clamp(20px, 4vw, 26px);
   line-height: 1.2;
   color: var(--title-ink-dark) !important;
   overflow-wrap: anywhere;
 }
 .motto {
   margin: 0;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--subtitle-ink-dark);
 }
 .actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 20rem);
+  margin-inline: auto;
   gap: 6px;
 }
 .actions > a,
 .actions > button {
+  min-width: 0;
+  max-width: 100%;
   height: auto;
   min-height: 44px;
-  padding: 5px;
-  font-size: 10px;
+  padding: 5px 8px;
+  font-size: 13px;
   line-height: 1.4;
   white-space: normal;
   color: var(--title-ink-dark);
@@ -43,16 +44,22 @@
   background: var(--home-hero-button-hover);
   box-shadow: 0 0 20px var(--navigation-glow);
 }
-@media (min-width: 640px) {
-  .content { padding: 24px; gap: 20px; }
-  .content h1.title { font-size: 28px; }
-  .motto { font-size: 16px; }
-  .actions { gap: 12px; }
-  .actions > a, .actions > button { min-height: 56px; font-size: 14px; padding: 10px; }
+@media (min-width: 768px) {
+  .content {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 50%;
+    padding: 16px clamp(16px, 3vw, 32px) 30px;
+    gap: clamp(10px, 1.6vw, 18px);
+  }
+  .content h1.title { font-size: clamp(26px, 3.6vw, 40px); }
+  .motto { font-size: clamp(12px, 1.6vw, 18px); }
+  .actions { gap: 8px; }
+  .actions > a, .actions > button { font-size: clamp(13px, 1.4vw, 16px); }
 }
-@media (min-width: 1024px) {
-  .content { padding: 48px; gap: 24px; }
-  .content h1.title { font-size: 40px; }
-  .motto { font-size: 20px; }
-  .actions > a, .actions > button { font-size: 16px; }
+@media (min-width: 1200px) {
+  .content { padding: 24px 48px 54px; gap: 20px; }
+  .content h1.title { font-size: 44px; }
+  .actions { gap: 12px; }
+  .actions > a, .actions > button { min-height: 48px; }
 }

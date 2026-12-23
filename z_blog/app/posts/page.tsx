@@ -1,3 +1,4 @@
+import { tarotColumnGold } from "@/lib/tarot-column";
 import Image from "next/image";
 import { siteImage, siteImages } from "@/lib/site-images";
 import { BlogCategoryGrid } from "@/components/blog/blog-category-grid";
@@ -54,7 +55,7 @@ function TarotColumn() {
         className="block h-auto w-full"
       />
       <div className="space-y-3 bg-[#21152e] px-6 py-6 text-[#fff3da] md:absolute md:inset-y-0 md:left-0 md:flex md:w-2/3 md:flex-col md:items-start md:justify-center md:bg-transparent md:bg-gradient-to-r md:from-[#21152e]/95 md:via-[#21152e]/80 md:to-transparent md:px-8 lg:px-12">
-        <p className="text-sm font-semibold text-[#f2ce95]">王牌专栏 系列连载</p>
+        <p className={`text-sm font-semibold ${tarotColumnGold}`}>王牌专栏 系列连载</p>
         <h2 className="text-2xl font-semibold leading-tight lg:text-4xl">78张塔罗，78个人性的秘密</h2>
         <p className="text-sm leading-relaxed lg:text-base">
           每一张塔罗牌，都是一面人性的镜子。

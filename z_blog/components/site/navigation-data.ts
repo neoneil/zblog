@@ -45,7 +45,7 @@ export const siteNavigation: NavigationEntry[] = [
     id: "celestial", label: { en: "CELESTIAL INSIGHTS", zh: "星象与天机" }, children: [
       { label: { en: "STELLAR EXPLORER", zh: "星象天机" }, href: "/categories/understanding-children" },
       { label: { en: "ZODIAC SIGNS", zh: "黄道十二宫" }, href: "/stella/zodiac" },
-      { label: { en: "HOROSCOPES", zh: "星辰运势" }, href: "/stella/horoscope" },
+      { label: { en: "HOROSCOPES", zh: "星座运势" }, href: "/stella/horoscope" },
       { label: { en: "LEARNING VIDEOS", zh: "星学影院" }, href: "/parentinglab/healingdaily/videos?category=general" },
     ],
   },

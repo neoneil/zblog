@@ -51,6 +51,7 @@ export type OpenAIChartJson = {
   };
   planets: ChartPointJson[];
   angles: ChartPointJson[];
+  supplementalPoints?: ChartPointJson[];
   houses: Array<{
     house: number;
     cuspDegrees: number;
@@ -401,6 +402,34 @@ function buildOpenAIJson(form: BirthForm, horoscope: unknown): OpenAIChartJson {
     };
   });
 
+  const celestialPoints = getRecord(horoscopeRecord.CelestialPoints);
+  const supplementalPoints: ChartPointJson[] = [];
+  function addSupplementalPoint(key: string, label: string, labelZh: string, value: unknown) {
+    if (typeof value !== "number" || !Number.isFinite(value)) return;
+    const absoluteDegrees = normalizeDegrees(value);
+    supplementalPoints.push({
+      key, label, labelZh, absoluteDegrees, ...signFromDegrees(absoluteDegrees),
+      house: findHouseForDegree(houseCusps, absoluteDegrees),
+    });
+  }
+
+  for (const [key, label, labelZh] of [
+    ["northnode", "North Node", "北交点"],
+    ["southnode", "South Node", "南交点"],
+    ["lilith", "Black Moon Lilith", "黑月莉莉丝"],
+  ]) {
+    addSupplementalPoint(key, label, labelZh, getPathValue(celestialPoints[key], ["ChartPosition", "Ecliptic", "DecimalDegrees"]));
+  }
+
+  const ascendant = angles.find(({ key }) => key === "ascendant");
+  const sun = planets.find(({ key }) => key === "sun");
+  const moon = planets.find(({ key }) => key === "moon");
+  if (ascendant && sun && moon) {
+    const isDayChart = normalizeDegrees(sun.absoluteDegrees - ascendant.absoluteDegrees) >= 180;
+    const distance = moon.absoluteDegrees - sun.absoluteDegrees;
+    addSupplementalPoint("fortune", "Part of Fortune", "福点", ascendant.absoluteDegrees + (isDayChart ? distance : -distance));
+  }
+
   const rawAspects = horoscopeRecord.Aspects;
   const aspectsRecord = getRecord(rawAspects);
   const aspectsSource = aspectsRecord.all ?? rawAspects ?? [];
@@ -470,12 +499,27 @@ function buildOpenAIJson(form: BirthForm, horoscope: unknown): OpenAIChartJson {
     },
     planets,
     angles,
+    supplementalPoints,
     houses,
     aspects,
   };
 }
 
+export function validateBirthDate({ year, month, day }: Pick<BirthForm, "year" | "month" | "day">, today = new Date()) {
+  if (!Number.isInteger(year) || year < 1 || year > today.getFullYear()) return "year";
+  if (!Number.isInteger(month) || month < 1 || month > 12) return "month";
+  if (!Number.isInteger(day) || day < 1 || day > 31) return "day";
+
+  const date = new Date(0);
+  date.setHours(0, 0, 0, 0);
+  date.setFullYear(year, month - 1, day);
+  if (date.getMonth() !== month - 1 || date.getDate() !== day) return "day";
+  if (date > today) return "future";
+  return null;
+}
+
 export async function calculateNatalChart(form: BirthForm): Promise<OpenAIChartJson> {
+  if (validateBirthDate(form)) throw new RangeError("出生日期无效。");
   const lib = await import("circular-natal-horoscope-js") as HoroscopeModule;
   if (!lib.Origin || !lib.Horoscope) throw new Error("星盘数据计算库加载失败。");
   const origin = new lib.Origin({

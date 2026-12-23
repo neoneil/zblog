@@ -1,4 +1,4 @@
-import { readWithTextFormats } from "@/lib/read-text-formats";
+import { readWithTarotSubtitle, readWithTextFormats } from "@/lib/read-text-formats";
 import { FormattedText } from "@/components/editorial/formatted-text";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,19 +6,19 @@ import { PageSection, PageShell } from "@/components/site/page-shell";
 import { ButtonLink } from "@/components/ui/button";
 import { siteImage, siteImages } from "@/lib/site-images";
 import { createClient } from "@/lib/supabase/server";
-import { tarotColumnPath, type TarotArticle } from "@/lib/tarot-column";
+import { tarotCardTitleFormats, tarotColumnGold, tarotColumnPath, type TarotArticle } from "@/lib/tarot-column";
 
 export const metadata = { title: "王牌专栏" };
 
 export default async function TarotColumnPage() {
   const supabase = await createClient();
-  const { data, error } = await readWithTextFormats((includeFormats) => supabase.from("tarot_column_articles")
-    .select(includeFormats ? "id,title,text_formats" : "id,title")
+  const { data, error } = await readWithTarotSubtitle((includeSubtitle) => readWithTextFormats((includeFormats) => supabase.from("tarot_column_articles")
+    .select(`id,title${includeSubtitle ? ",subtitle" : ""}${includeFormats ? ",text_formats" : ""}`)
     .eq("status", "published")
     .order("series_order", { ascending: true, nullsFirst: false })
     .order("created_at", { ascending: true })
     .order("id")
-    .overrideTypes<Pick<TarotArticle, "id" | "title" | "text_formats">[], { merge: false }>());
+    .overrideTypes<Pick<TarotArticle, "id" | "title" | "subtitle" | "text_formats">[], { merge: false }>()));
   const image = siteImages["tarot-column"];
 
   return (
@@ -38,9 +38,14 @@ export default async function TarotColumnPage() {
           {data?.map((article) => (
             <li key={article.id}>
               <Link href={`${tarotColumnPath}/${article.id}`}
-                className="flex h-full items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 font-semibold transition hover:border-[var(--primary)] hover:text-[var(--primary)]">
-                <span><FormattedText text={article.title} ranges={article.text_formats?.title} /></span>
-                <span aria-hidden="true">→</span>
+                className="flex h-full items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 transition hover:border-[var(--primary)]">
+                <div className="min-w-0 space-y-1 [overflow-wrap:anywhere]">
+                  <span className={`block text-lg font-semibold leading-snug sm:text-xl ${tarotColumnGold}`}>
+                    <FormattedText text={article.title} ranges={tarotCardTitleFormats(article.text_formats?.title)} />
+                  </span>
+                  {article.subtitle?.trim() && <p className="text-sm leading-relaxed !text-white">{article.subtitle}</p>}
+                </div>
+                <span aria-hidden="true" className="shrink-0">→</span>
               </Link>
             </li>
           ))}

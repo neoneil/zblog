@@ -71,6 +71,10 @@ export function TarotColumnForm({ article }: { article?: TarotArticle }) {
       <fieldset disabled={busy} className="min-w-0 space-y-5">
         <EditorialTextEditor required name="title" label="文章标题" defaultValue={article?.title}
           ranges={article?.text_formats?.title} className={fieldClass} />
+        <label className="block space-y-2">
+          <span>副标题（可选）</span>
+          <input name="subtitle" defaultValue={article?.subtitle ?? ""} className={fieldClass} />
+        </label>
         {tarotSectionNumbers.map((number) => {
           const section = article?.sections[number - 1];
           return (

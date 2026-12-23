@@ -1,4 +1,5 @@
 export const siteImages = {
+  "daxiong-natal-sample": { id: "7c7acfa866a7616c508f391e", width: 380, height: 538 },
   "salons": { id: "736ae72af248e489f2f5960b", width: 1254, height: 1254 },
   "about": { id: "40247f2c887a685ec654924d", width: 1983, height: 793 },
   "astrology": { id: "8d26a764286f6cbeeefa6d73", width: 1536, height: 1024 },
@@ -24,6 +25,8 @@ export const siteImages = {
   "natal-chart": { id: "b3cecd2d4b19e69ded6ad674", width: 1774, height: 887 },
   "tree-of-life": { id: "e4b592ea72fc5f87b37a76c2", width: 1536, height: 1024 },
   "numerology": { id: "352a0fac622aad8a0fe95c7c", width: 1774, height: 887 },
+  "weather-hero": { id: "7674c2090e48c56c2c095ccf", width: 2172, height: 724 },
+  "heart-dice-hero": { id: "cfc5992800857a6212b59a7b", width: 2172, height: 724 },
   "apple-tree-hero": { id: "9fd655ef1f8a6216658d76a6", width: 1983, height: 793 },
   "archive": { id: "b124c5915052d7afd325c606", width: 1672, height: 941 },
   "esoteric-library": { id: "ce4aa40f854c16e6f0b6824d", width: 1536, height: 1024 },

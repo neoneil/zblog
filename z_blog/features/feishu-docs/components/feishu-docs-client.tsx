@@ -21,6 +21,14 @@ type FeishuDocsClientProps = {
   categories: string[];
 };
 
+const courtCategory = "宫廷牌";
+
+function matchesCategory(document: FeishuDoc, category: string) {
+  if (category === "全部") return true;
+  if (category === courtCategory) return /^(权杖|圣杯|宝剑|星币)(侍从|骑士|皇后|国王)$/.test(document.cardName);
+  return document.category === category;
+}
+
 function getCategoryLabel(category: string) {
   if (category === "大牌") return "Major Arcana";
   if (category.startsWith("小牌")) return "Minor Arcana";
@@ -36,7 +44,7 @@ export function FeishuDocsClient({
   categories,
 }: FeishuDocsClientProps) {
   const { t, language } = usePreferences();
-  const categoryLabel = (category: string) => language === "zh" ? category : ({ "全部": "All", "大牌": "Major Arcana", "小牌-火": "Minor Arcana · Fire", "小牌-水": "Minor Arcana · Water", "小牌-风": "Minor Arcana · Air", "小牌-土": "Minor Arcana · Earth" }[category] ?? getCategoryLabel(category));
+  const categoryLabel = (category: string) => language === "zh" ? category : ({ "全部": "All", [courtCategory]: "Court Cards", "大牌": "Major Arcana", "小牌-火": "Minor Arcana · Fire", "小牌-水": "Minor Arcana · Water", "小牌-风": "Minor Arcana · Air", "小牌-土": "Minor Arcana · Earth" }[category] ?? getCategoryLabel(category));
   const documentTitle = (doc: FeishuDoc) => {
     const clean = (value: string) => value.replace(/^[\d\s]+/, "").replace(/[✅️*]/g, "").trim();
     return language === "zh" ? doc.title : doc.titleEn ?? tarotDeck.find((card) => clean(card.nameCn) === clean(doc.cardName) || clean(card.nameCn) === clean(doc.title))?.name ?? doc.title;
@@ -45,11 +53,10 @@ export function FeishuDocsClient({
   const [activeCategory, setActiveCategory] = useState("全部");
   const contentScrollRef = useRef<HTMLDivElement>(null);
 
-  const filteredDocuments = useMemo(() => {
-    if (activeCategory === "全部") return documents;
-
-    return documents.filter((document) => document.category === activeCategory);
-  }, [activeCategory, documents]);
+  const filteredDocuments = useMemo(
+    () => documents.filter((document) => matchesCategory(document, activeCategory)),
+    [activeCategory, documents],
+  );
 
   const activeDocument =
     filteredDocuments.find((document) => document.id === activeId) ??
@@ -93,20 +100,18 @@ export function FeishuDocsClient({
           </CardHeader>
 
           <CardContent className="space-y-4 p-4">
-            <div className="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap">
-              {["全部", ...categories].map((category) => (
+            <div className="flex flex-wrap gap-2 pb-1">
+              {["全部", ...categories, courtCategory].map((category) => (
                 <Button
                   key={category}
                   type="button"
                   variant={activeCategory === category ? "primary" : "secondary"}
+                  aria-pressed={activeCategory === category}
                   size="sm"
                   className="shrink-0"
                   onClick={() => {
                     setActiveCategory(category);
-                    const nextDocument =
-                      category === "全部"
-                        ? documents[0]
-                        : documents.find((document) => document.category === category);
+                    const nextDocument = documents.find((document) => matchesCategory(document, category));
 
                     if (nextDocument) setActiveId(nextDocument.id);
                   }}

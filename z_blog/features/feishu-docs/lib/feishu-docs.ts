@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { parseEnv } from "node:util";
 import { createHash } from "node:crypto";
 import {
   GetObjectCommand,
@@ -9,7 +10,6 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 const DOCS_ROOT = path.join(process.cwd(), "public", "飞书文档");
-const R2_BUCKET = process.env.CLOUDFLARE_R2_BUCKET ?? "videos";
 const R2_PREFIX = "video/澳洲网站版知识库/";
 const KNOWLEDGE_ROOT = "网站版知识库";
 const SIGNED_URL_TTL = 60 * 60;
@@ -62,16 +62,19 @@ export type FeishuDocsData = {
   missingImages: number;
 };
 
-function getR2Client() {
-  const endpoint = process.env.CLOUDFLARE_R2_S3_API_ENDPOINT;
-  const accessKeyId = process.env.CLOUDFLARE_R2_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY;
+async function getR2Client() {
+  const env = process.env.NODE_ENV === "development"
+    ? parseEnv(await fs.readFile(".env.r2-target.local", "utf8"))
+    : process.env;
+  const endpoint = env.CLOUDFLARE_R2_S3_API_ENDPOINT;
+  const accessKeyId = env.CLOUDFLARE_R2_ACCESS_KEY_ID;
+  const secretAccessKey = env.CLOUDFLARE_R2_SECRET_ACCESS_KEY;
 
   if (!endpoint || !accessKeyId || !secretAccessKey) {
     throw new Error("Missing Cloudflare R2 S3 environment variables.");
   }
 
-  return new S3Client({
+  const client = new S3Client({
     region: "auto",
     endpoint,
     forcePathStyle: true,
@@ -80,6 +83,7 @@ function getR2Client() {
       secretAccessKey,
     },
   });
+  return { client, bucket: env.CLOUDFLARE_R2_BUCKET ?? "videos" };
 }
 
 function isImageKey(key: string) {
@@ -166,14 +170,14 @@ async function listMarkdownFiles(directory: string): Promise<string[]> {
 }
 
 async function listR2Images() {
-  const client = getR2Client();
+  const { client, bucket } = await getR2Client();
   const objects: { key: string; size: number }[] = [];
   let continuationToken: string | undefined;
 
   do {
     const result = await client.send(
       new ListObjectsV2Command({
-        Bucket: R2_BUCKET,
+        Bucket: bucket,
         Prefix: R2_PREFIX,
         ContinuationToken: continuationToken,
       }),
@@ -198,7 +202,7 @@ async function listR2Images() {
       signedUrl: await getSignedUrl(
         client,
         new GetObjectCommand({
-          Bucket: R2_BUCKET,
+          Bucket: bucket,
           Key: object.key,
           ResponseContentType: getContentType(object.key),
         }),

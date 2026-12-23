@@ -108,7 +108,7 @@ export function AccountDashboard({ account, signedIn = true, diceHistory }: { ac
                 ))}
               </ul>
             )}
-            <ButtonLink href="/apple-tree#astrology-dice" variant="secondary">{t({ zh: "掷占星骰子", en: "Roll astrology dice" })}</ButtonLink>
+            <ButtonLink href="/heart-dice#astrology-dice" variant="secondary">{t({ zh: "掷占星骰子", en: "Roll astrology dice" })}</ButtonLink>
           </CardContent>
         </Card>
       </div>

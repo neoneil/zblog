@@ -5,6 +5,10 @@
 - If the current branch is not `neo-backend`, immediately notify the user and pause project code changes. Do not automatically switch branches or modify another contributor's branch.
 - Work on a different branch only when the user explicitly requests it.
 
+## Responsive Styling
+
+- For UI styling changes, check relevant pages at phone, tablet (including iPad), and desktop widths. Check both site languages when text affects the layout. Verify that text and controls fit without clipping or horizontal overflow.
+
 ## Cloudflare R2
 
 - For all new image uploads performed by the agent, use the client's R2 videos bucket via .env.r2-target.local, including shop images. Existing shop images and its admin upload implementation stay as configured unless the user requests a change.

@@ -1,4 +1,8 @@
 "use client";
+import Image from "next/image";
+import { Download, FileText } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
+import { siteImage } from "@/lib/site-images";
 import { readingFetch } from "@/features/billing/lib/reading-fetch";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -7,8 +11,10 @@ import type { AiAccessStatus } from "@/features/billing/lib/types";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { astroCopy, astroConsultationZh } from "./copy";
 import styles from "./astrology.module.css";
+import { CompleteNatalReport } from "./complete-natal-report";
+import type { NatalReport } from "@/lib/astrology/natal-report";
 import { NatalWheelCN } from "./natal-wheel-cn-v3";
-import { calculateNatalChart, DEFAULT_FORM, HOUSE_SYSTEM_ZH, ZODIAC_ZH, isRecord, type BirthForm, type ChartPointJson, type OpenAIChartJson } from "@/lib/astrology/natal-chart";
+import { calculateNatalChart, DEFAULT_FORM, HOUSE_SYSTEM_ZH, ZODIAC_ZH, isRecord, validateBirthDate, type BirthForm, type ChartPointJson, type OpenAIChartJson } from "@/lib/astrology/natal-chart";
 
 type CalculationState = {
   chartJson: OpenAIChartJson | null;
@@ -64,7 +70,18 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
   const { t, language } = usePreferences();
   const tr = (value: string) => language === "zh" ? astroConsultationZh[value] ?? value : astroCopy[value] ?? value;
   const [mounted, setMounted] = useState(false);
-  const [form, setForm] = useState<BirthForm>(DEFAULT_FORM);
+  const [form, setForm] = useState(DEFAULT_FORM);
+  const [birthDate, setBirthDate] = useState({
+    year: String(DEFAULT_FORM.year), month: String(DEFAULT_FORM.month), day: String(DEFAULT_FORM.day),
+  });
+  const [dateError, setDateError] = useState<"required" | ReturnType<typeof validateBirthDate>>(null);
+  const dateErrors = {
+    required: { zh: "请填写完整的出生年月日。", en: "Enter your full date of birth." },
+    year: { zh: "出生年须为 1 到今年之间的整数。", en: "Enter a birth year from 1 to the current year." },
+    month: { zh: "出生月须为 1 到 12。", en: "Enter a birth month from 1 to 12." },
+    day: { zh: "该月没有这一天，请检查日期和闰年。", en: "Enter a valid day for this month and year." },
+    future: { zh: "出生日期不能晚于今天。", en: "The date of birth cannot be in the future." },
+  };
   const [submittedForm, setSubmittedForm] = useState<BirthForm>(DEFAULT_FORM);
   const [calcState, setCalcState] = useState<CalculationState>({
     chartJson: null,
@@ -78,6 +95,9 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
 
   const [userQuestion, setUserQuestion] = useState("");
   const [reading, setReading] = useState("");
+  const [fullReport, setFullReport] = useState<{
+    chart: OpenAIChartJson; report: NatalReport; language: "zh" | "en"; question: string;
+  } | null>(null);
   const [readingLoading, setReadingLoading] = useState(false);
   const [readingError, setReadingError] = useState<string | null>(null);
   const [dailyLimitReached, setDailyLimitReached] = useState(
@@ -226,6 +246,7 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
     setReadingLoading(true);
     setReadingError(null);
     setReading("");
+    setFullReport(null);
 
     try {
       const res = await readingFetch("/api/astroplate", {question:userQuestion,language,chartJson});
@@ -240,7 +261,8 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
         throw new Error(data?.error || tr("AI 解读生成失败。"));
       }
 
-      setReading(data?.reading || tr("暂时没有生成解读。"));
+      if (data?.report) setFullReport({ chart: chartJson, report: data.report, language, question: userQuestion.trim() });
+      setReading(data?.report?.summary || data?.reading || tr("暂时没有生成解读。"));
       if (!accessStatus.isAdmin && (accessStatus.remainingReadings??0)<=1) {
         setDailyLimitReached(true);
       }
@@ -301,53 +323,33 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
                 />
               </Field>
 
-              <div className="grid grid-cols-3 gap-4">
-                <Field label={tr("出生年")}>
-                  <input
-                    className={INPUT_CLASS}
-                    type="number"
-                    value={form.year}
-                    onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        year: Number(e.target.value),
-                      }))
-                    }
-                  />
-                </Field>
-
-                <Field label={tr("出生月")}>
-                  <input
-                    className={INPUT_CLASS}
-                    type="number"
-                    min={1}
-                    max={12}
-                    value={form.month}
-                    onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        month: Number(e.target.value),
-                      }))
-                    }
-                  />
-                </Field>
-
-                <Field label={tr("出生日")}>
-                  <input
-                    className={INPUT_CLASS}
-                    type="number"
-                    min={1}
-                    max={31}
-                    value={form.day}
-                    onChange={(e) =>
-                      setForm((prev) => ({
-                        ...prev,
-                        day: Number(e.target.value),
-                      }))
-                    }
-                  />
-                </Field>
+              <div className="grid grid-cols-3 gap-2 sm:gap-4">
+                {([
+                  ["year", "出生年", 4],
+                  ["month", "出生月", 2],
+                  ["day", "出生日", 2],
+                ] as const).map(([key, label, limit]) => (
+                  <Field key={key} label={tr(label)}>
+                    <input
+                      className={`${INPUT_CLASS} min-w-0 px-2 sm:px-4`}
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={limit}
+                      required
+                      value={birthDate[key]}
+                      aria-invalid={dateError === key || (dateError === "required" && !birthDate[key]) || dateError === "future"}
+                      aria-describedby={dateError ? "astroplate-date-error" : undefined}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        if (!/^\d*$/.test(value)) return;
+                        setBirthDate((previous) => ({ ...previous, [key]: value }));
+                        setDateError(null);
+                      }}
+                    />
+                  </Field>
+                ))}
               </div>
+              {dateError && <p id="astroplate-date-error" role="alert" className="text-sm text-[var(--danger)]">{t(dateErrors[dateError])}</p>}
 
               <div className="grid grid-cols-2 gap-4">
                 <Field label={tr("出生小时")}>
@@ -488,8 +490,13 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
               <button
                 type="button"
                 onClick={() => {
-                  setSubmittedForm({ ...form });
+                  const date = { year: Number(birthDate.year), month: Number(birthDate.month), day: Number(birthDate.day) };
+                  const error = Object.values(birthDate).some((value) => !value) ? "required" : validateBirthDate(date);
+                  setDateError(error);
+                  if (error) return;
+                  setSubmittedForm({ ...form, ...date });
                   setReading("");
+                  setFullReport(null);
                   setReadingError(null);
                 }}
                 className="mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-soft)] px-4 py-4 text-base font-semibold text-[var(--primary)] shadow-[var(--shadow-md)] transition hover:brightness-110"
@@ -572,7 +579,7 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
             </div>
           </section>
 
-          <section className="space-y-6 xl:col-span-3">
+          <section className="min-w-0 space-y-6 xl:col-span-3">
             <div className="rounded-[28px] border border-[var(--border)] bg-[var(--bg-soft)] p-5 shadow-[var(--shadow-md)] md:p-6">
               {/* <div className="mb-4 flex items-center justify-between gap-3">
                 <div>
@@ -651,32 +658,56 @@ export default function AstrologyPage({ accessStatus }: AstrologyClientProps) {
                   </div>
                 ) : null}
 
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-soft)] p-4">
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <h3 className="text-sm font-semibold text-[var(--text)]">{tr("解读结果")}</h3>
-                    {reading ? (
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          await navigator.clipboard.writeText(reading);
-                        }}
-                        className="rounded-xl border border-[var(--border)] bg-[var(--card-soft)] px-3 py-2 text-xs font-medium text-[var(--primary)] transition hover:bg-[var(--card-soft)]"
-                      >{tr("复制解读")}</button>
-                    ) : null}
-                  </div>
+                {(!readingError || reading) && (
+                  <div className="rounded-2xl border border-[var(--border)] bg-[var(--card-soft)] p-4">
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <h3 className="text-sm font-semibold text-[var(--text)]">{tr("解读结果")}</h3>
+                      {reading ? (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await navigator.clipboard.writeText(reading);
+                          }}
+                          className="rounded-xl border border-[var(--border)] bg-[var(--card-soft)] px-3 py-2 text-xs font-medium text-[var(--primary)] transition hover:bg-[var(--card-soft)]"
+                        >{tr("复制解读")}</button>
+                      ) : null}
+                    </div>
 
-                  <div className="max-h-[560px] overflow-auto rounded-2xl border border-[var(--border)] bg-[var(--card-soft)] p-4">
-                    {readingLoading ? (
-                      <p className="whitespace-pre-wrap text-sm leading-7 text-[var(--primary)]">{tr("正在生成解读，请稍等...")}</p>
-                    ) : reading ? (
-                      <div className="whitespace-pre-wrap text-sm leading-7 text-[var(--primary)]">
-                        {reading}
-                      </div>
-                    ) : (
-                      <p className="whitespace-pre-wrap text-sm leading-7 text-[var(--primary)]">{tr("这里会显示 AI 返回的中文解读结果……")}{"\n"}{tr("请先生成星盘，然后点击上方按钮进行解读。")}</p>
-                    )}
+                    <div className="max-h-[560px] overflow-auto rounded-2xl border border-[var(--border)] bg-[var(--card-soft)] p-4">
+                      {readingLoading ? (
+                        <p className="whitespace-pre-wrap text-sm leading-7 text-[var(--primary)]">{tr("正在生成解读，请稍等...")}</p>
+                      ) : reading ? (
+                        <div className="whitespace-pre-wrap text-sm leading-7 text-[var(--primary)]">
+                          {reading}
+                        </div>
+                      ) : (
+                        <p className="whitespace-pre-wrap text-sm leading-7 text-[var(--primary)]">{t({ zh: "点击上方 AI 解读按钮生成报告。", en: "Select AI reading above to generate your report." })}</p>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
+                <aside className="grid min-w-0 items-start gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card-soft)] p-4 sm:grid-cols-[6rem_minmax(0,1fr)] sm:p-5" aria-labelledby="natal-sample-title">
+                  <a href="/api/astroplate/sample-report" target="_blank" rel="noreferrer" className="block w-24 overflow-hidden rounded-md border border-[var(--border)]"
+                    aria-label={t({ zh: "查看大熊的星盘报告样本", en: "Open Daxiong’s natal report sample" })}>
+                    <Image src={siteImage("daxiong-natal-sample")} width={380} height={538} sizes="96px" alt="" className="block h-auto w-full" />
+                  </a>
+                  <div className="min-w-0">
+                    <h3 id="natal-sample-title" className="font-semibold">{t({ zh: "完整星盘报告样本 · 大熊", en: "Complete natal report sample · Daxiong" })}</h3>
+                    <p className="mt-2 text-sm leading-6 text-[var(--text-soft)]">{t({
+                      zh: "以虚构的悉尼出生资料生成。查看 24 页中文报告，了解完整解读包含哪些内容。",
+                      en: "Explore the 24-page Chinese sample, created with fictional Sydney birth details.",
+                    })}</p>
+                    <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                      <ButtonLink href="/api/astroplate/sample-report" target="_blank" rel="noreferrer" variant="primary" size="lg" className="min-h-[48px] max-w-full gap-2 whitespace-normal px-3 text-center sm:px-5">
+                        <FileText size={20} aria-hidden />{t({ zh: "查看样本 PDF", en: "View sample PDF" })}
+                      </ButtonLink>
+                      <ButtonLink href="/api/astroplate/sample-report?download" variant="secondary" size="lg" className="min-h-[48px] max-w-full gap-2 whitespace-normal px-3 text-center sm:px-5">
+                        <Download size={20} aria-hidden />{t({ zh: "下载样本", en: "Download sample" })}
+                      </ButtonLink>
+                    </div>
+                  </div>
+                </aside>
+                {fullReport && <CompleteNatalReport {...fullReport} />}
               </div>
             </div>
           </section>

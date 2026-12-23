@@ -1,3 +1,4 @@
+import { SiteBanner } from "@/components/site/site-banner";
 import { PageSection, PageShell } from "@/components/site/page-shell";
 import { ButtonLink } from "@/components/ui/button";
 import Weather from "@/features/weather/weather";
@@ -8,6 +9,7 @@ export default function WeatherPage() {
   return (
     <PageShell>
       <PageSection>
+        <SiteBanner name="weather-hero" className="mb-4 sm:mb-6" />
         <div className="mx-auto max-w-5xl">
           <ButtonLink href="/" variant="ghost">返回首页</ButtonLink>
         </div>

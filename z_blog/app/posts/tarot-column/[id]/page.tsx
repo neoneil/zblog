@@ -1,5 +1,5 @@
 import { BlogComments } from "@/features/blog-comments/comments";
-import { readWithTextFormats } from "@/lib/read-text-formats";
+import { readWithTarotSubtitle, readWithTextFormats } from "@/lib/read-text-formats";
 import { FormattedText } from "@/components/editorial/formatted-text";
 import { EditorialMarkdown } from "@/components/editorial/editorial-markdown";
 import { notFound } from "next/navigation";
@@ -12,9 +12,9 @@ export default async function TarotArticlePage({ params }: { params: Promise<{ i
   const { id } = await params;
   if (!tarotArticleId.test(id)) notFound();
   const supabase = await createClient();
-  const { data: article, error } = await readWithTextFormats((includeFormats) => supabase.from("tarot_column_articles")
-    .select(includeFormats ? "title,sections,text_formats" : "title,sections")
-    .eq("id", id).eq("status", "published").maybeSingle().overrideTypes<Pick<TarotArticle, "title" | "sections" | "text_formats"> | null, { merge: false }>());
+  const { data: article, error } = await readWithTarotSubtitle((includeSubtitle) => readWithTextFormats((includeFormats) => supabase.from("tarot_column_articles")
+    .select(`title,sections${includeSubtitle ? ",subtitle" : ""}${includeFormats ? ",text_formats" : ""}`)
+    .eq("id", id).eq("status", "published").maybeSingle().overrideTypes<Pick<TarotArticle, "title" | "subtitle" | "sections" | "text_formats"> | null, { merge: false }>()));
   if (error) throw error;
   if (!article) notFound();
   const sections = article.sections.map((section, index) => ({ ...section, number: index + 1 })).filter(({ image, audio, text }) => image || audio || text?.trim());
@@ -26,6 +26,7 @@ export default async function TarotArticlePage({ params }: { params: Promise<{ i
           <header className="space-y-5">
             <ButtonLink href={tarotColumnPath}>返回王牌专栏</ButtonLink>
             <h1 className="text-3xl font-bold sm:text-4xl"><FormattedText text={article.title} ranges={article.text_formats?.title} /></h1>
+            {article.subtitle?.trim() && <p className="text-base sm:text-lg"><span className="text-white">{article.subtitle}</span></p>}
           </header>
           {sections.length === 0 && <p className="text-[var(--text-soft)]">正文尚未更新。</p>}
           {sections.map(({ image, audio, text, number }) => (
