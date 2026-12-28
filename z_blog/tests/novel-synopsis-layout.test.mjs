@@ -70,9 +70,8 @@ try {
     assert.equal(await page.locator("article h1").textContent(), language === "zh" ? "写给每一位来到这里的你" : "A LETTER FROM ME TO YOU");
     assert.equal(await page.locator("article footer p").count(), 2);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.goto("http://localhost:3001/aboutus", { waitUntil: "networkidle" });
-    assert.equal(await page.locator("#a-letter-for-you").count(), 0);
-    assert.equal(await page.getByText("03 · STELLARNESTS", { exact: true }).count(), 0);
+    const about = await page.goto("http://localhost:3001/aboutus");
+    assert.equal(about.status(), 404);
     await page.goto("http://localhost:3001/tarot-novel", { waitUntil: "networkidle" });
     const section = page.locator("#synopsis");
     await section.scrollIntoViewIfNeeded();

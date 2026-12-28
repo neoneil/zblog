@@ -1,0 +1,53 @@
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #edc891 36%, transparent);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  background: color-mix(in srgb, #edc891 7%, transparent);
+  color: #f7e5c9;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.weatherLink {
+  width: max-content;
+  max-width: 100%;
+}
+
+@media (min-width: 640px) {
+  .weatherLink { width: clamp(12rem, 33.333%, 100%); }
+}
+
+.link::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(237 200 145 / 16%) 50%, transparent 70%);
+  content: "";
+  pointer-events: none;
+  animation: linkShine 5s ease-in-out infinite;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: #edc891;
+  background: color-mix(in srgb, #edc891 14%, transparent);
+}
+
+.link:focus-visible {
+  outline: 2px solid #edc891;
+  outline-offset: 3px;
+}
+
+@keyframes linkShine {
+  0% { transform: translateX(-100%); }
+  35%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link { transition: none; }
+  .link::before { animation: none; content: none; }
+}

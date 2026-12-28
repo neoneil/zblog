@@ -241,3 +241,21 @@
 :global([data-star-draw-stage]) .deckViewport::-webkit-scrollbar {
   display: none;
 }
+
+:global([data-star-draw-stage="idle"]) .deckViewport {
+  container-type: inline-size;
+  height: clamp(130px, 42vw, 390px);
+  margin-top: 0;
+  opacity: 1;
+  filter: none;
+}
+:global([data-star-draw-stage="idle"]) .wheel {
+  width: min(100%, 960px);
+  height: min(100cqw, 960px);
+  margin-top: 16px;
+}
+:global([data-star-draw-stage="idle"]) .axis {
+  width: clamp(36px, 12cqw, 112px);
+  height: min(50cqw, 480px);
+  margin-left: calc(clamp(36px, 12cqw, 112px) / -2);
+}

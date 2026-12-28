@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getProfileRole } from "@/lib/auth/current-user";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { starCards } from "./cards";
+import { getStarCard, starCards } from "./cards";
 import { pickDraw, readDraw, sydneyDay, writeDraw } from "./daily";
 import { starCardImage } from "./storage";
 import { memberDailyDraw, memberDrawById, recordDailyDraw } from "./member-draws";
@@ -38,7 +38,9 @@ export async function drawStarCard(position: number) {
   }
 }
 
-export async function saveStarCard(drawId: string) {
+export async function saveStarCard(drawId: string, reflectionAnswer = "", language: "zh" | "en" = "zh") {
+  const answer = typeof reflectionAnswer === "string" ? reflectionAnswer.trim() : "";
+  if (answer.length > 2000) return { status: "error" as const };
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { status: "login" as const };
@@ -54,13 +56,16 @@ export async function saveStarCard(drawId: string) {
     if (!candidate || candidate.id !== drawId) return { status: "error" as const };
     const draw = isAdmin ? candidate : accountDraw ?? await recordDailyDraw(supabase, user.id, candidate) ?? candidate;
     if (draw.id !== candidate.id) return { status: "error" as const };
+    const question = getStarCard(draw.cardId)?.question[language === "en" ? "en" : "zh"];
+    if (answer && !question) return { status: "error" as const };
     const download = await starCardImage(draw.cardId, true);
     const { error } = await createAdminClient().from("star_message_collection").upsert({
       user_id: user.id,
       draw_id: draw.id,
       card_id: draw.cardId,
       draw_day: draw.day,
-    }, { onConflict: "user_id,draw_id", ignoreDuplicates: true });
+      ...(answer && { reflection_question: question, reflection_answer: answer }),
+    }, { onConflict: "user_id,draw_id", ignoreDuplicates: !answer });
     if (error) return { status: "error" as const };
     revalidatePath("/account");
     return { status: "saved" as const, download };

@@ -4,7 +4,7 @@ import { tarotHomePortals } from "@/features/tarot/lib/home-portals";
 import type { LocalizedCopy } from "./preferences-provider";
 
 export type NavigationLink = { label: LocalizedCopy; href: string; localizedQuery?: boolean; navbarOnly?: boolean; children?: NavigationLink[] };
-export type NavigationEntry = { id: string; label: LocalizedCopy; href?: string; children?: NavigationLink[] };
+export type NavigationEntry = { id: string; label: LocalizedCopy; navbarLabel?: LocalizedCopy; href?: string; children?: NavigationLink[] };
 
 export const siteNavigation: NavigationEntry[] = [
   { id: "home", label: { en: "HOME", zh: "首页" }, href: "/" },
@@ -51,11 +51,10 @@ export const siteNavigation: NavigationEntry[] = [
   },
   { id: "shop", label: { en: "SHOP", zh: "奥秘商店" }, href: "/services" },
   { id: "community", label: { en: "COMMUNITY", zh: "社群" }, href: "/community" },
-  { id: "contact", label: { en: "CONTACT US", zh: "联系我们" }, children: [
+  { id: "contact", label: { en: "CONTACT US", zh: "联系我们" }, navbarLabel: { en: "My Blog", zh: "我的博客" }, children: [
+    { label: { en: "My Blog", zh: "我的博客" }, href: "/posts", navbarOnly: true },
     { label: { en: "ONLINE CLASS", zh: "在线课堂" }, href: "/classroom" },
-    { label: { en: "ABOUT US", zh: "关于我们" }, href: "/aboutus" },
     { label: { en: "SEND A MESSAGE", zh: "星语传讯" }, href: "/contact" },
     { label: { en: "NEWSLETTER", zh: "订阅更新" }, href: "/#home-newsletter" },
-    { label: { en: "My Blog", zh: "我的博客" }, href: "/posts", navbarOnly: true },
   ] },
 ];

@@ -62,7 +62,6 @@ export const footerColumns = [
   {
     title: { zh: "关于", en: "About" },
     links: [
-      { label: { zh: "关于我们", en: "About Us" }, href: "/aboutus" },
       { label: { zh: "成为会员", en: "Membership" }, href: "/pricing" },
       { label: { zh: "星盘解析", en: "Natal Chart" }, href: "/astroplate" },
       { label: { zh: "塔罗 AI", en: "Tarot AI" }, href: "/tarot-ai" },

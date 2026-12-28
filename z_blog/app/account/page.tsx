@@ -1,3 +1,5 @@
+import { WeatherReflectionHistory } from "@/features/weather/reflection-history";
+import { loadWeatherReflections } from "@/features/weather/reflection-data";
 import { StellarCardCollection } from "@/features/stellar-garden/collection";
 import { loadSavedStellarCards } from "@/features/stellar-garden/server";
 import { DiceHistory } from "@/features/astrology-dice/history";
@@ -15,11 +17,12 @@ export default async function AccountPage() {
   const supabase = await createClient();
   const { user, unavailable } = await readServerUser(supabase);
   if (unavailable) return <PageShell><Container><AccountUnavailable /></Container></PageShell>;
-  const [account, history, cards] = await Promise.all([
+  const [account, history, cards, weatherReflections] = await Promise.all([
     user ? loadAccount(supabase, user.id) : loadGuestAccount(supabase),
     user ? loadDiceHistory(user.id) : null,
     user ? loadSavedStellarCards(user.id) : [],
+    user ? loadWeatherReflections(supabase, user.id) : null,
   ]);
   return <PageShell><Container><AccountDashboard account={account} signedIn={Boolean(user)}
-    diceHistory={history && <><DiceHistory {...history} /><StellarCardCollection apples={cards} /></>} /></Container></PageShell>;
+    diceHistory={history && <><DiceHistory {...history} />{weatherReflections && <WeatherReflectionHistory {...weatherReflections} />}<StellarCardCollection apples={cards} /></>} /></Container></PageShell>;
 }

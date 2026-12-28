@@ -63,7 +63,7 @@ export default function SiteNavigation({ mobile = false, onNavigate }: { mobile?
   const { t, language } = usePreferences();
   const [open, setOpen] = useState<string | null>(null);
   const root = useRef<HTMLElement>(null);
-  const prefix = useId();
+  const prefix = mobile ? "site-nav-mobile" : "site-nav-desktop";
   const pathname = usePathname();
   const navigate = () => { setOpen(null); onNavigate?.(); };
 
@@ -96,9 +96,9 @@ export default function SiteNavigation({ mobile = false, onNavigate }: { mobile?
                 requestAnimationFrame(() => button.parentElement?.querySelector<HTMLAnchorElement>("ul a")?.focus());
               }
             }}>
-            <span>{t(entry.label)}</span><ChevronDown size={13} aria-hidden="true" className={open === entry.id ? styles.chevronOpen : ""} />
+            <span>{t(entry.navbarLabel ?? entry.label)}</span><ChevronDown size={13} aria-hidden="true" className={open === entry.id ? styles.chevronOpen : ""} />
           </Button>
-          <ul id={`${prefix}-${entry.id}`} hidden={open !== entry.id} className={`${styles.panel} ${entry.children.some((child) => child.children) ? styles.panelWithBranches : ""}`} aria-label={t(entry.label)}
+          <ul id={`${prefix}-${entry.id}`} hidden={open !== entry.id} className={`${styles.panel} ${entry.children.some((child) => child.children) ? styles.panelWithBranches : ""}`} aria-label={t(entry.navbarLabel ?? entry.label)}
             onKeyDown={event => {
               if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
               event.preventDefault();
@@ -112,7 +112,7 @@ export default function SiteNavigation({ mobile = false, onNavigate }: { mobile?
             ) : <li key={child.href}><Link className={glowStyles.link} href={child.localizedQuery ? `${child.href}?lang=${language}` : child.href}
               onClick={navigate}>{t(child.label)}</Link></li>)}
           </ul>
-        </> : <Link className={`${styles.link} ${glowStyles.link}`} href={entry.href!} aria-current={pathname === entry.href ? "page" : undefined} onClick={navigate}>{t(entry.label)}</Link>}
+        </> : <Link className={`${styles.link} ${glowStyles.link}`} href={entry.href!} aria-current={pathname === entry.href ? "page" : undefined} onClick={navigate}>{t(entry.navbarLabel ?? entry.label)}</Link>}
       </li>)}
     </ul>
   </nav>;

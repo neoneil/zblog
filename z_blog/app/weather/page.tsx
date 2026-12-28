@@ -5,7 +5,9 @@ import Weather from "@/features/weather/weather";
 
 export const metadata = { title: "Weather · 小熊的78种心灵天气" };
 
-export default function WeatherPage() {
+export default async function WeatherPage({ searchParams }: { searchParams: Promise<{ mood?: string | string[] }> }) {
+  const { mood } = await searchParams;
+  const initialMood = typeof mood === "string" && /^[1-9][0-9]*$/.test(mood) ? Number(mood) : undefined;
   return (
     <PageShell>
       <PageSection>
@@ -13,7 +15,7 @@ export default function WeatherPage() {
         <div className="mx-auto max-w-5xl">
           <ButtonLink href="/" variant="ghost">返回首页</ButtonLink>
         </div>
-        <Weather />
+        <Weather key={initialMood ?? "default"} initialMood={initialMood} />
       </PageSection>
     </PageShell>
   );

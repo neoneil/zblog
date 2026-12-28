@@ -15,10 +15,11 @@ test("founder content preserves every supplied Chinese paragraph and supplies En
  walk(copy);
  assert.equal(copy.title.en,"TWO SIDES OF ME, ONE UNIVERSE.");
  assert.equal(copy.letter.signature.en,"The Founder of STELLARNESTS");
- assert.deepEqual(copy.purpose.experiences.map(item=>item.href),["/parentinglab/asktarotmom","/stella","/services/personal-tarot-reading-by-email","/tarot-novel","/services/mystic-fragrances","/services/lectures-and-mystic-salons"]);
+ assert.deepEqual(copy.purpose.experiences.map(item=>item.href),["/parentinglab/asktarotmom","/services/natal-chart-interpretation-masterclass","/services/personal-tarot-reading-by-email","/tarot-novel","/services/arcane-creations","/services/lectures-and-mystic-salons"]);
 });
-test("About Us replaces only the requested page and preserves the title and narrative sections",()=>{
- const route=read("../app/aboutus/page.tsx");assert.match(route,/about-us-page/);assert.doesNotMatch(route,/AboutContact|ContactSection|NewsletterPlaceholder/);
+test("The retired About Us route leaves shared experiences on the founder letter",()=>{
+ assert.equal(existsSync(new URL("../app/aboutus/page.tsx", import.meta.url)), false);
+ assert.match(read("../components/site/tonight-star-message.tsx"), /<AboutExperiences \/>/);
  const page=read("../features/contact/components/about-us-page.tsx");assert.equal((page.match(/<h1\b/g)||[]).length,1);assert.equal((page.match(/data-about-section/g)||[]).length,3); // Two animated modules plus the observer selector.
  assert.doesNotMatch(page,/<form|fetch\(|dangerouslySetInnerHTML/);
  assert.match(read("../app/contact/page.tsx"),/<ContactSection \/>/);

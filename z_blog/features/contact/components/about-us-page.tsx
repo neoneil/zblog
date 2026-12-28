@@ -2,13 +2,11 @@
 
 import Image from "next/image";
 import { siteImage } from "@/lib/site-images";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ArrowRight } from "lucide-react";
 import Container from "@/components/site/container";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { aboutUsContent as content } from "../aboutus-content";
-import glowStyles from "@/components/site/navigation-link.module.css";
+import { AboutExperiences } from "./about-experiences";
 import styles from "./about-us-page.module.css";
 
 export default function AboutUsPage() {
@@ -107,21 +105,7 @@ export default function AboutUsPage() {
                 <p key={index}>{t(copy)}</p>
               ))}
             </div>
-            <div className={styles.experiences}>
-              <h3>{t(content.purpose.moreTitle)}</h3>
-              <p>{t(content.purpose.moreIntroduction)}</p>
-              <ul>
-                {content.purpose.experiences.map((item) => (
-                  <li key={item.href}>
-                    <Link className={glowStyles.link} href={item.href}>
-                      <span>{t(item.copy)}</span>
-                      <ArrowRight size={18} aria-hidden="true" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p>{t(content.purpose.invitation)}</p>
-            </div>
+            <AboutExperiences showHeadingAndInvitation />
           </section>
         </div>
       </Container>

@@ -66,7 +66,7 @@ try {
     await link.click(); await page.waitForURL("**/tarot-novel");
     await page.locator("main h1").first().waitFor({ state: "visible" });
     if (width === 1440 && theme === "dark") {
-      for (const path of ["/tonight", "/apple-tree", "/aboutus", "/services"]) {
+      for (const path of ["/tonight", "/apple-tree", "/tonight/star-message", "/services"]) {
         await page.goto(`http://localhost:3001${path}`, { waitUntil: "networkidle" });
         assert.equal(await page.locator("body").evaluate((element) => getComputedStyle(element).backgroundColor), "rgb(48, 32, 63)");
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

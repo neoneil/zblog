@@ -14,6 +14,8 @@ export type SavedStarImage = {
   image: string;
   download: string;
   saved: boolean;
+  reflectionQuestion?: string | null;
+  reflectionAnswer?: string | null;
 };
 
 export function StarMessageCollection({ items, unavailable }: {
@@ -42,7 +44,7 @@ export function StarMessageCollection({ items, unavailable }: {
       {deletion.toolbar(ordered.map(({ drawId }) => drawId))}
       {ordered.length > 0 && (
         <ol className="flex flex-wrap items-start gap-3 sm:gap-4">
-          {ordered.map(({ drawId, cardId, drawDay, image, download, saved }) => {
+          {ordered.map(({ drawId, cardId, drawDay, image, download, saved, reflectionQuestion, reflectionAnswer }) => {
             const card = getStarCard(cardId);
             if (!card) return null;
             return (
@@ -64,6 +66,12 @@ export function StarMessageCollection({ items, unavailable }: {
                     {t({ zh: "下载 PNG", en: "Download PNG" })}
                   </ButtonLink>
                   <time dateTime={drawDay} className="block text-xs tabular-nums text-[var(--text-soft)]">{drawDay}</time>
+                  {reflectionQuestion && reflectionAnswer && (
+                    <div className="space-y-1 border-t border-[var(--border)] pt-2 text-left text-xs [overflow-wrap:anywhere]">
+                      <p className="font-semibold">{reflectionQuestion}</p>
+                      <p className="whitespace-pre-wrap">{reflectionAnswer}</p>
+                    </div>
+                  )}
                   {deletion.controls(drawId, t(card.title))}
                 </div>
               </li>

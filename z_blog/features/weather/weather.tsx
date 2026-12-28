@@ -1,20 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import cardEffects from "@/features/stella/components/card-effects.module.css";
+import { ThothReadingLinks } from "@/features/stellar-garden/thoth-reading-links";
+import { thothForWeatherCard } from "./thoth-card";
 import groups from "./data.json";
+import { WeatherReflectionAnswer } from "./reflection-answer";
 
 const icons = ["🌧️", "⛈️", "☁️", "🔥", "🌫️", "🌷", "☀️", "🌅", "🌙"];
 const supportMoods = new Set(["绝望", "崩溃", "无助"]);
 
-export default function Weather() {
-  const [category, setCategory] = useState(0);
-  const [mood, setMood] = useState<number | null>(null);
+export default function Weather({ initialMood }: { initialMood?: number }) {
+  const initialCategory = groups.findIndex(({ items }) => items.some(({ id }) => id === initialMood));
+  const [category, setCategory] = useState(Math.max(0, initialCategory));
+  const [mood, setMood] = useState<number | null>(initialCategory === -1 ? null : initialMood ?? null);
   const dialog = useRef<HTMLDialogElement>(null);
   const group = groups[category];
   const result = group?.items.find(({ id }) => id === mood);
+
+  const thoth = result ? thothForWeatherCard(result.cardEn) : null;
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (result && element && !element.open) element.showModal();
+  }, [result]);
 
   return (
     <div id="weather" className="mx-auto max-w-5xl scroll-mt-24">
@@ -42,7 +53,7 @@ export default function Weather() {
           <div className="flex flex-wrap gap-2">
             {group.items.map((item) => (
               <Button key={item.id} type="button" variant="secondary" className={cardEffects.glow} aria-haspopup="dialog"
-                onClick={() => { setMood(item.id); dialog.current?.showModal(); }}>
+                onClick={() => setMood(item.id)}>
                 {item.mood}
               </Button>
             ))}
@@ -76,8 +87,9 @@ export default function Weather() {
               </div>
             </div>
             <div className="space-y-4 leading-7">
+              {thoth && <ThothReadingLinks card={thoth} />}
               <div><h3 className="font-semibold">小熊暖心寄语</h3><p>{result.message}</p></div>
-              <div><h3 className="font-semibold">今日灵魂之问</h3><p>{result.question}</p></div>
+              <div><h3 className="font-semibold">今日灵魂之问</h3><p>{result.question}</p><WeatherReflectionAnswer key={result.id} moodId={result.id} /></div>
               <div><h3 className="font-semibold">今天的小练习</h3><p>{result.practice}</p></div>
             </div>
           </>

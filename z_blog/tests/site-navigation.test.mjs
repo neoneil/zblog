@@ -36,7 +36,7 @@ test('four category dropdowns retain their links and Shop opens the complete cat
   assert.deepEqual(byId('celestial').children.map(item => item.href), ['/categories/understanding-children','/stella/zodiac','/stella/horoscope','/parentinglab/healingdaily/videos?category=general']);
   assert.equal(byId('shop').href, '/services');
   assert.equal(byId('shop').children, undefined);
-  assert.deepEqual(byId('contact').children.map(item => item.href), ['/classroom','/aboutus','/contact','/#home-newsletter']);
+  assert.deepEqual(byId('contact').children.map(item => item.href), ['/posts','/classroom','/contact','/#home-newsletter']);
 });
 
 test('all labels are bilingual, utility controls and authorization remain present', () => {

@@ -45,7 +45,7 @@ export default function TarotDeck<Card extends { id: string }>({
         const angle = (index / Math.max(visibleCards.length - 1, 1) - 0.5) * 116;
         const selected = selectedIds.includes(card.id);
         return <motion.div key={card.id} className={styles.axis}
-          initial={{ rotate: 0 }}
+          initial={{ rotate: idle ? angle : 0 }}
           animate={{ rotate: animateShuffle ? [angle, -60, angle, angle] : angle }}
           transition={animateShuffle ? {
             duration: 6, times: [0, 0.25, 0.72, 1], repeat: Infinity,

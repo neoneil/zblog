@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Menu, UserRound, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
@@ -31,7 +31,7 @@ type NavbarClientProps = {
 
 export default function NavbarClient({ user, canManagePosts }: NavbarClientProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const mobileId = useId();
+  const mobileId = "site-mobile-menu";
   const { t } = usePreferences();
   const router = useRouter();
 

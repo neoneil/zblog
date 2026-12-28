@@ -60,21 +60,30 @@ export async function loadOrders(db: Client, userId: string) {
 }
 
 async function starTimeline(db: Client, userId: string) {
+  type CollectionRow = DrawRow & { reflection_question?: string | null; reflection_answer?: string | null };
+  const savedRows = async () => {
+    const load = (columns: string) => allRows<CollectionRow>((from, to) => db.from("star_message_collection").select(columns)
+      .eq("user_id", userId).order("draw_day", { ascending: false }).order("draw_id").range(from, to)
+      .overrideTypes<CollectionRow[], { merge: false }>());
+    const result = await load("draw_id,card_id,draw_day,reflection_question,reflection_answer");
+    return result.error?.code === "42703"
+      ? load("draw_id,card_id,draw_day")
+      : result;
+  };
   const [saved, daily, hidden] = await Promise.all([
-    allRows<DrawRow>((from, to) => db.from("star_message_collection").select("draw_id,card_id,draw_day")
-      .eq("user_id", userId).order("draw_day", { ascending: false }).order("draw_id").range(from, to)),
+    savedRows(),
     allRows<DrawRow>((from, to) => db.from("star_message_daily_draws").select("draw_id,card_id,draw_day")
       .eq("user_id", userId).order("draw_day", { ascending: false }).order("draw_id").range(from, to)),
     allRows<{ draw_id: string }>((from, to) => db.from("star_message_hidden_draws").select("draw_id")
       .eq("user_id", userId).order("draw_id").range(from, to)),
   ]);
-  const stored = new Map(daily.records.map((draw) => [draw.draw_id, { ...draw, saved: false }]));
+  const stored = new Map<string, CollectionRow & { saved: boolean }>(daily.records.map((draw) => [draw.draw_id, { ...draw, saved: false }]));
   for (const draw of saved.records) stored.set(draw.draw_id, { ...draw, saved: true });
   for (const { draw_id } of hidden.records) stored.delete(draw_id);
   const history = [...stored.values()].sort((a, b) => b.draw_day.localeCompare(a.draw_day));
   const images = await Promise.allSettled(history.map(async (row) => {
     const [image, download] = await Promise.all([starCardImage(row.card_id), starCardImage(row.card_id, true)]);
-    return { drawId: row.draw_id, cardId: row.card_id, drawDay: row.draw_day, saved: row.saved, image, download };
+    return { drawId: row.draw_id, cardId: row.card_id, drawDay: row.draw_day, saved: row.saved, image, download, reflectionQuestion: row.reflection_question, reflectionAnswer: row.reflection_answer };
   }));
   return {
     items: images.flatMap((image) => image.status === "fulfilled" ? [image.value] : []),

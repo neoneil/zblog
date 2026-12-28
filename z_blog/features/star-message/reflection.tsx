@@ -20,11 +20,13 @@ export function Reflection({ result, canRedraw, onDraw }: {
   onDraw: (result: ReflectionResult | null) => void;
 }) {
   const { t } = usePreferences();
-  const [resultLanguage, setResultLanguage] = useState<"en" | "zh">("en");
+  const [resultLanguage, setResultLanguage] = useState<"en" | "zh">("zh");
   const resultText = (copy: { en: string; zh: string }) => copy[resultLanguage];
   const [drawStage, setDrawStage] = useState<"idle" | "shuffling" | "selecting">("idle");
   const [pending, startTransition] = useTransition();
   const [download, setDownload] = useState("");
+  const [answer, setAnswer] = useState("");
+  const [savedAnswer, setSavedAnswer] = useState("");
   const [feedback, setFeedback] = useState("");
   const authDialog = useRef<HTMLDialogElement>(null);
   const drawing = useRef(false);
@@ -54,10 +56,11 @@ export function Reflection({ result, canRedraw, onDraw }: {
     if (!result) return;
     setFeedback("");
     startTransition(async () => {
-      const response = await saveStarCard(result.drawId).catch(() => ({ status: "error" as const }));
+      const response = await saveStarCard(result.drawId, answer, resultLanguage).catch(() => ({ status: "error" as const }));
       if (response.status === "login") authDialog.current?.showModal();
       else if (response.status === "saved") {
         setDownload(response.download);
+        setSavedAnswer(answer.trim());
         setFeedback(resultText({ zh: "图片已保存到我的星语收藏。", en: "The image is saved to My Stardust Messages." }));
       } else {
         setFeedback(resultText({ zh: "暂时无法保存图片，请稍后再试。", en: "The image could not be saved. Please try again shortly." }));
@@ -112,7 +115,15 @@ export function Reflection({ result, canRedraw, onDraw }: {
             <dl className="space-y-4 border-y border-[var(--border)] py-4">
               <div>
                 <dt className="font-semibold">{resultText({ zh: "反思问题", en: "Reflection question" })}</dt>
-                <dd className="mt-1 text-[var(--text-soft)]">{resultText(card.question)}</dd>
+                <dd className="mt-1 space-y-2 text-[var(--text-soft)]">
+                  <p>{resultText(card.question)}</p>
+                  <label htmlFor="star-reflection-answer" className="block text-sm">
+                    {resultText({ zh: "写下你的回答（选填）", en: "Write your answer (optional)" })}
+                  </label>
+                  <textarea id="star-reflection-answer" rows={3} maxLength={2000} value={answer} disabled={pending}
+                    onChange={(event) => setAnswer(event.target.value)}
+                    className="block w-full rounded-md border border-[var(--border)] bg-[var(--bg-soft)] p-3 text-sm text-[var(--text)]" />
+                </dd>
               </div>
               <div>
                 <dt className="font-semibold">{resultText({ zh: "今日的小行动", en: "A small action for today" })}</dt>
@@ -122,24 +133,30 @@ export function Reflection({ result, canRedraw, onDraw }: {
             <div className="flex flex-wrap gap-2">
               {download ? (
                 <>
+                  {answer.trim() && answer.trim() !== savedAnswer && (
+                    <Button disabled={pending} onClick={save}>{resultText({ zh: "保存反思回答", en: "Save reflection answer" })}</Button>
+                  )}
                   <ButtonLink href={download}>{resultText({ zh: "下载 PNG", en: "Download PNG" })}</ButtonLink>
                   <ButtonLink href="/account#star-messages" variant="secondary">{resultText({ zh: "我的星语收藏", en: "My Stardust Messages" })}</ButtonLink>
                 </>
               ) : (
-                <Button disabled={pending} onClick={save}>{t({ zh: "保存星语图片", en: "Save card image" })}</Button>
+                <Button disabled={pending} onClick={save}>{resultText({ zh: "保存星语图片", en: "Save card image" })}</Button>
               )}
-              <Button variant="secondary" onClick={copy}>{t({ zh: "复制星语", en: "Copy message" })}</Button>
+              <Button variant="secondary" onClick={copy}>{resultText({ zh: "复制星语", en: "Copy message" })}</Button>
             </div>
             {canRedraw ? (
               <Button type="button" variant="secondary" disabled={pending} onClick={() => {
                 setDownload("");
+                setAnswer("");
+                setSavedAnswer("");
+                setResultLanguage("zh");
                 setFeedback("");
                 setDrawStage("shuffling");
                 onDraw(null);
-              }}>{t({ zh: "再抽一张", en: "Draw another card" })}</Button>
+              }}>{resultText({ zh: "再抽一张", en: "Draw another card" })}</Button>
             ) : (
               <p role="status" className="rounded-md border border-[var(--primary)] bg-[var(--primary-soft)] px-4 py-3 font-semibold text-[var(--heading)]">
-                {t({ zh: "明天再来抽一张新的星语卡。", en: "Come back tomorrow for a new card." })}
+                {resultText({ zh: "明天再来抽一张新的星语卡。", en: "Come back tomorrow for a new card." })}
               </p>
             )}
           </div>
@@ -155,14 +172,12 @@ export function Reflection({ result, canRedraw, onDraw }: {
           ) : (
             <p role="status">{t({ zh: "请选择一张牌翻开。", en: "Choose one card to reveal." })}</p>
           )}
-          {drawStage !== "idle" && (
-            <TarotDeck cards={deckPositions} stage={drawStage} selectedIds={[]} disabled={pending}
-              cardBack={starCardBack} cardLabel={(position) => t({
-                zh: `翻开第 ${position + 1} 张卡`,
-                en: `Reveal card ${position + 1}`,
-              })}
-              onSelectCard={(_, position) => draw(position)} />
-          )}
+          <TarotDeck cards={deckPositions} stage={drawStage} selectedIds={[]} disabled={pending}
+            cardBack={starCardBack} cardLabel={(position) => t({
+              zh: `翻开第 ${position + 1} 张卡`,
+              en: `Reveal card ${position + 1}`,
+            })}
+            onSelectCard={(_, position) => draw(position)} />
         </div>
       )}
       {(feedback || pending) && (
