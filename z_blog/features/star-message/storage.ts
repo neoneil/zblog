@@ -3,7 +3,7 @@ import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getStarCard } from "./cards";
 
-export async function signPng(key: string, filename?: string, env: Readonly<Record<string, string | undefined>> = process.env) {
+export async function signPng(key: string, filename?: string, env: Readonly<Record<string, string | undefined>> = process.env, contentType = "image/png") {
   const endpoint = env.CLOUDFLARE_R2_S3_API_ENDPOINT;
   const accessKeyId = env.CLOUDFLARE_R2_ACCESS_KEY_ID;
   const secretAccessKey = env.CLOUDFLARE_R2_SECRET_ACCESS_KEY;
@@ -12,7 +12,7 @@ export async function signPng(key: string, filename?: string, env: Readonly<Reco
   return getSignedUrl(client, new GetObjectCommand({
     Bucket: env.CLOUDFLARE_R2_BUCKET ?? "videos",
     Key: key,
-    ResponseContentType: "image/png",
+    ResponseContentType: contentType,
     ...(filename && { ResponseContentDisposition: `attachment; filename="${filename}"` }),
   }), { expiresIn: 3600 });
 }

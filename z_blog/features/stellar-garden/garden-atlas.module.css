@@ -1,0 +1,126 @@
+.appleRing {
+  position: relative;
+  width: min(100%, 48rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  isolation: isolate;
+  background: radial-gradient(circle at center, #302653 0, #1d1939 49%, transparent 73%);
+}
+.orbit {
+  position: absolute;
+  inset: 11%;
+  border: 1px solid #d1a7ff62;
+  border-radius: 50%;
+  box-shadow: 0 0 25px #9a66ee55, inset 0 0 20px #9a66ee35;
+}
+.orbit::after {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1px dashed #c5adf343;
+  content: "";
+}
+.tree {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64%;
+  height: auto;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  mask-image: radial-gradient(ellipse, #000 68%, transparent 84%);
+}
+.ringNodes { margin: 0; padding: 0; list-style: none; }
+.appleNode {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  width: 14%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #f5e9ff;
+  font-weight: 600;
+  font-size: clamp(9px, 1.65vw, 15px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.houseApple {
+  display: block;
+  width: min(100%, 105px);
+  height: auto;
+  margin-inline: auto;
+  border-radius: 12%;
+  filter: drop-shadow(0 0 10px #bf82f365);
+}
+.heading { font-size: clamp(1.3rem, 3vw, 1.85rem); font-weight: 700; }
+.tile {
+  min-width: 0;
+  padding: clamp(0.75rem, 2vw, 1.15rem);
+  border: 1px solid #b898e365;
+  border-radius: 1rem;
+  background: linear-gradient(150deg, #382757, #231e3e);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.tile:hover { transform: translateY(-3px); border-color: #e9bbfe; box-shadow: 0 8px 24px #b987e845; }
+.accent, .sign { color: #efc5f6; }
+.sign { display: block; font-size: 2rem; line-height: 1.1; }
+.stage { display: flex; align-items: center; gap: 0.75rem; }
+.stage[aria-current="step"] { border-color: #ffe098; box-shadow: 0 0 16px #ffc98155; }
+.dial {
+  position: relative;
+  width: min(100%, 38rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  border: 1px solid #d8b9fc9c;
+  background:
+    repeating-conic-gradient(from -15deg, #e6d0f76b 0deg 0.45deg, transparent 0.45deg 30deg),
+    conic-gradient(from -15deg, #614981 0deg 30deg, #345777 30deg 60deg, #513984 60deg 90deg, #305565 90deg 120deg, #654265 120deg 150deg, #3e527c 150deg 180deg, #673e76 180deg 210deg, #355576 210deg 240deg, #5e437d 240deg 270deg, #2e5b68 270deg 300deg, #6a4a7f 300deg 330deg, #3a4a75 330deg 360deg);
+  box-shadow: inset 0 0 36px #180d267a, 0 0 28px #a874f036;
+}
+.dialHub {
+  position: absolute;
+  inset: 29%;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dab4fa87;
+  border-radius: 50%;
+  background: radial-gradient(circle, #4a3778, #241b40 74%);
+  color: #f6d9f5;
+  font-size: clamp(2rem, 8vw, 4rem);
+  text-shadow: 0 0 18px #e9b9fc8f;
+}
+.dialNode {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  width: 17%;
+  min-height: 42px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  color: #fff5ff;
+  font-size: clamp(9px, 1.9vw, 15px);
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.dialNode:hover, .dialNode:focus-visible, .dialNode[aria-pressed="true"] {
+  background: #21172fcb;
+  border-color: #f3c4ff;
+  box-shadow: 0 0 14px #e8a0f471;
+}
+.dialNode span:first-child { color: #f4d7fd; font-weight: 700; }
+.dialNode span:last-child { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  .tile { transition: none; }
+  .tile:hover { transform: none; }
+}

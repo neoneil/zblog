@@ -24,12 +24,12 @@ export function ShopShell({ children }: { children: React.ReactNode }) {
     </main>
   );
 }
-export function ProductCard({ product, layout = "grid" }: { product: Product; layout?: "grid" | "list" }) {
+export function ProductCard({ product, layout = "grid", squareCover = false }: { product: Product; layout?: "grid" | "list"; squareCover?: boolean }) {
   const { t, language } = usePreferences();
   return (
     <Card data-product-id={product.id} className={`${styles.productCard} ${layout === "list" ? styles.listCard : ""}`}>
       <Link className={styles.productLink} href={productHref(product)}>
-        <div className={`${styles.cardImage} ${product.category !== "physical" ? styles.onlineImage : ""} ${serviceGuideImages[product.id] ? styles.documentImage : ""}`}>
+        <div className={`${styles.cardImage} ${product.category !== "physical" ? styles.onlineImage : ""} ${squareCover || serviceGuideImages[product.id] ? styles.documentImage : ""}`}>
           <Image
             src={product.image}
             alt={t(product.title)}

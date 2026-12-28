@@ -1,30 +1,33 @@
 "use client";
 
+import { findSoulFamily } from "@/features/soul-quiz/families";
 import Link from "next/link";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { CalendarDays, ChevronRight, MapPin, Share2, UserRound, ExternalLink } from "lucide-react";
 import { usePreferences } from "@/components/site/preferences-provider";
 import { Button } from "@/components/ui/button";
-import { validWebsite, type CommunityProfile } from "../lib/model";
+import { memberRoleLabels, validWebsite, type CommunityProfile } from "../lib/model";
 import MemberCard, { MemberAvatar, useSignLabel } from "./member-card";
 import styles from "./community.module.css";
 
 export default function MemberDetail({ profile, related }: { profile: CommunityProfile; related: CommunityProfile[] }) {
   const { t } = usePreferences();
   const sign = useSignLabel();
+  const family = findSoulFamily(profile.soul_family);
   const [shared, setShared] = useState(false);
   const [shareError, setShareError] = useState(false);
   const year = profile.created_at.slice(0, 4);
-  const role = t(profile.member_type === "reader" ? { en: "Reader", zh: "占星服务者" } : { en: "Customer", zh: "占星需求者" });
+  const role = t(memberRoleLabels[profile.member_type]);
   return <>
-    <nav className={styles.breadcrumbs} aria-label={t({ en: "Breadcrumb", zh: "面包屑导航" })}><Link href="/community">{t({ en: "Members", zh: "社区成员" })}</Link><ChevronRight size={14} /><Link href={`/community?sign=${profile.zodiac_sign}`}>{sign(profile.zodiac_sign)}</Link><ChevronRight size={14} /><span>{profile.display_name}</span></nav>
+    <nav className={styles.breadcrumbs} aria-label={t({ en: "Breadcrumb", zh: "面包屑导航" })}><Link href="/community">{t({ en: "Members", zh: "社区成员" })}</Link>{family && <><ChevronRight size={14} /><Link href={`/community?family=${family.code}`}>{t(family.name)}</Link></>}<ChevronRight size={14} /><span>{profile.display_name}</span></nav>
     <header className={styles.profileHero}>
       <div className={styles.profileHeader}>
         <MemberAvatar profile={profile} large />
         <div className={styles.identityText}><h1>{profile.display_name}</h1><p className={styles.userName}>@{profile.username}</p><span className={styles.role}>{role}</span>
           <div className={styles.meta}>
             <span>{sign(profile.zodiac_sign)}</span>
+            {family && <span>{t(family.name)}</span>}
             {profile.location && <span><MapPin size={16} />{profile.location}</span>}
             <span><CalendarDays size={16} />{t({ en: `Member since ${year}`, zh: `${year} 年加入` })}</span>
           </div>
@@ -55,10 +58,15 @@ export default function MemberDetail({ profile, related }: { profile: CommunityP
         </section>
       </aside>
     </div>
-    <section className={styles.related}>
-      <div className={styles.resultLine}><h2>{t({ en: `More ${sign(profile.zodiac_sign)} members`, zh: `更多${sign(profile.zodiac_sign)}成员` })}</h2><Link href={`/community?sign=${profile.zodiac_sign}`}>{t({ en: "See all →", zh: "查看全部 →" })}</Link></div>
-      <div className={styles.memberGrid}>{related.map(member => <MemberCard key={member.user_id} profile={member} />)}</div>
-      {!related.length && <p>{t({ en: "No other members with this sign yet.", zh: "暂时没有其他同星座成员。" })}</p>}
-    </section>
+    {family && (
+      <section className={styles.related}>
+        <div className={styles.resultLine}>
+          <h2>{t({ zh: `更多${family.name.zh}家族成员`, en: `More members in ${family.name.en} family` })}</h2>
+          <Link href={`/community?family=${family.code}`}>{t({ en: "See all →", zh: "查看全部 →" })}</Link>
+        </div>
+        <div className={styles.memberGrid}>{related.map(member => <MemberCard key={member.user_id} profile={member} />)}</div>
+        {!related.length && <p>{t({ en: "No other members in this family yet.", zh: "暂时没有其他同家族成员。" })}</p>}
+      </section>
+    )}
   </>;
 }

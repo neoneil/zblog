@@ -25,7 +25,7 @@ export const astrologyHomePortals: { href: string; title: LocalizedCopy; descrip
     image: siteImage("home-astrology-voice"),
   },
   {
-    href: "/services/astrological-forecasting-with-transits",
+    href: "/astrology-study",
     title: { zh: "占星研习", en: "Astrology Courses" },
     description: { zh: "与占星师一对一学习，循序探索星盘、行星与运势。", en: "Study charts, planets and transits one-on-one with an astrologer." },
     action: { zh: "查看课程", en: "View courses" },

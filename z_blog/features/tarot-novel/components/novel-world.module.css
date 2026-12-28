@@ -292,6 +292,7 @@
   justify-content: center;
   gap: 12px;
   width: 46%;
+  container-type: inline-size;
   margin: 0;
   padding: 12px;
 }
@@ -314,10 +315,12 @@
 }
 .world .synopsisTitle {
   margin: 0;
-  color: var(--title-ink-dark) !important;
-  font-size: 16px;
+  color: #fff !important;
+  font-size: clamp(9px, 6.7cqi, 30px);
   line-height: 1.4;
-  text-wrap: balance;
+}
+.world .synopsisTitle[lang="zh"] {
+  white-space: nowrap;
 }
 @media (min-width: 640px) {
   .synopsisCopy {
@@ -327,15 +330,9 @@
   .synopsisCopy .synopsisBrand { font-size: 32px; }
   .synopsisCopy .synopsisEyebrow { font-size: 12px; }
   .synopsisCopy .synopsisMotto { font-size: 18px; }
-  .world .synopsisTitle {
-    font-size: 32px;
-  }
 }
 @media (min-width: 1024px) {
   .synopsisCopy { padding: 48px; }
-  .world .synopsisTitle {
-    font-size: 40px;
-  }
 }
 .world .lead {
   font-size: 20px;

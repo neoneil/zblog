@@ -1,5 +1,6 @@
 "use client";
 
+import { PRODUCT_DESCRIPTION_LIMIT } from "./limits";
 import { EditorialTextEditor } from "@/components/editorial/text-editor";
 
 import { useState, useTransition, type FormEvent } from "react";
@@ -43,8 +44,8 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
     const snapshot = new FormData(form);
     const chinese = String(snapshot.get("description_zh") ?? "");
     const english = String(snapshot.get("description_en") ?? "");
-    if (!chinese.trim() || chinese.length > 5000) {
-      setTranslationMessage("请先填写中文产品介绍，最多 5000 个字符。");
+    if (!chinese.trim() || chinese.length > PRODUCT_DESCRIPTION_LIMIT) {
+      setTranslationMessage(`请先填写中文产品介绍，最多 ${PRODUCT_DESCRIPTION_LIMIT} 个字符。`);
       return;
     }
 
@@ -82,8 +83,8 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
       } finally {
         translator.destroy();
       }
-      if (!text || text.length > 5000) {
-        setTranslationMessage(text ? "译文超过 5000 字符，请缩短中文介绍后重试。" : "没有收到译文，请重试。");
+      if (!text || text.length > PRODUCT_DESCRIPTION_LIMIT) {
+        setTranslationMessage(text ? `译文超过 ${PRODUCT_DESCRIPTION_LIMIT} 字符，请缩短中文介绍后重试。` : "没有收到译文，请重试。");
         return;
       }
       const current = new FormData(form);
@@ -154,7 +155,7 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
             defaultValue={product?.[name]} ranges={product?.text_formats?.[name]} className={inputClass} />
         ))}
         <div className="grid items-start gap-3 sm:col-span-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-          <EditorialTextEditor name="description_zh" label="中文产品介绍（可选）" rows={5} maxLength={5000}
+          <EditorialTextEditor name="description_zh" label="中文产品介绍（可选）" rows={5} maxLength={PRODUCT_DESCRIPTION_LIMIT}
             defaultValue={product?.description_zh} ranges={product?.text_formats?.description_zh} className={inputClass} />
           <div className="grid justify-items-center gap-2 self-center">
             <Button type="button" variant="secondary" disabled={pending || translating}
@@ -163,7 +164,7 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
             </Button>
             <p role="status" className="max-w-40 text-center text-xs text-[var(--text-soft)]">{translationMessage}</p>
           </div>
-          <EditorialTextEditor key={translated?.revision ?? 0} name="description_en" label="英文产品介绍（可选）" rows={5} maxLength={5000}
+          <EditorialTextEditor key={translated?.revision ?? 0} name="description_en" label="英文产品介绍（可选）" rows={5} maxLength={PRODUCT_DESCRIPTION_LIMIT}
             defaultValue={translated?.text ?? product?.description_en}
             ranges={translated ? undefined : product?.text_formats?.description_en} className={inputClass} />
         </div>

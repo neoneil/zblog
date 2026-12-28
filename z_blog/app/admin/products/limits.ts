@@ -1,0 +1,1 @@
+export const PRODUCT_DESCRIPTION_LIMIT = 10_000;

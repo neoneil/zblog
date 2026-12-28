@@ -8,8 +8,8 @@ create table if not exists public.digital_products (
 );
 
 alter table public.digital_products
-  add column if not exists description_zh text not null default '' check (char_length(description_zh) <= 5000),
-  add column if not exists description_en text not null default '' check (char_length(description_en) <= 5000);
+  add column if not exists description_zh text not null default '' check (char_length(description_zh) <= 10000),
+  add column if not exists description_en text not null default '' check (char_length(description_en) <= 10000);
 
 alter table public.digital_products enable row level security;
 revoke all on public.digital_products from anon, authenticated;

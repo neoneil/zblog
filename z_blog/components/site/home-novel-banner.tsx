@@ -27,7 +27,7 @@ export default function HomeNovelBanner() {
           {t({ zh: "死神禁果", en: "Death's Forbidden Apple" })}
         </h2>
         <p className={styles.subtitle}>{t({ zh: "诸神的审判", en: "Judgment of the Gods" })}</p>
-        <p className={styles.description}>{t({ zh: "原创奇幻小说 · 正在连载", en: "An original fantasy · Read the ongoing story" })}</p>
+        <p className={styles.description}>{t({ zh: "原创塔罗占星小说 · 正在连载", en: "An original fantasy · Read the ongoing story" })}</p>
         <ButtonLink href="/tarot-novel" className={styles.action}>
           {t({ zh: "立即阅读", en: "Read the story" })}<ArrowRight size={16} aria-hidden />
         </ButtonLink>

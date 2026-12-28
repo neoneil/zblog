@@ -430,7 +430,7 @@ export function NovelLanding({
             <p className={styles.synopsisMotto}>
               {text("身处混沌，始终自有中心。", "Amidst Chaos, Always Centered.")}
             </p>
-            <h2 className={styles.synopsisTitle}>
+            <h2 className={styles.synopsisTitle} lang={language}>
               {text("一个童话背后，未曾结束的审判", "Behind a Fairy Tale, a Judgment That Never Ended")}
             </h2>
           </div>

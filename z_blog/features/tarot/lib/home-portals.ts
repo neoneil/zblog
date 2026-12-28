@@ -43,7 +43,7 @@ export const tarotHomePortals = [
     title: course.title,
     description: course.intro,
     image: siteImage("home-tarot-course"),
-    href: productHref(course),
+    href: "/tarot-study",
     action: { zh: "了解课程", en: "Explore courses" },
   },
 ];

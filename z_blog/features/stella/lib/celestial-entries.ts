@@ -17,7 +17,7 @@ export const celestialEntries = [
     backgroundImage: "/knowledge/huangdaoshiergong.png",
   },
   {
-    title: { en: "HOROSCOPES", zh: "星辰运势" },
+    title: { en: "HOROSCOPES", zh: "星座运势" },
     description: {
       en: "Explore Daily, Monthly, and Yearly Horoscopes for All Twelve Zodiac Signs — Discover Insights into Love, Career, Personal Growth, and Key Astrological Dates.",
       zh: "探索十二星座的每日、每月与年度运势，洞察爱情关系、事业发展、个人成长与重要星象日期，发现星辰给予你的指引。",

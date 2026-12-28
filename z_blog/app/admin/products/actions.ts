@@ -1,5 +1,6 @@
 "use server";
 
+import { PRODUCT_DESCRIPTION_LIMIT } from "./limits";
 import { readTextFormats } from "@/lib/editorial-format";
 
 import { randomUUID } from "node:crypto";
@@ -42,8 +43,8 @@ export async function saveShopProduct(form: FormData, kind: ShopProductKind): Pr
   const priceCents = /^\d{1,7}(?:\.\d{1,2})?$/.test(amount) ? Math.round(Number(amount) * 100) : NaN;
   const descriptionZh = read("description_zh");
   const descriptionEn = read("description_en");
-  if (descriptionZh.length > 5000 || descriptionEn.length > 5000) {
-    return { ok: false, message: "每种语言的产品介绍最多 5000 字符。" };
+  if (descriptionZh.length > PRODUCT_DESCRIPTION_LIMIT || descriptionEn.length > PRODUCT_DESCRIPTION_LIMIT) {
+    return { ok: false, message: `每种语言的产品介绍最多 ${PRODUCT_DESCRIPTION_LIMIT} 字符。` };
   }
   const textValues = {
     title_zh: read("title_zh"), title_en: read("title_en"),

@@ -11,7 +11,8 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { saveCommunityProfile } from "@/app/community/actions";
-import { signSlugs, type CommunityProfile } from "../lib/model";
+import { soulFamilies } from "@/features/soul-quiz/families";
+import { memberRoleLabels, signSlugs, type CommunityProfile } from "../lib/model";
 import { MemberAvatar, useSignLabel } from "./member-card";
 import styles from "./community.module.css";
 
@@ -31,7 +32,7 @@ async function avatarImage(file: File) {
   } finally { bitmap.close(); }
 }
 
-export default function ProfileEditor({ user, profile, unavailable }: { user: CommunityUser | null; profile: CommunityProfile | null; unavailable: boolean }) {
+export default function ProfileEditor({ user, profile, unavailable, familyAvailable }: { user: CommunityUser | null; profile: CommunityProfile | null; unavailable: boolean; familyAvailable: boolean }) {
   const { t } = usePreferences();
   const sign = useSignLabel();
   const router = useRouter();
@@ -125,9 +126,18 @@ export default function ProfileEditor({ user, profile, unavailable }: { user: Co
           <div className={styles.formGrid}>
             <label className={styles.field}><span>{t({ en: "Display name", zh: "显示名称" })}</span><Input name="display_name" required maxLength={80} value={name} onChange={e => setName(e.target.value)} /></label>
             <label className={styles.field}><span>{t({ en: "Zodiac sign", zh: "星座" })}</span><Select name="zodiac_sign" required defaultValue={profile?.zodiac_sign || ""}><option value="" disabled>{t({ en: "Select your sign", zh: "选择星座" })}</option>{signSlugs.map(slug => <option key={slug} value={slug}>{sign(slug)}</option>)}</Select></label>
+            {familyAvailable && (
+              <label className={styles.field}>
+                <span>{t({ zh: "灵魂家族（可选）", en: "Soul family (optional)" })}</span>
+                <Select name="soul_family" defaultValue={profile?.soul_family ?? ""}>
+                  <option value="">{t({ zh: "不显示灵魂家族", en: "Do not show a soul family" })}</option>
+                  {soulFamilies.map(family => <option key={family.code} value={family.code}>{t(family.name)}</option>)}
+                </Select>
+              </label>
+            )}
             <fieldset className={styles.field}><legend>{t({ en: "Community role", zh: "社区身份" })}</legend>
-              <label><input type="radio" name="member_type" value="reader" required defaultChecked={profile?.member_type === "reader"} /> {t({ en: "Reader — I offer astrology services", zh: "Readers：我提供占星服务" })}</label>
-              <label><input type="radio" name="member_type" value="customer" required defaultChecked={profile?.member_type === "customer"} /> {t({ en: "Customer — I seek astrology guidance", zh: "Customers：我寻求占星咨询" })}</label>
+              <label><input type="radio" name="member_type" value="reader" required defaultChecked={profile?.member_type === "reader"} /> {t(memberRoleLabels.reader)}</label>
+              <label><input type="radio" name="member_type" value="customer" required defaultChecked={profile?.member_type === "customer"} /> {t(memberRoleLabels.customer)}</label>
             </fieldset>
             <label className={styles.field}><span>{t({ en: "Location (optional)", zh: "所在地（可选）" })}</span><Input name="location" maxLength={100} defaultValue={profile?.location || ""} /></label>
             <label className={styles.field}><span>{t({ en: "Website (optional)", zh: "个人网站（可选）" })}</span><Input name="website" type="url" pattern="https://.*" maxLength={300} placeholder="https://" defaultValue={profile?.website || ""} /></label>

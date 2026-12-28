@@ -7,6 +7,8 @@
 
 ## Responsive Styling
 
+- For bilingual UI, render only the active site language. Use the existing language preference and show the other translation when the user switches languages.
+
 - For UI styling changes, check relevant pages at phone, tablet (including iPad), and desktop widths. Check both site languages when text affects the layout. Verify that text and controls fit without clipping or horizontal overflow.
 
 ## Cloudflare R2
