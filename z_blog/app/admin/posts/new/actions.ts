@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth/require-user";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { postCategories } from "@/lib/post-categories";
 import { postMediaFields, postMediaFilename, postMediaLimit } from "@/lib/post-media";
 import { postImageStorage, postImageTypes } from "@/lib/post-image-storage";
@@ -53,7 +54,8 @@ export async function uploadPostMedia(form: FormData) {
 }
 
 export async function savePost(form: FormData, id?: string) {
-  const { supabase, user } = await requireRole(["admin", "editor"]);
+  const { supabase, user, profile } = await requireRole(["admin", "editor"]);
+  const updateClient = id && profile.role === "admin" ? createAdminClient() : supabase;
   const title = String(form.get("title") ?? "").trim();
   const excerpt = String(form.get("excerpt") ?? "").trim();
   const category = postCategories.find(({ id }) => String(id) === form.get("blog_category_id"));
@@ -65,7 +67,7 @@ export async function savePost(form: FormData, id?: string) {
   if (status !== "draft" && status !== "published") return { error: "文章状态无效。" };
 
   const existing = id
-    ? await supabase.from("posts").select("*").eq("id", id).single()
+    ? await updateClient.from("posts").select("*").eq("id", id).maybeSingle()
     : null;
   if (existing && (existing.error || !existing.data)) {
     return { error: existing.error?.message ?? "找不到文章。" };
@@ -99,13 +101,14 @@ export async function savePost(form: FormData, id?: string) {
   const save = (includeImportance: boolean) => {
     const fields = includeImportance ? { ...payload, importance } : payload;
     return id
-      ? supabase.from("posts").update({ ...fields, updated_at: now }).eq("id", id).select("id").single()
+      ? updateClient.from("posts").update({ ...fields, updated_at: now }).eq("id", id).select("id").maybeSingle()
       : supabase.from("posts").insert({ ...fields, slug, author_id: user.id });
   };
   let result = await save(true);
   if (importance === 0 && isMissingBlogImportance(result.error)) result = await save(false);
   if (isMissingBlogImportance(result.error)) return { error: "请先在 Supabase 添加文章重要程度字段。" };
   if (result.error) return { error: result.error.message };
+  if (id && !result.data) return { error: "未能更新这篇文章。请确认文章仍然存在，并且你有编辑权限。" };
 
   revalidatePath("/posts");
   revalidatePath("/admin/posts");
