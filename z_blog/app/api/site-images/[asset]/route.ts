@@ -3,20 +3,22 @@ import { parseEnv } from "node:util";
 import { signPng } from "@/features/star-message/storage";
 import { siteImages } from "@/lib/site-images";
 
-const allowed = new Set<string>(Object.values(siteImages).map(({ id }) => id));
+const extensions = new Map<string, "png" | "webp">(Object.values(siteImages).map((image) => [
+  image.id, "extension" in image ? image.extension : "png",
+]));
 
 export async function GET(request: Request, { params }: { params: Promise<{ asset: string }> }) {
   const { asset } = await params;
   const houseArt = /^garden-house-(0[1-9]|1[0-2])$/.exec(asset);
-  if (!houseArt && !allowed.has(asset)) return new Response(null, { status: 404 });
+  const extension = houseArt ? (houseArt[1] === "01" ? "png" : "webp") : extensions.get(asset);
+  if (!extension) return new Response(null, { status: 404 });
 
   try {
     const env = process.env.NODE_ENV === "development"
       ? parseEnv(await readFile(".env.r2-target.local", "utf8"))
       : process.env;
-    const extension = houseArt && houseArt[1] !== "01" ? "webp" : "png";
     const contentType = `image/${extension}`;
-    const key = houseArt ? `apple-tree/houses/house-${houseArt[1]}.${extension}` : `site-refresh/${asset}.png`;
+    const key = houseArt ? `apple-tree/houses/house-${houseArt[1]}.${extension}` : `site-refresh/${asset}.${extension}`;
     const url = await signPng(key, undefined, env, contentType);
     const image = await fetch(url, {
       cache: "no-store",

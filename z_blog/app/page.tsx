@@ -1,5 +1,6 @@
 import { shopProducts } from "@/features/services/lib/physical-products";
 import Image from "next/image";
+import { siteImage, siteImages } from "@/lib/site-images";
 import NewsletterEntry from "@/components/site/newsletter-entry";
 import HomeAstrologyPortals from "@/components/site/home-astrology-portals";
 import HomeTarotPortals from "@/components/site/home-tarot-portals";
@@ -21,10 +22,10 @@ export default async function HomePage() {
           <section id="home-novel" className="mb-6 sm:mb-8">
             <div className="relative overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--text-white)]/10 bg-[var(--surface-raised)] shadow-[var(--shadow-lg)]">
                 <Image
-                  src="/hero2111.png"
+                  src={siteImage("home-hero")}
                   alt="星辰之巢首页背景"
-                  width={1774}
-                  height={887}
+                  width={siteImages["home-hero"].width}
+                  height={siteImages["home-hero"].height}
                   sizes="(max-width: 1280px) 100vw, 1280px"
                   priority
                   data-brand-art

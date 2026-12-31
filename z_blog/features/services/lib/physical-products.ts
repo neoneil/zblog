@@ -1,4 +1,5 @@
 import "server-only";
+import { digitalProductCategory, type DigitalProductCategory } from "./digital-product-category";
 import type { TextFormats } from "@/lib/editorial-format";
 
 import { cache } from "react";
@@ -28,6 +29,7 @@ export type PhysicalProduct = {
   updated_at: string;
   archived: boolean;
   birth_form?: boolean;
+  category?: DigitalProductCategory | null;
   text_formats?: TextFormats;
 };
 
@@ -38,8 +40,16 @@ const managedDigital = new Set([
   "personal-tarot-reading-by-email", "lectures-and-mystic-salons",
 ]);
 
+const digitalOriginalSlugs = new Set([
+  "physical-65634cc9-2c52-4529-a4d7-9c33227ee432", // 双人星魂日记
+  "physical-e1bec729-28fe-42fc-9d40-17d8e4a57990", // 21天失恋自我关怀
+  "physical-c5572f22-f3be-497a-b525-3adceb3a13a0", // 心动的指南针
+  "physical-01c94de8-3979-4354-9052-221530e293e8", // 双星之间 · 暧昧关系探索
+]);
+
 function asProduct(row: PhysicalProduct, original: Product | undefined, digital: boolean): Product {
   const subtitle = { zh: row.subtitle_zh, en: row.subtitle_en };
+  const physicalCategory = digitalOriginalSlugs.has(row.slug) ? "digital-originals" : "physical";
   return {
     ...original,
     id: original?.id ?? row.slug,
@@ -48,7 +58,7 @@ function asProduct(row: PhysicalProduct, original: Product | undefined, digital:
     image: row.image,
     // The legacy column stores 100 units per AUD, matching Australian cents.
     priceCents: original?.emailPackagePrices?.[1] ?? original?.tarotReadingPrices?.[30] ?? row.price_stars,
-    category: digital ? original?.category ?? "special" : "physical",
+    category: digital ? digitalProductCategory(row.slug, row.category) : physicalCategory,
     date: row.created_at.slice(0, 10),
     intro: subtitle,
     subtitle,

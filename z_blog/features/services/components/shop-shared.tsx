@@ -1,5 +1,7 @@
 "use client";
 
+import { usesGoodsLayout } from "../lib/catalog";
+
 import { FormattedText } from "@/components/editorial/formatted-text";
 
 import Image from "next/image";
@@ -24,12 +26,12 @@ export function ShopShell({ children }: { children: React.ReactNode }) {
     </main>
   );
 }
-export function ProductCard({ product, layout = "grid", squareCover = false }: { product: Product; layout?: "grid" | "list"; squareCover?: boolean }) {
+export function ProductCard({ product, layout = "grid", squareCover }: { product: Product; layout?: "grid" | "list"; squareCover?: boolean }) {
   const { t, language } = usePreferences();
   return (
     <Card data-product-id={product.id} className={`${styles.productCard} ${layout === "list" ? styles.listCard : ""}`}>
       <Link className={styles.productLink} href={productHref(product)}>
-        <div className={`${styles.cardImage} ${product.category !== "physical" ? styles.onlineImage : ""} ${squareCover || serviceGuideImages[product.id] ? styles.documentImage : ""}`}>
+        <div className={`${styles.cardImage} ${!usesGoodsLayout(product) ? styles.onlineImage : ""} ${squareCover ?? serviceGuideImages[product.id] ? styles.documentImage : ""}`}>
           <Image
             src={product.image}
             alt={t(product.title)}
@@ -39,7 +41,7 @@ export function ProductCard({ product, layout = "grid", squareCover = false }: {
         </div>
         <div className={styles.cardContent}>
           <h2><FormattedText text={t(product.title)} ranges={product.textFormats?.[`title_${language}`]} /></h2>
-          {(product.category !== "physical" || layout === "list") && <div className={styles.cardDescription}><FormattedText text={t(product.intro)} ranges={product.textFormats?.[`subtitle_${language}`]} /></div>}
+          {(!usesGoodsLayout(product) || layout === "list") && <div className={styles.cardDescription}><FormattedText text={t(product.intro)} ranges={product.textFormats?.[`subtitle_${language}`]} /></div>}
           <p>{formatProductPrice(product, language)}</p>
         </div>
       </Link>

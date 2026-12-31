@@ -40,7 +40,7 @@ function ConnectionEntry({ id, href, image, title, description, action }: Entry)
 }
 
 export default function ContactEntry() {
-  return <ConnectionEntry id="home-contact" href="/contact" image="contact"
+  return <ConnectionEntry id="home-contact" href="/contact" image="home-contact"
     title={{ en: "SEND A MESSAGE", zh: "星语传讯" }}
     description={[
       { zh: "让每一次相遇，都从一封星辰留言与反馈开始。", en: "Every connection begins with a message beneath the stars." }
@@ -49,14 +49,14 @@ export default function ContactEntry() {
 }
 
 export function CommunityEntry() {
-  return <ConnectionEntry id="home-community" href="/community" image="community"
+  return <ConnectionEntry id="home-community" href="/community" image="home-community"
     title={{ zh: "星辰社区", en: "STELLAR COMMUNITY" }}
     description={[{ zh: "因星辰相遇，伴彼此成长。", en: "United by the Stars. Growing Together." }]}
     action={{ zh: "探索社区", en: "Explore" }} />;
 }
 
 export function ShopEntry() {
-  return <ConnectionEntry id="home-shop" href="/services" image="shop"
+  return <ConnectionEntry id="home-shop" href="/services" image="home-shop"
     title={{ zh: "奥秘商店", en: "Mystic Shop" }}
     description={[{ zh: "珍藏星辰之美，开启探索之旅。", en: "Treasure the Magic. Embrace the Journey." }]}
     action={{ zh: "浏览商品", en: "Browse products" }} />;

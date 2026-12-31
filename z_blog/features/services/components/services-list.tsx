@@ -12,6 +12,7 @@ import { usePreferences } from "@/components/site/preferences-provider";
 import { Select } from "@/components/ui/select";
 import {
   selectProducts,
+  usesGoodsLayout,
   videoCourseSlugs,
   products,
   type Product,
@@ -82,7 +83,7 @@ export default function ServicesList({
   const remaining = showFeaturedRows
     ? selected.filter(({ id }) => !featuredRows.some((row) => row.includes(id)))
     : selected;
-  const online = remaining.filter((product) => product.category !== "physical");
+  const online = remaining.filter((product) => !usesGoodsLayout(product));
   if (showFeaturedRows) {
     const courses = videoCourseSlugs.flatMap((slug) => online.filter((product) => product.slug === slug));
     const ordinary = online.filter((product) => !courses.includes(product));
@@ -117,6 +118,7 @@ export default function ServicesList({
             <option value="physical">
               {t({ en: "Physical goods", zh: "实物商品" })}
             </option>
+            <option value="digital-originals">{t({ zh: "数字原创产品", en: "Original digital products" })}</option>
             <option value="special">{t({zh:"主题活动与特别企划",en:"Events & special projects"})}</option>
           </Select>
         </label>
@@ -214,7 +216,7 @@ export default function ServicesList({
           </div>
           <div className={styles.physicalGrid}>
             {remaining
-              .filter((product) => product.category === "physical")
+              .filter(usesGoodsLayout)
               .map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}

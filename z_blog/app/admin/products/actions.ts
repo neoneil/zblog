@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { isDigitalProductCategory } from "@/features/services/lib/digital-product-category";
 import { imageBucket } from "@/features/services/lib/physical-products";
 
 export type ShopProductKind = "physical" | "digital";
@@ -39,6 +40,8 @@ export async function saveShopProduct(form: FormData, kind: ShopProductKind): Pr
     return { ok: false, message: "商品记录无效，请刷新页面。" };
   }
   const tieredPrice = kind === "digital" && ["personal-tarot-reading-by-email", "tarot-reading"].includes(original ?? "");
+  const category = read("category");
+  if (kind === "digital" && !isDigitalProductCategory(category)) return { ok: false, message: "请选择数字商品分类。" };
   const amount = read("price_aud");
   const priceCents = /^\d{1,7}(?:\.\d{1,2})?$/.test(amount) ? Math.round(Number(amount) * 100) : NaN;
   const descriptionZh = read("description_zh");
@@ -83,11 +86,14 @@ export async function saveShopProduct(form: FormData, kind: ShopProductKind): Pr
     }
     if (!original && !image) return { ok: false, message: "新增商品需要上传图片。" };
     const table = db.from(tableName);
-    const row = { ...values, ...(image ? { image } : {}), updated_at: new Date().toISOString() };
+    const row = { ...values, ...(kind === "digital" && { category }), ...(image ? { image } : {}), updated_at: new Date().toISOString() };
     const result = original
       ? await table.update(row).eq("slug", slug).eq("updated_at", version).eq("archived", false).select("slug").maybeSingle()
       : await table.insert({ ...row, slug, image }).select("slug").single();
     // A lost response may follow a committed write. Keep the image if the outcome is uncertain.
+    if (result.error?.code === "PGRST204" && kind === "digital" && result.error.message.includes("category")) {
+      return fail("请先执行数字商品分类 SQL，再保存商品。");
+    }
     if (result.error?.code === "PGRST204" && result.error.message.includes("text_formats")) {
       return fail("请先执行文字格式 SQL，再保存商品。");
     }

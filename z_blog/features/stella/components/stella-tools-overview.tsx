@@ -28,7 +28,15 @@ const toolDescriptions = {
 } satisfies Record<(typeof stellaTools)[number]["slug"], Copy>;
 
 const updatedToolImages: Partial<Record<(typeof stellaTools)[number]["slug"], string>> = {
-  numerology: siteImage("explorer-numerology"),
+  "": siteImage("explorer-calculator"),
+  "compatibility": siteImage("explorer-compatibility"),
+  "birth-chart": siteImage("explorer-birth-chart"),
+  "todays-sky": siteImage("explorer-todays-sky"),
+  "moon-calendar": siteImage("explorer-moon-calendar"),
+  "retrograde": siteImage("explorer-retrograde"),
+  "void-of-course-moon": siteImage("explorer-void-of-course-moon"),
+  "planets": siteImage("explorer-planets"),
+  "numerology": siteImage("explorer-numerology"),
   horoscope: siteImage("explorer-horoscope"),
 };
 

@@ -7,6 +7,7 @@ import { useState, useTransition, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { digitalProductCategories, digitalProductCategory } from "@/features/services/lib/digital-product-category";
 import { formatPrice } from "@/features/services/lib/catalog";
 import type { PhysicalProduct } from "@/features/services/lib/physical-products";
 import { archiveShopProduct, saveShopProduct, type ProductActionResult, type ShopProductKind } from "./actions";
@@ -183,6 +184,16 @@ function Editor({ product, kind }: { product?: PhysicalProduct; kind: ShopProduc
           <input name="image" type="file" accept="image/png,image/jpeg,image/webp" required={!product} className={inputClass} />
         </label>
       </div>
+      {kind === "digital" && (
+        <label className="block max-w-sm space-y-1 text-sm">
+          <span>商品分类</span>
+          <select name="category" required className={inputClass}
+            defaultValue={product ? digitalProductCategory(product.slug, product.category) : ""}>
+            <option value="" disabled>请选择商品分类</option>
+            {digitalProductCategories.map(({ value, zh }) => <option key={value} value={value}>{zh}</option>)}
+          </select>
+        </label>
+      )}
       <div className="flex flex-wrap gap-3">
         <Button type="submit" disabled={pending || translating}>{pending ? "处理中…" : "保存商品"}</Button>
         {product && <Button type="button" variant="danger" disabled={pending || translating} onClick={remove}>删除商品</Button>}

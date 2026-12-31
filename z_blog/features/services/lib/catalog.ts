@@ -17,7 +17,7 @@ export type Product = {
   emailPackagePrices?: EmailPackagePrices;
   availabilityNote?: Copy;
   gallery?: { src: string; alt: Copy; width: number; height: number }[];
-  category: "courses" | "readings" | "physical" | "special";
+  category: "courses" | "readings" | "physical" | "digital-originals" | "special";
   date: string;
   intro: Copy;
   subtitle?: Copy;
@@ -196,7 +196,7 @@ const offerings = [
 { id: legacyProducts[2].id, slug: legacyProducts[2].slug, category: "readings", image: "taoluozixun", priceCents: defaultTarotReadingPrices[30], title: { en: "LIVE TAROT CONSULTATION", zh: "塔罗在线语音咨询" }, intro: { en: "Explore Tarot Through Live, One-on-One Online Consultations with Professional Tarot Readers — Gain Clarity, Discover New Perspectives, and Find Guidance for Your Journey.", zh: "与专业塔罗师一对一在线实时咨询，探索塔罗智慧，获得清晰洞察与全新视角，为人生旅程寻找指引。" } },
   { id: "personal-tarot-email", slug: "personal-tarot-reading-by-email", category: "readings", image: "personal-tarot-email", priceCents: defaultEmailPackagePrices[1], title: { en: "PERSONAL TAROT READING BY EMAIL", zh: "塔罗师占卜专属邮件解读" }, intro: { en: "No appointments. No video calls. Just your questions and a personal tarot reading delivered to your inbox.", zh: "无需预约，无需通话。只需写下心中的疑问，让塔罗为你带来新的视角。" } },
   { id: "mystic-salons", slug: "lectures-and-mystic-salons", category: "special", image: "lectures-mystic-salons", priceCents: 7800, title: { en: "STELLARNESTS LECTURES & MYSTIC SALONS", zh: "主题讲座 · 私享沙龙" }, intro: { en: "Online and in-person gatherings exploring tarot, astrology, mythology and self-discovery. New themes and experiences every month.", zh: "不止于聆听，更是一场关于星辰、命运与自我探索的相遇。每月不同主题，线上线下共同探索。" }, availabilityNote: { en: "The displayed price is a preview. Event themes, dates, locations and available places are awaiting confirmation. Adding to cart does not reserve a place or make a payment.", zh: "页面标价为预览价格，具体活动主题、日期、地点与名额待公布。加入购物车不代表已预约席位或付款。" } },
-  { id: "stellar-soul-sigil", slug: "stellar-soul-sigil", category: "special", image: "stellar-soul-sigil", priceCents: 8800, title: { en: "STELLAR SOUL SIGIL", zh: "星魂图腾" }, intro: { en: "The Mark of an Awakened Soul. Explore a fictional emblem of celestial connection, self-awareness and guardianship in the STELLARNESTS story.", zh: "觉醒灵魂的印记。探索 STELLARNESTS 品牌故事中关于星辰之力、灵魂觉醒与守护契约的艺术象征。" }, availabilityNote: { en: "AUD 88 is a preview price. This page presents the sigil's concept and symbolism; the product format and delivery arrangements are awaiting confirmation. Checkout is not enabled.", zh: "AUD 88 为示例价格。本页展示图腾的概念与象征，具体商品形式和交付方式待确认，目前结算尚未开放。" }, gallery: [{src:"/products/stellar-soul-awakening.png",alt:{zh:"星魂启愿咒及其文化象征用途示意图",en:"Stellar Soul Awakening Spell artwork and its symbolic uses"},width:1176,height:669}] },
+  { id: "stellar-soul-sigil", slug: "stellar-soul-sigil", category: "physical", image: "stellar-soul-sigil", priceCents: 8800, title: { en: "STELLAR SOUL SIGIL", zh: "星魂图腾" }, intro: { en: "The Mark of an Awakened Soul. Explore a fictional emblem of celestial connection, self-awareness and guardianship in the STELLARNESTS story.", zh: "觉醒灵魂的印记。探索 STELLARNESTS 品牌故事中关于星辰之力、灵魂觉醒与守护契约的艺术象征。" }, availabilityNote: { en: "AUD 88 is a preview price. This page presents the sigil's concept and symbolism; the product format and delivery arrangements are awaiting confirmation. Checkout is not enabled.", zh: "AUD 88 为示例价格。本页展示图腾的概念与象征，具体商品形式和交付方式待确认，目前结算尚未开放。" }, gallery: [{src:"/products/stellar-soul-awakening.png",alt:{zh:"星魂启愿咒及其文化象征用途示意图",en:"Stellar Soul Awakening Spell artwork and its symbolic uses"},width:1176,height:669}] },
   { id: "celestial-jewelry", slug: "celestial-jewelry", category: "physical", image: "star", priceCents: 6900, title: { en: "Celestial Jewelry", zh: "香薰星星蜡烛" }, intro: { en: "Jewelry inspired by celestial symbols. Materials, sizing and availability will be confirmed before ordering opens.", zh: "以星辰符号为灵感的首饰。材质、尺寸及供货信息将在开放购买前确认。" } },
   { id: "mystic-fragrances", slug: "mystic-fragrances", category: "physical", image: "letter", priceCents: 4900, title: { en: "STELLAR WISHES", zh: "星语心愿" }, intro: { en: "Fragrances inspired by the mysteries. Ingredients, sizes and product details will be confirmed before ordering opens.", zh: "以神秘意象为灵感的香氛。成分、规格及商品详情将在开放购买前确认。" } },
   { id: "arcane-creations", slug: "arcane-creations", category: "physical", image: "apple", priceCents: 3900, title: { en: "Arcane Creations", zh: "香薰苹果蜡烛" }, intro: { en: "Creative objects inspired by tarot and the stars. Final designs and specifications will be confirmed before ordering opens.", zh: "以塔罗与星辰为灵感的文创商品。最终设计及规格将在开放购买前确认。" } },
@@ -256,7 +256,11 @@ export const productTotalCents = (product: Product, quantity: number) =>
       : product.priceCents * quantity;
 export const formatProductPrice = (product: Product, language: string, quantity = 1) =>
   formatPrice(productTotalCents(product, quantity), language);
-export type ProductFilter = "all" | "courses" | "readings" | "physical" | "special";
+export function usesGoodsLayout({ category, slug }: Product) {
+  return category === "physical" || (category === "digital-originals" && slug.startsWith("physical-"));
+}
+
+export type ProductFilter = "all" | Product["category"];
 export type ProductSort =
   | "title-asc"
   | "title-desc"

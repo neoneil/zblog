@@ -1,3 +1,4 @@
+import { siteImage } from "@/lib/site-images";
 import { PageSection, PageShell } from "@/components/site/page-shell";
 import { LocalizedText } from "@/components/site/preferences-provider";
 import { ProductCard } from "@/features/services/components/shop-shared";
@@ -19,7 +20,7 @@ export default async function AstrologyStudyPage() {
         <div className="grid max-w-4xl grid-cols-1 gap-5 sm:grid-cols-2">
           {courseSlugs.map((slug) => {
             const product = catalog.get(slug);
-            return product ? <ProductCard key={slug} product={product} squareCover /> : null;
+            return product ? <ProductCard key={slug} product={{ ...product, image: siteImage(slug) }} squareCover={false} /> : null;
           })}
         </div>
       </PageSection>

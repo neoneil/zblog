@@ -1,0 +1,11 @@
+html[data-public-copy-protection="on"] body,
+html[data-public-copy-protection="on"] body * {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html[data-public-copy-protection="on"] :is(input, textarea, [contenteditable]:not([contenteditable="false"])),
+html[data-public-copy-protection="on"] [contenteditable]:not([contenteditable="false"]) * {
+  -webkit-user-select: text;
+  user-select: text;
+}

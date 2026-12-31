@@ -10,19 +10,19 @@ import styles from "./home-explore-strip.module.css";
 
 const entries = [
   {
-    id: "archive",
+    id: "home-archive",
     href: "/esoteric-archive",
     title: { zh: "秘学之源", en: "Esoteric Archive" },
     subtitle: { zh: "探索智慧的起点", en: "Where wisdom begins" },
   },
   {
-    id: "celestial",
+    id: "home-celestial",
     href: "/categories/understanding-children",
     title: { zh: "星象与天机", en: "Celestial Insights" },
     subtitle: celestialSectionCopy.description,
   },
   {
-    id: "cinema",
+    id: "home-cinema",
     href: "/parentinglab/healingdaily/videos?category=general",
     title: { zh: "星学影院", en: "Stellar Cinema" },
     subtitle: {
@@ -31,7 +31,7 @@ const entries = [
     },
   },
   {
-    id: "blog",
+    id: "home-blog",
     href: "/posts",
     title: { zh: "我的博客", en: "My Blog" },
     subtitle: {

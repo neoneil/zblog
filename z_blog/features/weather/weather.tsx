@@ -30,7 +30,7 @@ export default function Weather({ initialMood }: { initialMood?: number }) {
   return (
     <div id="weather" className="mx-auto max-w-5xl scroll-mt-24">
       <header className="mt-4 px-2 py-5 text-center sm:py-8">
-        <h2 className="text-3xl font-bold !text-[#fff2dd] sm:text-5xl">小熊的78种心灵天气</h2>
+        <h2 className="text-3xl font-bold !text-[#edc891] sm:text-5xl">小熊的78种心灵天气</h2>
         <p className="mt-4 !text-[#f9eadb]">每一种情绪，都有属于自己的天空。</p>
       </header>
       <section className="mt-8" aria-labelledby="weather-categories">

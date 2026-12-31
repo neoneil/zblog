@@ -95,8 +95,8 @@ export default async function PostDetailPage({ params }: PostPageProps) {
           {post.audio_url && (
             <section className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card-muted)] p-4 sm:p-5">
               <h2 id="post-audio-title" className="font-semibold">收听文章</h2>
-              <audio aria-labelledby="post-audio-title" controls preload="none" src={post.audio_url} className="w-full">
-                <a href={post.audio_url}>打开 MP3</a>
+              <audio aria-labelledby="post-audio-title" controls controlsList="nodownload" preload="none" src={post.audio_url} className="w-full">
+                当前浏览器不支持音频播放。
               </audio>
             </section>
           )}

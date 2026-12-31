@@ -36,8 +36,8 @@ export default async function TarotArticlePage({ params }: { params: Promise<{ i
                 <img src={image} alt="" loading="lazy" className="block h-auto w-full rounded-2xl" />
               )}
               {audio && (
-                <audio aria-label={`文章音频 ${number}`} controls preload="none" src={audio} className="w-full">
-                  <a href={audio}>打开 MP3</a>
+                <audio aria-label={`文章音频 ${number}`} controls controlsList="nodownload" preload="none" src={audio} className="w-full">
+                  当前浏览器不支持音频播放。
                 </audio>
               )}
               {text?.trim() && (
