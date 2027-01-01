@@ -1,3 +1,4 @@
+import { classicalAstrologyLabel, classicalAstrologyNavigation, classicalAstrologyPath } from "@/features/classical-astrology/categories";
 import { astrologyCalculatorEntries, astrologyHomePortals } from "@/features/stella/lib/astrology-portals";
 import { tarotCollections } from "@/features/tarot/lib/entry-catalog";
 import { tarotHomePortals } from "@/features/tarot/lib/home-portals";
@@ -56,5 +57,6 @@ export const siteNavigation: NavigationEntry[] = [
     { label: { en: "ONLINE CLASS", zh: "在线课堂" }, href: "/classroom" },
     { label: { en: "SEND A MESSAGE", zh: "星语传讯" }, href: "/contact" },
     { label: { en: "NEWSLETTER", zh: "订阅更新" }, href: "/#home-newsletter" },
+    { label: classicalAstrologyLabel, href: classicalAstrologyPath, navbarOnly: true, children: classicalAstrologyNavigation },
   ] },
 ];

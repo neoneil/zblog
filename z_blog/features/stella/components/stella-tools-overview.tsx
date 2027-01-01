@@ -38,6 +38,9 @@ const updatedToolImages: Partial<Record<(typeof stellaTools)[number]["slug"], st
   "planets": siteImage("explorer-planets"),
   "numerology": siteImage("explorer-numerology"),
   horoscope: siteImage("explorer-horoscope"),
+  zodiac: siteImage("explorer-zodiac"),
+  eclipse: siteImage("explorer-eclipse"),
+  birthday: siteImage("explorer-birthday"),
 };
 
 export default function StellaToolsOverview() {

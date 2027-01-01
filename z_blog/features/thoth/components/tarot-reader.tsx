@@ -6,14 +6,22 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ButtonLink } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { tarotData } from '../data/tarotData';
+import { tarotData, type TarotCard } from '../data/tarotData';
+import handbookTarotZh from '../data/handbook-tarot-zh.json';
 import { paths, sephiroth } from '../data/treeOfLifeData';
-import { cardNameZh, cardNotesZh } from '../data/card-translations';
+import { cardNameZh } from '../data/card-translations';
 import { translateTerm } from '../data/translations';
 import { HandbookShell, useHandbookLanguage } from './handbook-shell';
 import { HandbookContent } from './handbook-content';
 
 const astroNames=['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces','Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto','Fire','Water','Air','Earth'];
+
+const handbookSections = [
+  {field:'visualDescription',zh:'画面与符号',en:'Visual symbolism'},
+  {field:'esotericMeaning',zh:'秘传含义',en:'Esoteric meaning'},
+  {field:'jungianMeaning',zh:'荣格视角',en:'Jungian interpretation'},
+] as const;
+const chineseHandbook: Partial<Record<string, Pick<TarotCard, (typeof handbookSections)[number]['field']>>> = handbookTarotZh;
 
 export function TarotReader() {
   const {zh,language,text} = useHandbookLanguage();
@@ -33,7 +41,7 @@ export function TarotReader() {
   useEffect(()=>{content.current?.scrollTo({top:0});},[card?.id]);
   const path=card ? paths.find(item=>item.cardId===card.id) : undefined;
   const node=card ? sephiroth.find(item=>item.pipCards.includes(card.id)) : undefined;
-  const notes=card ? cardNotesZh(card) : [];
+  const translation=card ? chineseHandbook[card.id] : undefined;
 
   return <HandbookShell module="tarot">
     <div className="grid items-start gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
@@ -63,7 +71,10 @@ export function TarotReader() {
               {astroNames.filter(name=>card.astrology?.includes(name)).map(name=><ButtonLink key={name} size="sm" variant="ghost" href={`/thoth/astrology?view=${astroNames.indexOf(name)<12?'sign':astroNames.indexOf(name)<22?'planet':'element'}&name=${name}&lang=${language}`}>{zh?translateTerm(name):name}</ButtonLink>)}
             </div>
             {card.hebrewLetter && <p className="mb-5 text-sm text-[var(--text-soft)]">{text('希伯来字母','Hebrew letter')} · {card.hebrewLetter}</p>}
-            {[[text('画面与符号','Visual symbolism'),card.visualDescription,notes[0]],[text('秘传含义','Esoteric meaning'),card.esotericMeaning,notes[1]],[text('荣格视角','Jungian interpretation'),card.jungianMeaning,notes[2]]].map(([heading,english,chinese])=><section key={heading} className="mt-6 border-t border-[var(--border)] pt-5"><h3 className="mb-4 text-lg font-semibold">{heading}</h3><HandbookContent english={english} chinese={chinese} /></section>)}
+            {handbookSections.map(({field,zh:titleZh,en:titleEn})=><section key={field} className="mt-6 border-t border-[var(--border)] pt-5">
+              <h3 className="mb-4 text-lg font-semibold">{text(titleZh,titleEn)}</h3>
+              <HandbookContent english={card[field]} chinese={translation?.[field]} showEnglishReference={false} />
+            </section>)}
             <div className="mt-8 flex justify-between gap-3 border-t border-[var(--border)] pt-4">{tarotData.indexOf(card)>0?<ButtonLink variant="secondary" size="sm" href={`/thoth/tarot?card=${tarotData[tarotData.indexOf(card)-1].id}&lang=${language}`}>{text('上一张','Previous')}</ButtonLink>:<span/>}{tarotData.indexOf(card)<tarotData.length-1&&<ButtonLink variant="secondary" size="sm" href={`/thoth/tarot?card=${tarotData[tarotData.indexOf(card)+1].id}&lang=${language}`}>{text('下一张','Next')}</ButtonLink>}</div>
           </>}
         </div>

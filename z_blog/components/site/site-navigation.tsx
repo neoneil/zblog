@@ -35,6 +35,7 @@ function NestedNavigation({ link, mobile, onNavigate }: {
           trigger.current?.focus();
         } else if (event.key === "ArrowRight" && !panel.current?.contains(event.target as Node)) {
           event.preventDefault();
+          event.stopPropagation();
           setOpen(true);
           requestAnimationFrame(() => panel.current?.querySelector("a")?.focus());
         }
@@ -48,7 +49,9 @@ function NestedNavigation({ link, mobile, onNavigate }: {
         </button>
       </div>
       <ul id={id} ref={panel} className={styles.subpanel} hidden={!open} aria-label={t(link.label)}>
-        {link.children?.map((child) => (
+        {link.children?.map((child) => child.children ? (
+          <NestedNavigation key={child.href} link={child} mobile={mobile} onNavigate={onNavigate} />
+        ) : (
           <li key={child.href}>
             <Link className={glowStyles.link} href={child.localizedQuery ? `${child.href}?lang=${language}` : child.href}
               aria-current={pathname === child.href ? "page" : undefined} onClick={onNavigate}>{t(child.label)}</Link>

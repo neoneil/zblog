@@ -9,10 +9,13 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { articles } from '../data/libraryData';
+import handbookLibraryZh from '../data/handbook-library-zh.json';
 import { libraryTranslations } from '../data/library-translations';
 import { HandbookShell, useHandbookLanguage } from './handbook-shell';
 
 const categories:Record<string,string>={History:'历史',Qabalah:'卡巴拉',Astrology:'占星术',Methods:'方法', 'Golden Dawn':'黄金黎明',Alchemy:'炼金术',Psychology:'心理学'};
+
+const chineseHandbook: Partial<Record<string, string>> = handbookLibraryZh;
 
 export function LibraryReader() {
   const {zh,language,text}=useHandbookLanguage();
@@ -24,7 +27,7 @@ export function LibraryReader() {
   const requested=params.get('article');
   const article=articles.find(item=>item.id===requested)??(requested?undefined:articles[0]);
   const translation=article?libraryTranslations[article.id]:undefined;
-  const source=zh?translation?.content??article?.content??'':article?.content??'';
+  const source=article?(zh?chineseHandbook[article.id]??translation?.content??article.content:article.content):'';
   const headings=source.split('\n').flatMap((line,index)=>{const match=line.match(/^#{1,6}\s+(.+)$/);return match?[{line:index+1,title:match[1]}]:[];});
   const filtered=articles.filter(item=>(category==='all'||item.category===category)&&`${item.title} ${item.summary} ${libraryTranslations[item.id]?.title??''} ${libraryTranslations[item.id]?.summary??''}`.toLowerCase().includes(query.trim().toLowerCase()));
   useEffect(()=>{pane.current?.scrollTo({top:0});},[article?.id,language]);
@@ -46,7 +49,6 @@ export function LibraryReader() {
           <div className="prose prose-sm max-w-none text-[var(--text-soft)] prose-headings:text-[var(--text)] prose-strong:text-[var(--text)] prose-a:text-[var(--primary)]">
             <Markdown remarkPlugins={[remarkGfm]} components={{h1:({children,node})=><h3 id={`article-line-${node?.position?.start.line}`}>{children}</h3>,h2:({children,node})=><h3 id={`article-line-${node?.position?.start.line}`}>{children}</h3>,h3:({children,node})=><h3 id={`article-line-${node?.position?.start.line}`}>{children}</h3>,h4:({children,node})=><h4 id={`article-line-${node?.position?.start.line}`}>{children}</h4>,h5:({children,node})=><h5 id={`article-line-${node?.position?.start.line}`}>{children}</h5>,h6:({children,node})=><h6 id={`article-line-${node?.position?.start.line}`}>{children}</h6>}}>{source}</Markdown>
           </div>
-          {zh&&<details className="mt-8 border-t border-[var(--border)] pt-4"><summary className="cursor-pointer text-sm text-[var(--primary)]">完整英文版本 · Full English text</summary><div className="prose prose-sm mt-4 max-w-none text-[var(--text-soft)] prose-headings:text-[var(--text)] prose-strong:text-[var(--text)]"><Markdown remarkPlugins={[remarkGfm]}>{article.content}</Markdown></div></details>}
         </>}
       </div></CardContent></Card>
     </div>

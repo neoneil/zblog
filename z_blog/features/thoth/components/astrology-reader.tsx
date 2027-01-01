@@ -9,8 +9,11 @@ import { astrologyNotesZh } from '../data/astrology-translations';
 import { translateTerm } from '../data/translations';
 import { cardNameZh } from '../data/card-translations';
 import { HandbookShell, useHandbookLanguage } from './handbook-shell';
+import handbookAstrologyZh from '../data/handbook-astrology-zh.json';
 import { HandbookContent } from './handbook-content';
 import ZodiacWheelSVG from './ZodiacWheelSVG';
+
+const chineseHandbook: Partial<Record<string, string>> = handbookAstrologyZh;
 
 export function AstrologyReader() {
   const {zh,language,text}=useHandbookLanguage();
@@ -54,7 +57,7 @@ export function AstrologyReader() {
           {sign&&<div className="my-5 space-y-3 text-sm"><p>{term(sign.element)} · {term(sign.quality)}</p><div>{text('守护星','Ruler')} <Button size="sm" variant="ghost" onClick={()=>select('planet',sign.ruler)}>{term(sign.ruler)}</Button>{sign.exaltation&&<>{text('擢升','Exaltation')} <Button size="sm" variant="ghost" onClick={()=>select('planet',sign.exaltation!)}>{term(sign.exaltation)}</Button></>}</div></div>}
           {planet&&<div className="my-5 flex flex-wrap gap-2"><ButtonLink size="sm" variant="secondary" href={`/thoth/tree-of-life?view=${planet.sephirahNumber===0?'daath':'sephirah'}&id=${planet.sephirahNumber}&lang=${language}`}>{term(planet.sephirah)}</ButtonLink>{planet.rules.map(n=><Button key={n} size="sm" variant="ghost" onClick={()=>select('sign',n)}>{term(n)}</Button>)}</div>}
           {element&&<p className="my-4 text-sm">{element.symbol} · {term(element.suits)}</p>}
-          <div className="mt-5"><HandbookContent english={item?.description??(earth?'Earth is the reference point of the symbolic zodiac wheel. This is not a real-time sky chart.':`${name} describes a mode of expressing elemental energy. Its signs share a pattern of initiating, sustaining or adapting.`)} chinese={astrologyNotesZh[name]} /></div>
+          <div className="mt-5"><HandbookContent english={item?.description??(earth?'Earth is the reference point of the symbolic zodiac wheel. This is not a real-time sky chart.':`${name} describes a mode of expressing elemental energy. Its signs share a pattern of initiating, sustaining or adapting.`)} chinese={chineseHandbook[name] ?? astrologyNotesZh[name]} showEnglishReference={false} /></div>
           {item?.majorArcana&&<section className="mt-6"><h3 className="mb-3 font-semibold">{text('对应大阿尔卡那','Major Arcana')}</h3>{cardLink(item.majorArcana.cardId,item.majorArcana.cardName)}</section>}
           {sign&&<><section className="mt-6"><h3 className="mb-3 font-semibold">{text('三个旬','Three decans')}</h3><div className="space-y-4">{sign.decans.map(decan=><div key={decan.degrees} className="border-t border-[var(--border)] pt-3"><p className="mb-2 text-sm">{decan.degrees} · <Button variant="ghost" size="sm" onClick={()=>select('planet',decan.subRuler)}>{term(decan.subRuler)}</Button></p>{cardLink(decan.cardId,decan.cardName)}</div>)}</div></section><section className="mt-6"><h3 className="mb-3 font-semibold">{text('宫廷牌区间','Court card ranges')}</h3>{sign.courtCards.map(card=><div key={card.cardId} className="mb-3">{cardLink(card.cardId,card.cardName)}<p className="mt-1 text-xs text-[var(--text-soft)]">{term(card.range)}</p></div>)}</section></>}
           {!!members.length&&<section className="mt-6"><h3 className="mb-3 font-semibold">{text('所属星座','Associated signs')}</h3><div className="flex flex-wrap gap-2">{members.map(s=><Button key={s.name} size="sm" variant="secondary" onClick={()=>select('sign',s.name)}>{term(s.name)}</Button>)}</div></section>}

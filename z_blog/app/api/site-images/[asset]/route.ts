@@ -3,6 +3,7 @@ import { parseEnv } from "node:util";
 import { signPng } from "@/features/star-message/storage";
 import { siteImages } from "@/lib/site-images";
 
+// Only registered site images can be served by this route.
 const extensions = new Map<string, "png" | "webp">(Object.values(siteImages).map((image) => [
   image.id, "extension" in image ? image.extension : "png",
 ]));

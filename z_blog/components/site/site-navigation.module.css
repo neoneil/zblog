@@ -85,3 +85,18 @@
   padding-inline-start: 8px;
   border-inline-start: 1px solid var(--border-strong);
 }
+
+.desktop [data-nav-group="contact"] .panelWithBranches {
+  overflow-y: auto;
+}
+
+.desktop [data-nav-group="contact"] .subpanel {
+  position: static;
+  width: auto;
+  max-height: none;
+  margin-inline-start: 10px;
+  border: 0;
+  border-inline-start: 1px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: none;
+}
